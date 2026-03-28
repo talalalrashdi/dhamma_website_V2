@@ -11,9 +11,23 @@ import { baseTeamGroups } from "@/lib/team-data";
 import { type ManagedBlogPost, type ManagedContent, type ManagedTeamGroup, type ManagedTestimonial, type ManagedWork, type ManagedWorkCategory } from "@/lib/cms-types";
 
 const contentFilePath = path.join(process.cwd(), "content", "admin-content.json");
+const railsApiUrl = process.env.RAILS_API_URL;
+const railsApiToken = process.env.RAILS_API_TOKEN;
 
 function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
+}
+
+function isRailsBackendEnabled() {
+  return Boolean(railsApiUrl);
+}
+
+function buildRailsContentUrl() {
+  if (!railsApiUrl) {
+    throw new Error("RAILS_API_URL is not configured.");
+  }
+
+  return new URL("/api/v1/content", railsApiUrl).toString();
 }
 
 function getDefaultContent(): ManagedContent {
@@ -72,11 +86,41 @@ export function prepareManagedContent(content: ManagedContent): ManagedContent {
   };
 }
 
+async function requestRailsContent(method: "GET" | "PUT", content?: ManagedContent) {
+  const response = await fetch(buildRailsContentUrl(), {
+    body: content ? JSON.stringify(prepareManagedContent(content)) : undefined,
+    cache: "no-store",
+    headers: {
+      ...(content ? { "Content-Type": "application/json" } : {}),
+      ...(railsApiToken ? { Authorization: `Bearer ${railsApiToken}` } : {}),
+    },
+    method,
+  });
+
+  const payload = await response.json().catch(() => null);
+  const rawContent =
+    payload && typeof payload === "object" && "content" in payload
+      ? payload.content
+      : payload;
+
+  if (!response.ok || !rawContent || typeof rawContent !== "object") {
+    throw new Error(
+      `Rails content request failed with status ${response.status}.`,
+    );
+  }
+
+  return normalizeContent(rawContent);
+}
+
 async function ensureContentFile() {
   await mkdir(path.dirname(contentFilePath), { recursive: true });
 }
 
 export async function getManagedContent(): Promise<ManagedContent> {
+  if (isRailsBackendEnabled()) {
+    return requestRailsContent("GET");
+  }
+
   try {
     const raw = await readFile(contentFilePath, "utf8");
     const parsed = JSON.parse(raw);
@@ -95,6 +139,11 @@ export async function getManagedContent(): Promise<ManagedContent> {
 }
 
 export async function saveManagedContent(content: ManagedContent) {
+  if (isRailsBackendEnabled()) {
+    await requestRailsContent("PUT", content);
+    return;
+  }
+
   await ensureContentFile();
   await writeFile(
     contentFilePath,

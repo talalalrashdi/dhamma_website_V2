@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:postgres:seed": "node scripts/generate-postgresql-seed.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.2.11",

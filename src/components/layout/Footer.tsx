@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Mail, PhoneCall } from "lucide-react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef } from "react";
 
@@ -17,6 +18,9 @@ const links = [
   { href: "/blog", key: "blog" },
   { href: "/contact", key: "contact" },
 ] as const;
+
+const footerLogoSrc =
+  "https://dhamma.om/store/wp-content/uploads/2025/02/Asset-2.svg";
 
 function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -91,9 +95,14 @@ export function Footer() {
           <div className="relative flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-sm space-y-4 lg:flex-[1.05]">
               <div>
-                <h2 className="text-3xl font-black md:text-4xl">
-                  {t("site.tagline")}
-                </h2>
+                <Image
+                  alt={locale === "ar" ? "شعار ضمة" : "Dhamma logo"}
+                  className="h-16 w-auto md:h-20"
+                  height={80}
+                  src={footerLogoSrc}
+                  unoptimized
+                  width={220}
+                />
               </div>
               <p className="max-w-md leading-8 text-white/72">
                 {t("site.description")}
@@ -171,7 +180,14 @@ export function Footer() {
             © {year} {locale === "ar" ? "ضمة" : "Dhamma"}. {t("footer.rights")}
           </p>
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4">
-            <p>{t("site.tagline")}</p>
+            <Image
+              alt={locale === "ar" ? "شعار ضمة" : "Dhamma logo"}
+              className="h-8 w-auto opacity-80"
+              height={32}
+              src={footerLogoSrc}
+              unoptimized
+              width={88}
+            />
             <LanguageSwitcher tone="footer" />
           </div>
         </div>
