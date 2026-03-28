@@ -19,7 +19,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { type ReactNode, useMemo, useRef, useState, useTransition } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState, useTransition } from "react";
 
 import { Link, useRouter } from "@/i18n/navigation";
 import {
@@ -157,11 +157,13 @@ export function AdminDashboard({
   const [selectedWorkIndex, setSelectedWorkIndex] = useState(0);
   const [selectedBlogIndex, setSelectedBlogIndex] = useState(0);
   const [selectedTestimonialIndex, setSelectedTestimonialIndex] = useState(0);
+  const [worksCategoryFilter, setWorksCategoryFilter] = useState("all");
   const [activeTeamGroupKey, setActiveTeamGroupKey] = useState<TeamGroupKey>(
     initialContent.teamGroups[0]?.key ?? "leadership",
   );
   const [selectedTeamMemberIndex, setSelectedTeamMemberIndex] = useState(0);
   const [isWorksSubmenuOpen, setIsWorksSubmenuOpen] = useState(false);
+  const [isTeamSubmenuOpen, setIsTeamSubmenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
   const [statusTone, setStatusTone] = useState<StatusTone>("success");
@@ -189,6 +191,15 @@ export function AdminDashboard({
   const selectedBlog = content.blogPosts[selectedBlogIndex] ?? null;
   const selectedTestimonial =
     content.testimonials[selectedTestimonialIndex] ?? null;
+  const filteredWorks = useMemo(
+    () =>
+      content.works
+        .map((work, index) => ({ index, work }))
+        .filter(({ work }) =>
+          worksCategoryFilter === "all" ? true : work.category === worksCategoryFilter,
+        ),
+    [content.works, worksCategoryFilter],
+  );
 
   const tabs: TabItem[] = [
     {
@@ -217,6 +228,20 @@ export function AdminDashboard({
     },
   ];
   const activeTabItem = tabs.find((tab) => tab.key === activeTab) ?? tabs[0];
+
+  useEffect(() => {
+    if (activeTab !== "works" || filteredWorks.length === 0) {
+      return;
+    }
+
+    const selectedWorkStillVisible = filteredWorks.some(
+      ({ index }) => index === selectedWorkIndex,
+    );
+
+    if (!selectedWorkStillVisible) {
+      setSelectedWorkIndex(filteredWorks[0].index);
+    }
+  }, [activeTab, filteredWorks, selectedWorkIndex]);
 
   const updateContent = (recipe: (draft: ManagedContent) => void) => {
     setContent((current) => {
@@ -372,17 +397,26 @@ export function AdminDashboard({
     if (tabKey === "works") {
       setActiveTab("works");
       setIsWorksSubmenuOpen((current) => (activeTab === "works" ? !current : true));
+      setIsTeamSubmenuOpen(false);
+      return;
+    }
+
+    if (tabKey === "team") {
+      setActiveTab("team");
+      setIsTeamSubmenuOpen((current) => (activeTab === "team" ? !current : true));
+      setIsWorksSubmenuOpen(false);
       return;
     }
 
     setActiveTab(tabKey);
     setIsWorksSubmenuOpen(false);
+    setIsTeamSubmenuOpen(false);
   };
 
   return (
     <div className="min-h-screen bg-[#f5f6fa] text-[#161616]" dir="ltr">
       <div className="grid min-h-screen md:grid-cols-12">
-        <div className="order-1 min-w-0 md:col-span-9">
+        <div className="order-1 min-w-0 md:col-span-10">
           <div className="sticky top-0 z-20 border-b border-black/5 bg-[#f5f6fa]/88 backdrop-blur-xl">
             <div className="px-4 py-4 md:px-6 lg:px-8">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -531,27 +565,37 @@ export function AdminDashboard({
               ) : null}
 
         {activeTab === "works" ? (
-          <div className="mt-6 grid gap-6 md:grid-cols-[24rem,minmax(0,1fr)]">
-            <div className={panelClassName()}>
+          <div className="mt-6 grid gap-6 md:grid-cols-12">
+            <div className={`${panelClassName()} md:col-span-3`}>
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-lg font-black">قائمة الأعمال</p>
                   <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                    اختر مشروعًا للتحرير أو أضف مشروعًا جديدًا.
+                    اختر تصنيفًا ثم افتح المشروع الذي تريد تحريره.
                   </p>
                 </div>
-                <button
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
-                  onClick={addWork}
-                  type="button"
-                >
-                  <Plus size={15} />
-                  إضافة عمل
-                </button>
+                <div className="w-full max-w-[12.5rem]">
+                  <SelectInput
+                    onChange={setWorksCategoryFilter}
+                    options={[
+                      { label: "كل التصنيفات", value: "all" },
+                      ...content.workCategories.map((service) => ({
+                        label: service.title.ar,
+                        value: service.slug,
+                      })),
+                    ]}
+                    value={worksCategoryFilter}
+                  />
+                </div>
               </div>
 
               <div className="mt-5 space-y-3">
-                {content.works.map((work, index) => {
+                {filteredWorks.length === 0 ? (
+                  <div className="rounded-[1.5rem] border border-dashed border-[var(--color-border)] bg-white/55 px-4 py-5 text-sm leading-7 text-[var(--color-text-muted)]">
+                    لا توجد أعمال ضمن هذا التصنيف حاليًا.
+                  </div>
+                ) : null}
+                {filteredWorks.map(({ work, index }) => {
                   const isActive = selectedWorkIndex === index;
 
                   return (
@@ -584,7 +628,7 @@ export function AdminDashboard({
               </div>
             </div>
 
-            <div className={panelClassName()}>
+            <div className={`${panelClassName()} md:col-span-9`}>
               {selectedWork ? (
                 <>
                   <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
@@ -1504,7 +1548,7 @@ export function AdminDashboard({
           </div>
         </div>
 
-        <aside className="order-2 hidden border-s border-black/5 bg-white/86 px-5 py-6 md:sticky md:top-0 md:col-span-3 md:flex md:h-screen md:flex-col">
+        <aside className="order-2 hidden border-s border-black/5 bg-white/86 px-5 py-6 md:sticky md:top-0 md:col-span-2 md:flex md:h-screen md:flex-col">
           <div className="pb-8">
             <p className="text-[1.65rem] font-black tracking-tight text-[#141414]">
               ضمة
@@ -1555,6 +1599,18 @@ export function AdminDashboard({
                           >
                             <LayoutGrid size={15} />
                             تصنيف الأعمال
+                          </Link>
+                        </div>
+                      ) : null}
+
+                      {tab.key === "team" && isTeamSubmenuOpen ? (
+                        <div className="ms-4 rounded-[1.4rem] border border-black/5 bg-[#fcfcfd] p-2">
+                          <Link
+                            className="flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-sm font-semibold text-[#3a4352] transition hover:bg-black/4"
+                            href="/admin/team-groups"
+                          >
+                            <LayoutGrid size={15} />
+                            الأقسام
                           </Link>
                         </div>
                       ) : null}

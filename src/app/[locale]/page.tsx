@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 
 import { Hero } from "@/components/sections/Hero";
 import { ServicesPreview } from "@/components/sections/ServicesPreview";
-import { Stats } from "@/components/sections/Stats";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WorksPreview } from "@/components/sections/WorksPreview";
@@ -48,7 +47,6 @@ export default async function HomePage({ params }: HomePageProps) {
     <>
       <Hero locale={locale} />
       <WorksPreview locale={locale} workItems={managedWorks} />
-      <Stats locale={locale} />
       <ServicesPreview locale={locale} />
       <Testimonials items={managedTestimonials} locale={locale} />
       <TeamSection groups={managedTeamGroups} locale={locale} />

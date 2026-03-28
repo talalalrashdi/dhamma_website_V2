@@ -8,10 +8,80 @@
 @import "@fontsource/cormorant-garamond/700.css";
 @import "tailwindcss";
 
+@font-face {
+  font-family: "DINNextLTArabic";
+  src:
+    local("DIN Next LT Arabic UltraLight"),
+    local("DINNextLTArabic-UltraLight");
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DINNextLTArabic";
+  src:
+    local("DIN Next LT Arabic Light"),
+    local("DINNextLTArabic-Light");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DINNextLTArabic";
+  src:
+    local("DIN Next LT Arabic Regular"),
+    local("DINNextLTArabic-Regular");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DINNextLTArabic";
+  src:
+    local("DIN Next LT Arabic Medium"),
+    local("DINNextLTArabic-Medium");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DINNextLTArabic";
+  src:
+    local("DIN Next LT Arabic Bold"),
+    local("DINNextLTArabic-Bold");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DINNextLTArabic";
+  src:
+    local("DIN Next LT Arabic Heavy"),
+    local("DINNextLTArabic-Heavy");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DINNextLTArabic";
+  src:
+    local("DIN Next LT Arabic Black"),
+    local("DINNextLTArabic-Black");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --font-arabic: "IBM Plex Sans Arabic";
+  --font-arabic: "DINNextLTArabic", "DIN Next LT Arabic", "IBM Plex Sans Arabic";
   --font-latin: "Cormorant Garamond";
   --color-primary: #1e464f;
   --color-primary-soft: #455d65;

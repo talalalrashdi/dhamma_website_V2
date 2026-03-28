@@ -1,6 +1,6 @@
 import { type LocalizedValue } from "@/lib/site-data";
 
-export type TeamGroupKey = "leadership" | "writing" | "digital" | "visual";
+export type TeamGroupKey = string;
 
 export type ManagedWorkCategory = {
   accent: string;

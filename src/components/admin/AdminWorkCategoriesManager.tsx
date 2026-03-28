@@ -200,7 +200,7 @@ export function AdminWorkCategoriesManager({
   return (
     <div className="min-h-screen bg-[#f5f6fa] text-[#161616]" dir="ltr">
       <div className="grid min-h-screen md:grid-cols-12">
-        <div className="order-1 min-w-0 md:col-span-9">
+        <div className="order-1 min-w-0 md:col-span-10">
           <div className="sticky top-0 z-20 border-b border-black/5 bg-[#f5f6fa]/88 backdrop-blur-xl">
             <div className="px-4 py-4 md:px-6 lg:px-8">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -532,7 +532,7 @@ export function AdminWorkCategoriesManager({
           </div>
         </div>
 
-        <aside className="order-2 hidden border-s border-black/5 bg-white/86 px-5 py-6 md:sticky md:top-0 md:col-span-3 md:flex md:h-screen md:flex-col">
+        <aside className="order-2 hidden border-s border-black/5 bg-white/86 px-5 py-6 md:sticky md:top-0 md:col-span-2 md:flex md:h-screen md:flex-col">
           <div className="pb-8">
             <p className="text-[1.65rem] font-black tracking-tight text-[#141414]">ضمة</p>
             <p className="mt-1 text-sm text-[#8a8f98]">Content control panel</p>
@@ -577,6 +577,15 @@ export function AdminWorkCategoriesManager({
                     {content.teamGroups.reduce((total, group) => total + group.members.length, 0)}
                   </span>
                 </Link>
+                <div className="ms-4 rounded-[1.4rem] border border-black/5 bg-[#fcfcfd] p-2">
+                  <Link
+                    className="flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-sm font-semibold text-[#3a4352] transition hover:bg-black/4"
+                    href="/admin/team-groups"
+                  >
+                    <LayoutGrid size={15} />
+                    الأقسام
+                  </Link>
+                </div>
                 <Link
                   className="flex w-full items-center justify-between rounded-full px-4 py-3 text-sm font-semibold text-[#3a4352] transition hover:bg-black/4"
                   href="/admin"
