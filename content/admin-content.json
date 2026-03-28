@@ -1,0 +1,658 @@
+{
+  "blogPosts": [
+    {
+      "slug": "brand-voice-in-arabic",
+      "section": {
+        "ar": "الكتابة الإبداعية",
+        "en": "Creative Writing"
+      },
+      "category": {
+        "ar": "رأي وخبرة",
+        "en": "Perspective"
+      },
+      "author": {
+        "ar": "هند البوسعيدية",
+        "en": "Hind Al Busaidi"
+      },
+      "readTime": {
+        "ar": "4 دقائق",
+        "en": "4 min read"
+      },
+      "title": {
+        "ar": "كيف نبني صوتًا عربيًا للعلامة لا يبدو مترجمًا",
+        "en": "How to build an Arabic brand voice that does not feel translated"
+      },
+      "excerpt": {
+        "ar": "الصوت العربي لا يبدأ من التعريب الحرفي، بل من فهم الإيقاع والسياق والنية الاتصالية.",
+        "en": "Arabic brand voice starts with rhythm, context, and communicative intent, not literal translation."
+      },
+      "content": {
+        "ar": [
+          "العلامات التي تنجح عربيًا ليست تلك التي تترجم رسائلها، بل التي تعيد كتابتها من جديد بما يناسب المتلقي العربي.",
+          "في ضمة، نبدأ من النبرة: كيف تبدو الشخصية؟ كيف تختصر؟ أين تتأنى؟ وما المفردات التي تتكرر بوصفها جزءًا من الهوية؟",
+          "بعد ذلك نربط النبرة بسياقات فعلية: واجهة رقمية، حملة موسمية، مادة تعريفية، أو رسالة رسمية. هنا فقط يظهر الصوت بوصفه نظامًا عمليًا لا وصفًا شاعريًا."
+        ],
+        "en": [
+          "Brands that succeed in Arabic do not merely translate their messages. They rewrite them for the audience they actually serve.",
+          "At Dhamma, we begin with tone: how the voice carries personality, where it shortens, where it slows down, and which words repeat as part of identity.",
+          "Then we test that tone in real settings: interface copy, campaigns, institutional pages, and formal communication. That is when voice becomes an operating system, not a mood board."
+        ]
+      }
+    },
+    {
+      "slug": "content-systems-for-institutions",
+      "section": {
+        "ar": "التواصل الرقمي",
+        "en": "Digital Communication"
+      },
+      "category": {
+        "ar": "محتوى مؤسسي",
+        "en": "Institutional Content"
+      },
+      "author": {
+        "ar": "راشد الحارثي",
+        "en": "Rashid Al Harthy"
+      },
+      "readTime": {
+        "ar": "5 دقائق",
+        "en": "5 min read"
+      },
+      "title": {
+        "ar": "لماذا تحتاج الجهات الكبيرة إلى نظام محتوى لا إلى منشورات متفرقة",
+        "en": "Why institutions need content systems instead of isolated posts"
+      },
+      "excerpt": {
+        "ar": "النشر المنتظم وحده لا يكفي. التميز يبدأ عندما يصبح المحتوى قابلًا للتكرار والقياس والتطوير.",
+        "en": "Consistency alone is not enough. Real maturity begins when content becomes repeatable, measurable, and improvable."
+      },
+      "content": {
+        "ar": [
+          "النظام التحريري الجيد يحدد الأولويات والمسؤوليات وأنواع الرسائل ونماذج المخرجات. هذا يمنح الفرق سرعة أعلى وجودة أكثر اتساقًا.",
+          "عندما نخطط للمحتوى المؤسسي، لا نبدأ من المنشور القادم فقط، بل من دورة كاملة: الفكرة، الإجازة، النشر، القياس، ثم التحسين.",
+          "هذا التفكير النظامي هو ما يجعل المؤسسة قادرة على الحفاظ على صوتها حتى مع تغير الفرق أو توسع القنوات."
+        ],
+        "en": [
+          "A strong editorial system defines priorities, responsibilities, message types, and reusable content models. That gives teams more speed and more consistency.",
+          "When planning institutional content, we do not start with the next post alone. We start with the whole cycle: idea, approval, publishing, measurement, and iteration.",
+          "This systems mindset is what allows institutions to keep a coherent voice even as teams shift and channels grow."
+        ]
+      }
+    },
+    {
+      "slug": "visual-identity-that-writes",
+      "section": {
+        "ar": "المحتوى البصري",
+        "en": "Visual Content"
+      },
+      "category": {
+        "ar": "هوية بصرية",
+        "en": "Visual Identity"
+      },
+      "author": {
+        "ar": "مها الكندية",
+        "en": "Maha Al Kandiyah"
+      },
+      "readTime": {
+        "ar": "3 دقائق",
+        "en": "3 min read"
+      },
+      "title": {
+        "ar": "حين تكتب الهوية البصرية رسالتها قبل أن تُقرأ",
+        "en": "When visual identity speaks before the copy is read"
+      },
+      "excerpt": {
+        "ar": "الصورة ليست إطارًا للنص فحسب، بل شريكًا في إنتاج المعنى وتثبيت الانطباع.",
+        "en": "Visual identity is not a frame around copy. It is a partner in producing meaning and memory."
+      },
+      "content": {
+        "ar": [
+          "المحتوى البصري الفعال لا يعيد شرح النص، بل يهيئ الذهن لاستقباله ويمنحه طابعًا شعوريًا واضحًا.",
+          "لهذا نربط اللون، والإيقاع، والمسافات، ونمط الصورة بغاية الرسالة نفسها، لا بذوق عابر أو موضة تصميمية.",
+          "كلما اقتربت الهوية من الرسالة، صار التواصل أسرع، وأصبحت العلامة أسهل تذكرًا."
+        ],
+        "en": [
+          "Effective visual content does not simply restate the copy. It prepares the audience to receive it and gives it an emotional signature.",
+          "That is why we connect color, rhythm, spacing, and image treatment to the message itself, not to passing design trends.",
+          "The closer identity gets to meaning, the faster communication works and the easier the brand becomes to remember."
+        ]
+      }
+    }
+  ],
+  "initialized": true,
+  "teamGroups": [
+    {
+      "accent": "bg-[linear-gradient(135deg,#1E464F_0%,#455D65_46%,#EACF9B_100%)]",
+      "count": 2,
+      "description": {
+        "ar": "قيادة تنسق الرؤية، وتبني العلاقات، وتربط بين الفكرة وصورتها النهائية داخل كل مشروع.",
+        "en": "Leadership that aligns the vision, builds partnerships, and connects the idea to its final outcome."
+      },
+      "key": "leadership",
+      "members": [
+        {
+          "email": "arwa@dhamma.om",
+          "image": "/team/asset-01.svg",
+          "instagram": "https://instagram.com/arwa.dhamma",
+          "linkedin": "https://linkedin.com/in/arwa-dhamma",
+          "name": {
+            "ar": "أروى السالمية",
+            "en": "Arwa Al Salmiya"
+          },
+          "title": {
+            "ar": "المديرة الإبداعية",
+            "en": "Creative Director"
+          },
+          "twitter": "https://x.com/arwa_dhamma"
+        },
+        {
+          "email": "muzoon@dhamma.om",
+          "image": "/team/asset-02.svg",
+          "instagram": "https://instagram.com/muzoon.dhamma",
+          "linkedin": "https://linkedin.com/in/muzoon-dhamma",
+          "name": {
+            "ar": "مزون المعمرية",
+            "en": "Muzoon Al Maamari"
+          },
+          "title": {
+            "ar": "مديرة الشراكات",
+            "en": "Partnerships Director"
+          },
+          "twitter": "https://x.com/muzoon_dhamma"
+        }
+      ],
+      "title": {
+        "ar": "الإدارة",
+        "en": "Leadership"
+      }
+    },
+    {
+      "accent": "bg-[linear-gradient(135deg,#17363D_0%,#1E464F_42%,#EACF9B_100%)]",
+      "count": 3,
+      "description": {
+        "ar": "كتابة، تحرير، وصياغة نبرة تصنع المعنى وتمنح كل مشروع لغته الخاصة.",
+        "en": "Writing, editing, and tone design that give every project its own language."
+      },
+      "key": "writing",
+      "members": [
+        {
+          "email": "shahd@dhamma.om",
+          "image": "/team/asset-03.svg",
+          "instagram": "https://instagram.com/shahd.dhamma",
+          "linkedin": "https://linkedin.com/in/shahd-dhamma",
+          "name": {
+            "ar": "شهد البلوشية",
+            "en": "Shahd Al Balushiya"
+          },
+          "title": {
+            "ar": "كاتبة أولى",
+            "en": "Senior Writer"
+          },
+          "twitter": "https://x.com/shahd_dhamma"
+        },
+        {
+          "email": "mayassa@dhamma.om",
+          "image": "/team/asset-04.svg",
+          "instagram": "https://instagram.com/mayassa.dhamma",
+          "linkedin": "https://linkedin.com/in/mayassa-dhamma",
+          "name": {
+            "ar": "مياسة المقبالية",
+            "en": "Mayassa Al Maqbaliya"
+          },
+          "title": {
+            "ar": "محررة محتوى",
+            "en": "Content Editor"
+          },
+          "twitter": "https://x.com/mayassa_dhamma"
+        },
+        {
+          "email": "amna@dhamma.om",
+          "image": "/team/asset-05.svg",
+          "instagram": "https://instagram.com/amna.dhamma",
+          "linkedin": "https://linkedin.com/in/amna-dhamma",
+          "name": {
+            "ar": "آمنة الشكيلية",
+            "en": "Amna Al Shukailiya"
+          },
+          "title": {
+            "ar": "استراتيجية نبرة",
+            "en": "Tone Strategist"
+          },
+          "twitter": "https://x.com/amna_dhamma"
+        }
+      ],
+      "title": {
+        "ar": "الكتابة الإبداعية",
+        "en": "Creative Writing"
+      }
+    },
+    {
+      "accent": "bg-[linear-gradient(135deg,#6B3B40_0%,#C27068_46%,#EACF9B_100%)]",
+      "count": 3,
+      "description": {
+        "ar": "فريق يحول الخطط إلى حملات، ويصنع حضورًا رقميًا متسقًا عبر المنصات.",
+        "en": "A team that turns plans into campaigns and builds a consistent digital presence across platforms."
+      },
+      "key": "digital",
+      "members": [
+        {
+          "email": "ruba@dhamma.om",
+          "image": "/team/asset-06.svg",
+          "instagram": "https://instagram.com/ruba.dhamma",
+          "linkedin": "https://linkedin.com/in/ruba-dhamma",
+          "name": {
+            "ar": "ربى الحارثية",
+            "en": "Ruba Al Harthy"
+          },
+          "title": {
+            "ar": "مديرة حسابات رقمية",
+            "en": "Digital Accounts Lead"
+          },
+          "twitter": "https://x.com/ruba_dhamma"
+        },
+        {
+          "email": "nujood@dhamma.om",
+          "image": "/team/asset-07.svg",
+          "instagram": "https://instagram.com/nujood.dhamma",
+          "linkedin": "https://linkedin.com/in/nujood-dhamma",
+          "name": {
+            "ar": "نجود الراشدية",
+            "en": "Nujood Al Rashidiya"
+          },
+          "title": {
+            "ar": "أخصائية حملات",
+            "en": "Campaign Specialist"
+          },
+          "twitter": "https://x.com/nujood_dhamma"
+        },
+        {
+          "email": "aisha@dhamma.om",
+          "image": "/team/asset-08.svg",
+          "instagram": "https://instagram.com/aisha.dhamma",
+          "linkedin": "https://linkedin.com/in/aisha-dhamma",
+          "name": {
+            "ar": "عائشة الهنائية",
+            "en": "Aisha Al Hinaiya"
+          },
+          "title": {
+            "ar": "مخططة محتوى",
+            "en": "Content Planner"
+          },
+          "twitter": "https://x.com/aisha_dhamma"
+        }
+      ],
+      "title": {
+        "ar": "التواصل الرقمي",
+        "en": "Digital Communication"
+      }
+    },
+    {
+      "accent": "bg-[linear-gradient(135deg,#1E464F_0%,#6E848A_48%,#EACF9B_100%)]",
+      "count": 4,
+      "description": {
+        "ar": "تصميم، هوية، وصناعة عناصر بصرية تعطي الرسالة هيئة محسوسة وسهلة التذكر.",
+        "en": "Design, identity, and visual craft that give the message a tangible and memorable form."
+      },
+      "key": "visual",
+      "members": [
+        {
+          "email": "noura@dhamma.om",
+          "image": "/team/asset-09.svg",
+          "instagram": "https://instagram.com/noura.dhamma",
+          "linkedin": "https://linkedin.com/in/noura-dhamma",
+          "name": {
+            "ar": "نورة الفارسية",
+            "en": "Noura Al Farsiya"
+          },
+          "title": {
+            "ar": "مصممة هوية",
+            "en": "Identity Designer"
+          },
+          "twitter": "https://x.com/noura_dhamma"
+        },
+        {
+          "email": "bayan@dhamma.om",
+          "image": "/team/asset-10.svg",
+          "instagram": "https://instagram.com/bayan.dhamma",
+          "linkedin": "https://linkedin.com/in/bayan-dhamma",
+          "name": {
+            "ar": "بيان الكندية",
+            "en": "Bayan Al Kindiya"
+          },
+          "title": {
+            "ar": "مصممة جرافيك",
+            "en": "Graphic Designer"
+          },
+          "twitter": "https://x.com/bayan_dhamma"
+        },
+        {
+          "email": "mayar@dhamma.om",
+          "image": "/team/asset-11.svg",
+          "instagram": "https://instagram.com/mayar.dhamma",
+          "linkedin": "https://linkedin.com/in/mayar-dhamma",
+          "name": {
+            "ar": "ميار الهنائية",
+            "en": "Mayar Al Hinaiya"
+          },
+          "title": {
+            "ar": "مصممة محتوى",
+            "en": "Content Designer"
+          },
+          "twitter": "https://x.com/mayar_dhamma"
+        },
+        {
+          "email": "jood@dhamma.om",
+          "image": "/team/asset-12.svg",
+          "instagram": "https://instagram.com/jood.dhamma",
+          "linkedin": "https://linkedin.com/in/jood-dhamma",
+          "name": {
+            "ar": "جود الحبسية",
+            "en": "Jood Al Habsiya"
+          },
+          "title": {
+            "ar": "محررة مرئية",
+            "en": "Visual Editor"
+          },
+          "twitter": "https://x.com/jood_dhamma"
+        }
+      ],
+      "title": {
+        "ar": "المحتوى البصري",
+        "en": "Visual Content"
+      }
+    }
+  ],
+  "testimonials": [
+    {
+      "portrait": "/testimonials/thuraya.svg",
+      "author": {
+        "ar": "ثريا الحارثية",
+        "en": "Thuraya Al Harthy"
+      },
+      "role": {
+        "ar": "رئيس قسم بوابة عماننا الإلكترونية",
+        "en": "Head of Omanuna Portal"
+      },
+      "quote": {
+        "ar": "فريق متمكن ومحترف في الكتابة والترجمة، يوازن بين الدقة والذوق ويعرف كيف يصوغ الرسائل بما يلائم المؤسسة والجمهور.",
+        "en": "A capable and professional team in writing and translation, balancing precision with taste and shaping messages for both institution and audience."
+      }
+    },
+    {
+      "portrait": "/testimonials/marwa.svg",
+      "author": {
+        "ar": "مروى الكندية",
+        "en": "Marwa Al Kandiyah"
+      },
+      "role": {
+        "ar": "أخصائي إعلام رقمي، الأمانة العامة لمجلس المناقصات",
+        "en": "Digital Media Specialist, Tender Board Secretariat"
+      },
+      "quote": {
+        "ar": "يعرف فريق ضمة كيف يحول الأفكار إلى نصوص مدهشة قابلة للنشر والتنفيذ، مع مرونة واضحة في التعاطي مع المتغيرات.",
+        "en": "Dhamma knows how to turn ideas into remarkable, publishable copy, with clear flexibility when priorities change."
+      }
+    },
+    {
+      "portrait": "/testimonials/sumaya.svg",
+      "author": {
+        "ar": "سمية الندابية",
+        "en": "Sumaya Al Nadabiyah"
+      },
+      "role": {
+        "ar": "رئيس قسم التواصل، الأكاديمية السلطانية للإدارة",
+        "en": "Head of Communications, Royal Academy of Management"
+      },
+      "quote": {
+        "ar": "لمسنا في فريقهم من المرونة والالتزام والدقة ما يجعلهم شريكًا يعتمد عليه في المشاريع المؤسسية الممتدة.",
+        "en": "Their flexibility, commitment, and precision make them a dependable partner for long-running institutional projects."
+      }
+    },
+    {
+      "portrait": "/testimonials/dawood.svg",
+      "author": {
+        "ar": "داوود السلماني",
+        "en": "Dawood Al Salmani"
+      },
+      "role": {
+        "ar": "اختصاصي إعلام رقمي، شركة بيئة",
+        "en": "Digital Media Specialist, Beah"
+      },
+      "quote": {
+        "ar": "رواد في قطاع الكتابة الإبداعية والكتابة التخصصية، ويملكون حسًا لغويًا واضحًا ينعكس مباشرة على جودة المخرجات.",
+        "en": "They are leaders in creative and specialized writing, with a linguistic sensibility that clearly raises output quality."
+      }
+    }
+  ],
+  "works": [
+    {
+      "slug": "omanuna-voice-system",
+      "category": "creative-writing",
+      "title": {
+        "ar": "نظام صوت بوابة عماننا",
+        "en": "Omanuna Voice System"
+      },
+      "client": {
+        "ar": "بوابة عماننا الإلكترونية",
+        "en": "Omanuna Portal"
+      },
+      "excerpt": {
+        "ar": "صياغة نبرة تحريرية ومجموعة نصوص تحريرية موحدة لواجهة المنصة ومحتواها التعريفي.",
+        "en": "A cohesive editorial tone and content system for the platform interface and narrative copy."
+      },
+      "summary": {
+        "ar": "عملنا على بناء صوت تحريري يعكس الثقة والوضوح، مع دليل عملي يساعد الفرق على الكتابة المتسقة عبر المنصة.",
+        "en": "We shaped an editorial voice that balances trust and clarity, then translated it into a practical writing guide for teams."
+      },
+      "deliverables": {
+        "ar": [
+          "دليل نبرة العلامة",
+          "رسائل الواجهة",
+          "صفحات تعريفية",
+          "قوالب محتوى"
+        ],
+        "en": [
+          "Tone of voice guide",
+          "Interface messaging",
+          "About pages",
+          "Content templates"
+        ]
+      },
+      "results": {
+        "ar": [
+          "رفع اتساق الرسائل عبر المنصة.",
+          "تسريع مراجعات المحتوى الداخلي.",
+          "تحسين وضوح الرسائل الموجهة للجمهور."
+        ],
+        "en": [
+          "More consistent messaging across the platform.",
+          "Faster internal content reviews.",
+          "Clearer public-facing communication."
+        ]
+      }
+    },
+    {
+      "slug": "tenders-digital-campaigns",
+      "category": "digital-communication",
+      "title": {
+        "ar": "حملات مجلس المناقصات الرقمية",
+        "en": "Tender Board Digital Campaigns"
+      },
+      "client": {
+        "ar": "الأمانة العامة لمجلس المناقصات",
+        "en": "Tender Board Secretariat"
+      },
+      "excerpt": {
+        "ar": "تصميم أفكار حملات ونصوص محتوى رقمي وحزم نشر لمنصات التواصل الرسمية.",
+        "en": "Campaign concepts, digital copy, and publishing packs for the official social channels."
+      },
+      "summary": {
+        "ar": "حوّلنا الرسائل الإدارية الثقيلة إلى محتوى رقمي واضح وجذاب يدعم الحضور المؤسسي ويحفز التفاعل.",
+        "en": "We turned complex institutional messaging into digestible digital communication that performs on social platforms."
+      },
+      "deliverables": {
+        "ar": [
+          "أفكار حملات",
+          "نصوص منشورات",
+          "تقويم محتوى",
+          "توصيات إعلان مدفوع"
+        ],
+        "en": [
+          "Campaign ideas",
+          "Social captions",
+          "Content calendar",
+          "Paid media recommendations"
+        ]
+      },
+      "results": {
+        "ar": [
+          "زيادة انتظام النشر.",
+          "وضوح أكبر في الرسائل التوعوية.",
+          "قابلية أعلى لإعادة استخدام الأصول التحريرية."
+        ],
+        "en": [
+          "More consistent publishing rhythm.",
+          "Sharper awareness messaging.",
+          "Higher reuse of editorial assets."
+        ]
+      }
+    },
+    {
+      "slug": "sra-visual-library",
+      "category": "visual-content",
+      "title": {
+        "ar": "مكتبة الأكاديمية البصرية",
+        "en": "SRA Visual Library"
+      },
+      "client": {
+        "ar": "الأكاديمية السلطانية للإدارة",
+        "en": "Royal Academy of Management"
+      },
+      "excerpt": {
+        "ar": "إنتاج مكتبة تصميمية مرنة لمنشورات البرامج والفعاليات والرسائل المؤسسية.",
+        "en": "A modular visual library for program announcements, event coverage, and institutional communication."
+      },
+      "summary": {
+        "ar": "بنينا نظامًا بصريًا يوازن بين الرسمية والحداثة، ويمنح فريق الأكاديمية سرعة في التنفيذ دون التضحية بالجودة.",
+        "en": "We created a visual system that balances authority and modernity while speeding up internal execution."
+      },
+      "deliverables": {
+        "ar": [
+          "قوالب تصميم",
+          "معالجة لونية",
+          "أسلوب صور",
+          "حزمة فعاليات"
+        ],
+        "en": [
+          "Design templates",
+          "Color treatment",
+          "Image style",
+          "Event toolkit"
+        ]
+      },
+      "results": {
+        "ar": [
+          "تسريع الإنتاج الداخلي للمحتوى البصري.",
+          "مظهر أكثر اتساقًا للمنشورات.",
+          "قابلية أعلى لتوسيع النظام التصميمي."
+        ],
+        "en": [
+          "Faster internal visual production.",
+          "More consistent publishing aesthetics.",
+          "A design system ready to scale."
+        ]
+      }
+    },
+    {
+      "slug": "beah-knowledge-series",
+      "category": "creative-writing",
+      "title": {
+        "ar": "سلسلة بيئة المعرفية",
+        "en": "Beah Knowledge Series"
+      },
+      "client": {
+        "ar": "شركة بيئة",
+        "en": "Beah"
+      },
+      "excerpt": {
+        "ar": "سلسلة مقالات ونصوص توعوية تبسط الموضوعات البيئية وتربطها بالحياة اليومية.",
+        "en": "A content series that simplifies environmental themes and ties them to everyday life."
+      },
+      "summary": {
+        "ar": "ركزنا على لغة سلسة وإيقاع قصير يجعل المفاهيم البيئية أقرب إلى الناس وأكثر قابلية للمشاركة.",
+        "en": "We focused on clear, shareable language that makes environmental concepts easier to understand and spread."
+      },
+      "deliverables": {
+        "ar": [
+          "سلسلة مقالات",
+          "رسائل توعوية",
+          "نصوص حملات",
+          "أدلة تحريرية"
+        ],
+        "en": [
+          "Article series",
+          "Awareness messages",
+          "Campaign copy",
+          "Editorial guidance"
+        ]
+      },
+      "results": {
+        "ar": [
+          "لغة أكثر قربًا من الجمهور.",
+          "قابلية أعلى لإعادة نشر المحتوى.",
+          "مرجعية تحريرية ثابتة للحملات اللاحقة."
+        ],
+        "en": [
+          "Audience-friendly language.",
+          "Higher content reusability.",
+          "A stable editorial base for future campaigns."
+        ]
+      }
+    },
+    {
+      "slug": "riyada-entrepreneur-stories",
+      "category": "digital-communication",
+      "title": {
+        "ar": "حكايات ريادة المؤسسية",
+        "en": "Riyada Entrepreneur Stories"
+      },
+      "client": {
+        "ar": "هيئة تنمية المؤسسات الصغيرة والمتوسطة",
+        "en": "SME Development Authority"
+      },
+      "excerpt": {
+        "ar": "سلسلة قصص رقمية ومنشورات مرئية تبرز أثر البرامج الريادية بلغة قريبة من رواد الأعمال.",
+        "en": "A digital storytelling series that highlights entrepreneurship programs in language closer to founders and small businesses."
+      },
+      "summary": {
+        "ar": "بنينا مسارًا تحريريًا وبصريًا يربط الرسائل المؤسسية بقصص المستفيدين، ويحوّل الأثر إلى محتوى سريع الفهم وسهل المشاركة.",
+        "en": "We built an editorial and visual system that connects institutional messaging to beneficiary stories and turns impact into content that is clear and widely shareable."
+      },
+      "deliverables": {
+        "ar": [
+          "سلسلة قصص رقمية",
+          "قوالب منشورات",
+          "رسائل حملة",
+          "دليل نبرة المحتوى"
+        ],
+        "en": [
+          "Digital story series",
+          "Post templates",
+          "Campaign messaging",
+          "Tone of voice guide"
+        ]
+      },
+      "results": {
+        "ar": [
+          "إبراز أثر البرامج بطريقة أقرب للجمهور.",
+          "رفع قابلية مشاركة القصص عبر المنصات.",
+          "توحيد اللغة بين الفرق التحريرية والبصرية."
+        ],
+        "en": [
+          "A clearer public view of program impact.",
+          "More shareable stories across platforms.",
+          "Stronger alignment between editorial and visual teams."
+        ]
+      }
+    }
+  ]
+}

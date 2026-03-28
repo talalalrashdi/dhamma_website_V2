@@ -1,0 +1,72 @@
+{
+  "site": {
+    "name": "Dhamma",
+    "nameLatin": "Dhamma",
+    "tagline": "Dhamma, every text deserves its completion",
+    "description": "An Omani creative house for professional writing, translation, digital communication, and visual storytelling."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "works": "Works",
+    "store": "Store",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "actions": {
+    "learnMore": "Learn more",
+    "viewWorks": "View our work",
+    "allServices": "All services",
+    "allWorks": "All works",
+    "readMore": "Read more",
+    "contactUs": "Start a project",
+    "discoverService": "Explore service",
+    "visitStore": "Visit store",
+    "addToCart": "Add to cart",
+    "remove": "Remove",
+    "checkout": "Start checkout",
+    "bookCall": "Book a discovery call"
+  },
+  "labels": {
+    "featured": "Featured",
+    "deliverables": "Deliverables",
+    "results": "Results",
+    "overview": "Overview",
+    "quickLinks": "Quick links",
+    "contact": "Contact",
+    "follow": "Follow",
+    "womenLed": "85% of the team are women",
+    "comingSoon": "Coming soon",
+    "cart": "Cart"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "switch": "العربية"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "contactForm": {
+    "name": "Your name",
+    "email": "Your email",
+    "phone": "Phone number",
+    "purpose": "Contact purpose",
+    "purposeCreativeWriting": "Creative Writing",
+    "purposeDigitalCommunication": "Digital Communication",
+    "purposeVisualContent": "Visual Content",
+    "message": "Tell us about your project",
+    "submit": "Send message",
+    "success": "Your message was sent. We will get back to you shortly.",
+    "error": "The message could not be sent right now. Please try again later.",
+    "helper": "We usually reply within one business day."
+  },
+  "store": {
+    "summary": "Order summary",
+    "empty": "Your cart is empty.",
+    "integration": "Stripe is wired in code and only needs environment keys to activate payments."
+  }
+}

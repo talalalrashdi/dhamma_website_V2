@@ -1,0 +1,72 @@
+{
+  "site": {
+    "name": "ضمة",
+    "nameLatin": "Dhamma",
+    "tagline": "ضمة، لكل نصٍ تتمة",
+    "description": "بيت إبداعي عُماني متخصص في الكتابة الاحترافية والترجمة والتواصل الرقمي والمحتوى البصري."
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "services": "الخدمات",
+    "works": "الأعمال",
+    "store": "المتجر",
+    "blog": "المدونة",
+    "contact": "تواصل معنا"
+  },
+  "actions": {
+    "learnMore": "تعرّف علينا",
+    "viewWorks": "اطلع على أعمالنا",
+    "allServices": "جميع الخدمات",
+    "allWorks": "جميع الأعمال",
+    "readMore": "اقرأ المزيد",
+    "contactUs": "ابدأ مشروعك",
+    "discoverService": "استكشف الخدمة",
+    "visitStore": "اطلع على المتجر",
+    "addToCart": "أضف للسلة",
+    "remove": "إزالة",
+    "checkout": "تهيئة الدفع",
+    "bookCall": "احجز مكالمة تعريفية"
+  },
+  "labels": {
+    "featured": "مختارات",
+    "deliverables": "المخرجات",
+    "results": "النتائج",
+    "overview": "نظرة عامة",
+    "quickLinks": "روابط سريعة",
+    "contact": "تواصل",
+    "follow": "تابعنا",
+    "womenLed": "85% من فريق العمل من النساء",
+    "comingSoon": "قريبًا",
+    "cart": "السلة"
+  },
+  "theme": {
+    "light": "فاتح",
+    "dark": "داكن"
+  },
+  "language": {
+    "switch": "English"
+  },
+  "footer": {
+    "rights": "جميع الحقوق محفوظة."
+  },
+  "contactForm": {
+    "name": "اسمك الكريم",
+    "email": "بريدك الإلكتروني",
+    "phone": "رقم هاتفك",
+    "purpose": "غرض التواصل",
+    "purposeCreativeWriting": "الكتابة الإبداعية",
+    "purposeDigitalCommunication": "التواصل الرقمي",
+    "purposeVisualContent": "المحتوى البصري",
+    "message": "اترك رسالتك هنا",
+    "submit": "أرسل رسالتك",
+    "success": "وصلتنا رسالتك وسنتواصل معك قريبًا.",
+    "error": "تعذر إرسال الرسالة الآن. حاول مرة أخرى بعد قليل.",
+    "helper": "نرد عادة خلال يوم عمل واحد."
+  },
+  "store": {
+    "summary": "ملخص الطلب",
+    "empty": "السلة فارغة حاليًا.",
+    "integration": "ربط Stripe جاهز برمجيًا ويتطلب فقط مفاتيح البيئة لتفعيل الدفع."
+  }
+}
