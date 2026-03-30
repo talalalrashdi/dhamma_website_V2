@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { BlogContentRenderer } from "@/components/blog/BlogContentRenderer";
+import { BlogPostCover } from "@/components/blog/BlogPostCover";
 import { PageHero } from "@/components/shared/PageHero";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import {
@@ -61,16 +63,22 @@ export default async function BlogDetailsPage({ params }: BlogDetailsPageProps) 
       />
 
       <article className="section py-10 md:py-14">
-        <div className="mx-auto max-w-4xl space-y-5">
-          {localize(post.content, locale).map((paragraph, index) => (
-            <ScrollReveal
-              className="glass-card rounded-[1.8rem] p-6 md:p-8"
-              delay={index * 0.06}
-              key={paragraph}
-            >
-              <p className="text-lg leading-9">{paragraph}</p>
-            </ScrollReveal>
-          ))}
+        <div className="mx-auto max-w-4xl space-y-6">
+          <ScrollReveal delay={0.04}>
+            <BlogPostCover
+              category={localize(post.section, locale)}
+              className="h-[18rem] md:h-[24rem]"
+              image={post.coverImage}
+              title={localize(post.title, locale)}
+            />
+          </ScrollReveal>
+
+          <ScrollReveal
+            className="glass-card rounded-[1.8rem] p-6 md:p-8"
+            delay={0.08}
+          >
+            <BlogContentRenderer contentHtml={localize(post.content, locale)} />
+          </ScrollReveal>
         </div>
       </article>
     </>

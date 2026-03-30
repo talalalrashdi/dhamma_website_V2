@@ -4,12 +4,13 @@ import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { useRouter } from "@/i18n/navigation";
-import { localize, type AppLocale, type StoreProduct } from "@/lib/site-data";
+import { type ManagedStoreProduct } from "@/lib/cms-types";
+import { localize, type AppLocale } from "@/lib/site-data";
 import { useCartStore } from "@/store/cartStore";
 
 interface StoreFloatingPurchaseBarProps {
   locale: AppLocale;
-  product: StoreProduct;
+  product: ManagedStoreProduct;
 }
 
 export function StoreFloatingPurchaseBar({

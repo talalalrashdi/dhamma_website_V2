@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { Footer } from "@/components/layout/Footer";
+import { AppShell } from "@/components/layout/AppShell";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { createMetadata } from "@/lib/metadata";
@@ -51,10 +51,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider>
             <SmoothScrollProvider>
-              <div className="page-shell">
-                <main className="relative pb-8">{children}</main>
-                <Footer />
-              </div>
+              <AppShell>{children}</AppShell>
             </SmoothScrollProvider>
           </ThemeProvider>
         </NextIntlClientProvider>

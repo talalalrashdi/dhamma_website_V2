@@ -165,7 +165,7 @@ export function Testimonials({
 
   return (
     <section
-      className="relative w-full overflow-hidden pb-16 pt-8 md:pb-20 md:pt-10"
+      className="relative w-full overflow-hidden pb-16 pt-20 md:pb-20 md:pt-24"
       ref={sectionRef}
     >
       <motion.div

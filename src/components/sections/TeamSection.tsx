@@ -125,7 +125,7 @@ export function TeamSection({
   }
 
   return (
-    <section className="w-full py-16 md:py-20">
+    <section className="w-full pb-16 pt-20 md:pb-20 md:pt-24">
       <div className="w-full px-6 md:px-8 lg:px-10">
         <ScrollReveal>
           <div className="relative overflow-hidden rounded-[2.8rem] bg-[linear-gradient(180deg,rgba(247,241,229,0.96),rgba(255,255,255,0.88))] p-6 shadow-[0_32px_100px_rgba(30,70,79,0.1)] dark:bg-[linear-gradient(180deg,rgba(17,24,28,0.88),rgba(17,24,28,0.78))] md:p-8 lg:p-10">

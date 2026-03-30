@@ -186,7 +186,7 @@ export function PageHero({
         )}
       </motion.div>
 
-      <div className="section relative z-10 w-full pb-10 pt-28 md:pb-12 md:pt-32">
+      <div className="section relative z-10 w-full pb-10 pt-36 md:pb-12 md:pt-40">
         <ScrollReveal className="max-w-4xl">
           {breadcrumb.length > 0 ? (
             <nav className="flex flex-wrap items-center gap-2 text-sm text-white/72">

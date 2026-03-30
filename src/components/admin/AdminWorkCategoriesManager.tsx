@@ -5,7 +5,6 @@ import {
   BookText,
   BriefcaseBusiness,
   ChevronDown,
-  CircleUserRound,
   ExternalLink,
   LayoutGrid,
   LogOut,
@@ -14,17 +13,26 @@ import {
   Save,
   Search,
   Settings2,
+  ShoppingBag,
   Sparkles,
   Trash2,
   Users,
 } from "lucide-react";
 import { type ReactNode, useMemo, useRef, useState, useTransition } from "react";
 
+import { AdminProfileMenu } from "@/components/admin/AdminProfileMenu";
 import { Link, useRouter } from "@/i18n/navigation";
+import { GradientEditor } from "@/components/admin/GradientEditor";
+import { getAdminRoleLabel } from "@/lib/admin-users";
 import { type AppLocale } from "@/lib/site-data";
-import { type ManagedContent, type ManagedWorkCategory } from "@/lib/cms-types";
+import {
+  type ManagedAdminUser,
+  type ManagedContent,
+  type ManagedWorkCategory,
+} from "@/lib/cms-types";
 
 type AdminWorkCategoriesManagerProps = {
+  currentUser: ManagedAdminUser;
   initialContent: ManagedContent;
   locale: AppLocale;
 };
@@ -72,6 +80,7 @@ function softPanelClassName(extra = "") {
 }
 
 export function AdminWorkCategoriesManager({
+  currentUser,
   initialContent,
   locale,
 }: AdminWorkCategoriesManagerProps) {
@@ -247,16 +256,11 @@ export function AdminWorkCategoriesManager({
                   >
                     <Settings2 size={16} />
                   </button>
-                  <div className="flex items-center gap-3 rounded-full border border-black/6 bg-white px-3 py-2.5">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#eef1f5] text-[#17181b]">
-                      <CircleUserRound size={18} />
-                    </span>
-                    <div className="text-start leading-tight">
-                      <p className="text-sm font-black text-[#17181b]">مدير الموقع</p>
-                      <p className="mt-1 text-xs text-[#8a8f98]">dr.usb3@gmail.com</p>
-                    </div>
-                    <ChevronDown className="text-[#8a8f98]" size={15} />
-                  </div>
+                  <AdminProfileMenu
+                    isLoggingOut={isLoggingOut}
+                    onLogout={logout}
+                    user={currentUser}
+                  />
                 </div>
               </div>
             </div>
@@ -442,7 +446,8 @@ export function AdminWorkCategoriesManager({
                           />
                         </Field>
                         <Field label="تدرج اللون">
-                          <TextInput
+                          <GradientEditor
+                            mode="work"
                             onChange={(value) =>
                               updateContent((draft) => {
                                 draft.workCategories[selectedCategoryIndex].accent = value;
@@ -610,7 +615,33 @@ export function AdminWorkCategoriesManager({
                     {content.testimonials.length}
                   </span>
                 </Link>
+                <Link
+                  className="flex w-full items-center justify-between rounded-full px-4 py-3 text-sm font-semibold text-[#3a4352] transition hover:bg-black/4"
+                  href="/admin/users"
+                >
+                  <span className="flex items-center gap-3">
+                    <Users size={16} />
+                    المستخدمين
+                  </span>
+                  <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-[#eef1f5] px-1.5 text-xs font-bold text-[#636b77]">
+                    {content.users.length}
+                  </span>
+                </Link>
               </div>
+            </div>
+            <div className="space-y-1.5">
+              <Link
+                className="flex w-full items-center justify-between rounded-full px-4 py-3 text-sm font-semibold text-[#3a4352] transition hover:bg-black/4"
+                href="/admin/store"
+              >
+                <span className="flex items-center gap-3">
+                  <ShoppingBag size={16} />
+                  المتجر
+                </span>
+                <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-[#eef1f5] px-1.5 text-xs font-bold text-[#636b77]">
+                  {content.storeProducts.length}
+                </span>
+              </Link>
             </div>
 
             <div>
@@ -641,9 +672,9 @@ export function AdminWorkCategoriesManager({
 
           <div className="mt-auto space-y-3" dir="rtl">
             <div className="rounded-[1.6rem] border border-black/5 bg-[#fcfcfd] p-4">
-              <p className="text-sm font-black text-[#20242c]">حالة الجلسة</p>
+              <p className="text-sm font-black text-[#20242c]">المستخدم الحالي</p>
               <p className="mt-2 text-sm leading-7 text-[#8a8f98]">
-                مدير الموقع مسجل الدخول ويمكنه تعديل المحتوى وحفظه مباشرة.
+                {currentUser.name} مسجل الدخول بصلاحية {getAdminRoleLabel(currentUser.role, locale)}.
               </p>
             </div>
             <button

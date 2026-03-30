@@ -80,7 +80,7 @@ export function ServicesPreview({ locale }: { locale: AppLocale }) {
         };
 
   return (
-    <section className="w-full bg-[linear-gradient(180deg,rgba(255,255,255,0.72),rgba(247,241,229,0.92))] py-14 dark:bg-[linear-gradient(180deg,rgba(17,24,28,0.86),rgba(17,24,28,0.94))]">
+    <section className="w-full bg-[linear-gradient(180deg,rgba(255,255,255,0.72),rgba(247,241,229,0.92))] pb-14 pt-24 dark:bg-[linear-gradient(180deg,rgba(17,24,28,0.86),rgba(17,24,28,0.94))] md:pt-28">
       <ScrollReveal>
         <div className="w-full px-6 md:px-8 lg:px-10">
           <div className="overflow-hidden p-5 md:p-7">

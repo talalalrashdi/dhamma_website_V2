@@ -4,8 +4,16 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/shared/PageHero";
 import { StorePanel } from "@/components/store/StorePanel";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import {
+  getManagedStoreCategories,
+  getManagedStoreProducts,
+  getManagedStoreSettings,
+} from "@/lib/cms-server";
+import { localize } from "@/lib/site-data";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale } from "@/lib/site-data";
+
+export const dynamic = "force-dynamic";
 
 interface StorePageProps {
   params: Promise<{ locale: string }>;
@@ -28,28 +36,25 @@ export default async function StorePage({ params }: StorePageProps) {
   }
 
   setRequestLocale(locale);
+  const [categories, products, settings] = await Promise.all([
+    getManagedStoreCategories(),
+    getManagedStoreProducts(),
+    getManagedStoreSettings(),
+  ]);
 
   return (
     <>
       <PageHero
         breadcrumb={[]}
-        description={
-          locale === "ar"
-            ? "منتجات وباقات قابلة للشراء موزعة على مسارات ضمة، مع تصنيفات واضحة وسلة جاهزة لإتمام الطلب."
-            : "Purchasable products and starter packages organized by Dhamma service tracks, with categories and a working cart."
-        }
+        description={localize(settings.description, locale)}
         eyebrow={locale === "ar" ? "المتجر" : "Store"}
         theme="store"
-        title={
-          locale === "ar"
-            ? "منتجات جاهزة تخدم النص والصورة والحضور."
-            : "Ready-made products for language, visuals, and presence."
-        }
+        title={localize(settings.title, locale)}
       />
 
       <div className="section py-10 md:py-14">
         <ScrollReveal>
-          <StorePanel />
+          <StorePanel categories={categories} products={products} />
         </ScrollReveal>
       </div>
     </>

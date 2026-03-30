@@ -2,7 +2,10 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
-import { isAdminAuthenticated } from "@/lib/admin-auth";
+import {
+  getAuthenticatedAdminUser,
+  isAdminAuthenticated,
+} from "@/lib/admin-auth";
 import { getManagedContent } from "@/lib/cms-server";
 import { getLocalePath } from "@/lib/locale-path";
 import { createMetadata } from "@/lib/metadata";
@@ -12,6 +15,7 @@ export const dynamic = "force-dynamic";
 
 interface AdminPageProps {
   params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ tab?: string }>;
 }
 
 export async function generateMetadata({ params }: AdminPageProps) {
@@ -23,8 +27,12 @@ export async function generateMetadata({ params }: AdminPageProps) {
   );
 }
 
-export default async function AdminPage({ params }: AdminPageProps) {
+export default async function AdminPage({
+  params,
+  searchParams,
+}: AdminPageProps) {
   const { locale } = await params;
+  const resolvedSearchParams = await searchParams;
 
   if (!isLocale(locale)) {
     notFound();
@@ -37,6 +45,21 @@ export default async function AdminPage({ params }: AdminPageProps) {
   }
 
   const content = await getManagedContent();
+  const currentUser = await getAuthenticatedAdminUser();
+  const initialTab =
+    resolvedSearchParams?.tab === "works" ||
+    resolvedSearchParams?.tab === "team" ||
+    resolvedSearchParams?.tab === "blog" ||
+    resolvedSearchParams?.tab === "testimonials"
+      ? resolvedSearchParams.tab
+      : undefined;
 
-  return <AdminDashboard initialContent={content} locale={locale} />;
+  return (
+    <AdminDashboard
+      currentUser={currentUser ?? content.users[0]!}
+      initialContent={content}
+      initialTab={initialTab}
+      locale={locale}
+    />
+  );
 }

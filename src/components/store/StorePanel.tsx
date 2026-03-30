@@ -6,15 +6,16 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Link } from "@/i18n/navigation";
-import {
-  localize,
-  serviceCategories,
-  storeProducts,
-  type AppLocale,
-} from "@/lib/site-data";
+import { type ManagedStoreCategory, type ManagedStoreProduct } from "@/lib/cms-types";
+import { localize, type AppLocale } from "@/lib/site-data";
 import { useCartStore } from "@/store/cartStore";
 
-export function StorePanel() {
+interface StorePanelProps {
+  categories: ManagedStoreCategory[];
+  products: ManagedStoreProduct[];
+}
+
+export function StorePanel({ categories: storeCategories, products }: StorePanelProps) {
   const locale = useLocale() as AppLocale;
   const t = useTranslations();
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -32,24 +33,24 @@ export function StorePanel() {
       slug: "all",
       label: locale === "ar" ? "كل المنتجات" : "All products",
     },
-    ...serviceCategories
-      .filter((service) => storeProducts.some((product) => product.category === service.slug))
-      .map((service) => ({
+    ...storeCategories
+      .filter((category) => products.some((product) => product.category === category.slug))
+      .map((category) => ({
         icon:
-          service.slug === "creative-writing"
+          category.slug === "creative-writing"
             ? PenTool
-            : service.slug === "digital-communication"
+            : category.slug === "digital-communication"
               ? Megaphone
               : Palette,
-        slug: service.slug,
-        label: localize(service.title, locale),
+        slug: category.slug,
+        label: localize(category.title, locale),
       })),
   ];
 
   const filteredProducts =
     activeCategory === "all"
-      ? storeProducts
-      : storeProducts.filter((product) => product.category === activeCategory);
+      ? products
+      : products.filter((product) => product.category === activeCategory);
 
   return (
     <div>
@@ -89,7 +90,7 @@ export function StorePanel() {
 
       <div className="grid justify-center gap-6 lg:grid-cols-2">
         {filteredProducts.map((product) => {
-          const service = serviceCategories.find((item) => item.slug === product.category);
+          const service = storeCategories.find((item) => item.slug === product.category);
 
           return (
             <article

@@ -2,6 +2,7 @@ import { ArrowUpRight, BookOpenText, FolderKanban, Tags, UserRoundPen } from "lu
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { BlogPostCover } from "@/components/blog/BlogPostCover";
 import { PageHero } from "@/components/shared/PageHero";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Link } from "@/i18n/navigation";
@@ -163,7 +164,14 @@ export default async function BlogPage({ params }: BlogPageProps) {
           <div className="min-w-0 flex-1 space-y-5">
             {managedBlogPosts.map((post, index) => (
               <ScrollReveal className="glass-card rounded-[2rem] p-6 md:p-7" delay={index * 0.08} key={post.slug}>
-                <div className="flex flex-wrap items-center gap-2">
+                <BlogPostCover
+                  category={localize(post.section, locale)}
+                  className="h-[16rem] md:h-[19rem]"
+                  image={post.coverImage}
+                  title={localize(post.title, locale)}
+                />
+
+                <div className="mt-6 flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-black text-white">
                     {localize(post.category, locale)}
                   </span>

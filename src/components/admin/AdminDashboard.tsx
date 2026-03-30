@@ -4,8 +4,10 @@ import {
   Bell,
   BookText,
   BriefcaseBusiness,
+  Check,
+  CircleCheckBig,
+  CircleDashed,
   ChevronDown,
-  CircleUserRound,
   ExternalLink,
   LayoutGrid,
   LogOut,
@@ -14,20 +16,36 @@ import {
   Save,
   Search,
   Settings2,
+  ShoppingBag,
   Sparkles,
   Trash2,
+  Upload,
   Users,
+  X,
   type LucideIcon,
 } from "lucide-react";
-import { type ReactNode, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import Image from "next/image";
+import {
+  type ChangeEvent,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 
+import { AdminProfileMenu } from "@/components/admin/AdminProfileMenu";
+import { BlogPostCover } from "@/components/blog/BlogPostCover";
 import { Link, useRouter } from "@/i18n/navigation";
+import { getAdminRoleLabel } from "@/lib/admin-users";
 import {
   type AppLocale,
 } from "@/lib/site-data";
 import {
-  type ManagedBlogPost,
+  type ManagedAdminUser,
   type ManagedContent,
+  type ManagedTeamGroup,
   type ManagedTeamMember,
   type ManagedTestimonial,
   type ManagedWork,
@@ -36,7 +54,9 @@ import {
 } from "@/lib/cms-types";
 
 type AdminDashboardProps = {
+  currentUser: ManagedAdminUser;
   initialContent: ManagedContent;
+  initialTab?: AdminTab;
   locale: AppLocale;
 };
 
@@ -62,6 +82,7 @@ function createWorkDraft(index: number, category = "creative-writing"): ManagedW
     category,
     client: createLocalizedText("اسم الجهة"),
     coverImage: "",
+    gallery: [],
     deliverables: {
       ar: ["مخرج جديد"],
       en: ["New deliverable"],
@@ -74,22 +95,6 @@ function createWorkDraft(index: number, category = "creative-writing"): ManagedW
     slug: `new-work-${index + 1}`,
     summary: createLocalizedText("نبذة مفصلة عن هذا المشروع."),
     title: createLocalizedText("عمل جديد"),
-  };
-}
-
-function createBlogDraft(index: number): ManagedBlogPost {
-  return {
-    author: createLocalizedText("اسم الكاتب"),
-    category: createLocalizedText("تصنيف التدوينة"),
-    content: {
-      ar: ["فقرة أولى للتدوينة."],
-      en: ["The first paragraph of the article."],
-    },
-    excerpt: createLocalizedText("وصف موجز للتدوينة."),
-    readTime: createLocalizedText("4 دقائق"),
-    section: createLocalizedText("القسم"),
-    slug: `new-blog-${index + 1}`,
-    title: createLocalizedText("تدوينة جديدة"),
   };
 }
 
@@ -130,6 +135,73 @@ function getServiceLabel(slug: string, categories: ManagedWorkCategory[]) {
   return service?.title.ar ?? slug;
 }
 
+function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <rect
+        height="14"
+        rx="4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        width="14"
+        x="5"
+        y="5"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3.2"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <circle cx="16.6" cy="7.4" fill="currentColor" r="1.1" />
+    </svg>
+  );
+}
+
+function TwitterIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path d="M18.9 3H22l-6.76 7.73L23 21h-6.1l-4.78-6.26L6.64 21H3.52l7.23-8.26L3 3h6.25l4.32 5.72zm-1.07 16.17h1.69L8.33 4.74H6.52z" />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path d="M6.94 8.5H3.56V20h3.38zM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94M20.44 12.54c0-3.41-1.82-5-4.24-5-1.95 0-2.82 1.08-3.31 1.83V8.5H9.5c.05.57 0 11.5 0 11.5h3.38v-6.42c0-.34.03-.68.13-.92.27-.68.88-1.39 1.9-1.39 1.34 0 1.88 1.02 1.88 2.51V20h3.38z" />
+    </svg>
+  );
+}
+
+function getMemberSummary(
+  group: ManagedTeamGroup,
+  member: ManagedTeamMember,
+  locale: AppLocale,
+) {
+  if (locale === "ar") {
+    return `${member.title.ar} ضمن ${group.title.ar} وتسهم في تطوير مخرجات القسم وصناعة حضور أكثر وضوحًا للمشاريع.`;
+  }
+
+  return `${member.title.en} in the ${group.title.en} team, helping shape stronger project output and clearer presence.`;
+}
+
 function clampIndex(value: number, length: number) {
   if (length <= 0) {
     return 0;
@@ -147,15 +219,16 @@ function softPanelClassName(extra = "") {
 }
 
 export function AdminDashboard({
+  currentUser,
   initialContent,
+  initialTab,
   locale,
 }: AdminDashboardProps) {
   const router = useRouter();
   const initialSnapshot = useRef(structuredClone(initialContent));
   const [content, setContent] = useState(() => structuredClone(initialContent));
-  const [activeTab, setActiveTab] = useState<AdminTab>("works");
+  const [activeTab, setActiveTab] = useState<AdminTab>(initialTab ?? "works");
   const [selectedWorkIndex, setSelectedWorkIndex] = useState(0);
-  const [selectedBlogIndex, setSelectedBlogIndex] = useState(0);
   const [selectedTestimonialIndex, setSelectedTestimonialIndex] = useState(0);
   const [worksCategoryFilter, setWorksCategoryFilter] = useState("all");
   const [activeTeamGroupKey, setActiveTeamGroupKey] = useState<TeamGroupKey>(
@@ -167,8 +240,18 @@ export function AdminDashboard({
   const [searchQuery, setSearchQuery] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
   const [statusTone, setStatusTone] = useState<StatusTone>("success");
+  const [isUploadingWorkImage, setIsUploadingWorkImage] = useState(false);
+  const [workImageStatus, setWorkImageStatus] = useState("");
+  const [workImageStatusTone, setWorkImageStatusTone] =
+    useState<StatusTone>("success");
+  const [isUploadingWorkGallery, setIsUploadingWorkGallery] = useState(false);
+  const [workGalleryStatus, setWorkGalleryStatus] = useState("");
+  const [workGalleryStatusTone, setWorkGalleryStatusTone] =
+    useState<StatusTone>("success");
   const [isSaving, startSaving] = useTransition();
   const [isLoggingOut, startLoggingOut] = useTransition();
+  const workImageInputRef = useRef<HTMLInputElement | null>(null);
+  const workGalleryInputRef = useRef<HTMLInputElement | null>(null);
 
   const hasChanges = useMemo(() => {
     return JSON.stringify(content) !== JSON.stringify(initialSnapshot.current);
@@ -188,7 +271,6 @@ export function AdminDashboard({
   const selectedTeamMember =
     activeTeamGroup?.members[selectedTeamMemberIndex] ?? null;
   const selectedWork = content.works[selectedWorkIndex] ?? null;
-  const selectedBlog = content.blogPosts[selectedBlogIndex] ?? null;
   const selectedTestimonial =
     content.testimonials[selectedTestimonialIndex] ?? null;
   const filteredWorks = useMemo(
@@ -200,6 +282,27 @@ export function AdminDashboard({
         ),
     [content.works, worksCategoryFilter],
   );
+  const filteredBlogPosts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    if (!query) {
+      return content.blogPosts;
+    }
+
+    return content.blogPosts.filter((post) =>
+      [
+        post.title.ar,
+        post.title.en,
+        post.author.ar,
+        post.author.en,
+        post.category.ar,
+        post.category.en,
+        post.section.ar,
+        post.section.en,
+        post.slug,
+      ].some((value) => value.toLowerCase().includes(query)),
+    );
+  }, [content.blogPosts, searchQuery]);
 
   const tabs: TabItem[] = [
     {
@@ -242,6 +345,11 @@ export function AdminDashboard({
       setSelectedWorkIndex(filteredWorks[0].index);
     }
   }, [activeTab, filteredWorks, selectedWorkIndex]);
+
+  useEffect(() => {
+    setWorkImageStatus("");
+    setWorkGalleryStatus("");
+  }, [selectedWorkIndex]);
 
   const updateContent = (recipe: (draft: ManagedContent) => void) => {
     setContent((current) => {
@@ -296,7 +404,6 @@ export function AdminDashboard({
     const snapshot = structuredClone(initialSnapshot.current);
     setContent(snapshot);
     setSelectedWorkIndex(0);
-    setSelectedBlogIndex(0);
     setSelectedTestimonialIndex(0);
     setActiveTeamGroupKey(snapshot.teamGroups[0]?.key ?? "leadership");
     setSelectedTeamMemberIndex(0);
@@ -320,20 +427,99 @@ export function AdminDashboard({
     setSelectedWorkIndex((current) => clampIndex(current > index ? current - 1 : current, content.works.length - 1));
   };
 
-  const addBlogPost = () => {
-    const nextIndex = content.blogPosts.length;
-    updateContent((draft) => {
-      draft.blogPosts.unshift(createBlogDraft(nextIndex));
+  const uploadWorkFile = async (file: File, slug: string) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("slug", slug);
+
+    const response = await fetch("/api/admin/uploads/work-image", {
+      body: formData,
+      method: "POST",
     });
-    setActiveTab("blog");
-    setSelectedBlogIndex(0);
+
+    const payload = (await response.json().catch(() => null)) as
+      | { message?: string; path?: string }
+      | null;
+
+    if (!response.ok || !payload?.path) {
+      throw new Error(payload?.message ?? "تعذر رفع الصورة حاليًا.");
+    }
+
+    return payload.path;
   };
 
-  const removeBlogPost = (index: number) => {
-    updateContent((draft) => {
-      draft.blogPosts.splice(index, 1);
-    });
-    setSelectedBlogIndex((current) => clampIndex(current > index ? current - 1 : current, content.blogPosts.length - 1));
+  const uploadWorkImage = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (!file || !selectedWork) {
+      event.target.value = "";
+      return;
+    }
+
+    setIsUploadingWorkImage(true);
+    setWorkImageStatus("");
+
+    try {
+      const imagePath = await uploadWorkFile(
+        file,
+        selectedWork.slug || selectedWork.title.ar || selectedWork.title.en || "work",
+      );
+
+      updateContent((draft) => {
+        draft.works[selectedWorkIndex].coverImage = imagePath;
+      });
+      setWorkImageStatusTone("success");
+      setWorkImageStatus("تم رفع الصورة، وسيتم تثبيت المسار بعد حفظ العمل.");
+    } catch (error) {
+      setWorkImageStatusTone("error");
+      setWorkImageStatus(
+        error instanceof Error ? error.message : "حدث خطأ غير متوقع أثناء رفع الصورة.",
+      );
+    } finally {
+      setIsUploadingWorkImage(false);
+      event.target.value = "";
+    }
+  };
+
+  const uploadWorkGallery = async (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files ?? []);
+
+    if (files.length === 0 || !selectedWork) {
+      event.target.value = "";
+      return;
+    }
+
+    setIsUploadingWorkGallery(true);
+    setWorkGalleryStatus("");
+
+    try {
+      const slug =
+        selectedWork.slug || selectedWork.title.ar || selectedWork.title.en || "work";
+      const uploadedPaths: string[] = [];
+
+      for (const file of files) {
+        uploadedPaths.push(await uploadWorkFile(file, slug));
+      }
+
+      updateContent((draft) => {
+        const currentGallery = draft.works[selectedWorkIndex].gallery ?? [];
+        draft.works[selectedWorkIndex].gallery = [...currentGallery, ...uploadedPaths];
+      });
+      setWorkGalleryStatusTone("success");
+      setWorkGalleryStatus(
+        files.length === 1
+          ? "تم رفع صورة المشروع وإضافتها إلى المعرض."
+          : `تم رفع ${files.length} صور وإضافتها إلى معرض المشروع.`,
+      );
+    } catch (error) {
+      setWorkGalleryStatusTone("error");
+      setWorkGalleryStatus(
+        error instanceof Error ? error.message : "حدث خطأ غير متوقع أثناء رفع صور المشروع.",
+      );
+    } finally {
+      setIsUploadingWorkGallery(false);
+      event.target.value = "";
+    }
   };
 
   const addTestimonial = () => {
@@ -386,7 +572,7 @@ export function AdminDashboard({
     }
 
     if (activeTab === "blog") {
-      addBlogPost();
+      router.push("/admin/blog-posts/new");
       return;
     }
 
@@ -463,16 +649,11 @@ export function AdminDashboard({
                   >
                     <Settings2 size={16} />
                   </button>
-                  <div className="flex items-center gap-3 rounded-full border border-black/6 bg-white px-3 py-2.5">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#eef1f5] text-[#17181b]">
-                      <CircleUserRound size={18} />
-                    </span>
-                    <div className="text-start leading-tight">
-                      <p className="text-sm font-black text-[#17181b]">مدير الموقع</p>
-                      <p className="mt-1 text-xs text-[#8a8f98]">dr.usb3@gmail.com</p>
-                    </div>
-                    <ChevronDown className="text-[#8a8f98]" size={15} />
-                  </div>
+                  <AdminProfileMenu
+                    isLoggingOut={isLoggingOut}
+                    onLogout={logout}
+                    user={currentUser}
+                  />
                 </div>
               </div>
             </div>
@@ -726,15 +907,183 @@ export function AdminDashboard({
                       />
                     </Field>
                     <Field className="md:col-span-2" label="صورة الغلاف">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.works[selectedWorkIndex].coverImage = value;
-                          })
-                        }
-                        placeholder="/works/cover.jpg"
-                        value={selectedWork.coverImage ?? ""}
-                      />
+                      <div className="space-y-3">
+                        <TextInput
+                          onChange={(value) =>
+                            updateContent((draft) => {
+                              draft.works[selectedWorkIndex].coverImage = value;
+                            })
+                          }
+                          placeholder="/works/cover.jpg"
+                          value={selectedWork.coverImage ?? ""}
+                        />
+
+                        <div className="rounded-[1.35rem] border border-[var(--color-border)] bg-[#fcfcfd] p-4">
+                          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                            <div className="space-y-1">
+                              <p className="text-sm font-semibold">
+                                رفع صورة من الجهاز
+                              </p>
+                              <p className="text-xs leading-6 text-[var(--color-text-muted)]">
+                                يدعم JPG وPNG وWEBP وAVIF حتى 8MB. سيُحفظ مسار
+                                الصورة مع العمل عند الضغط على حفظ.
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <input
+                                accept="image/jpeg,image/png,image/webp,image/avif"
+                                className="hidden"
+                                onChange={uploadWorkImage}
+                                ref={workImageInputRef}
+                                type="file"
+                              />
+                              <button
+                                className="inline-flex items-center gap-2 rounded-full bg-[#17181b] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                                disabled={isUploadingWorkImage}
+                                onClick={() => workImageInputRef.current?.click()}
+                                type="button"
+                              >
+                                <Upload size={15} />
+                                {isUploadingWorkImage ? "جارٍ الرفع..." : "رفع من الجهاز"}
+                              </button>
+                              {selectedWork.coverImage ? (
+                                <button
+                                  className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text-muted)] transition hover:border-[#C27068] hover:text-[#C27068]"
+                                  onClick={() =>
+                                    updateContent((draft) => {
+                                      draft.works[selectedWorkIndex].coverImage = "";
+                                    })
+                                  }
+                                  type="button"
+                                >
+                                  <X size={15} />
+                                  إزالة الصورة
+                                </button>
+                              ) : null}
+                            </div>
+                          </div>
+
+                          {workImageStatus ? (
+                            <div
+                              className={`mt-3 rounded-[1rem] px-3 py-2 text-sm ${
+                                workImageStatusTone === "success"
+                                  ? "bg-emerald-50 text-emerald-700"
+                                  : "bg-rose-50 text-rose-700"
+                              }`}
+                            >
+                              {workImageStatus}
+                            </div>
+                          ) : null}
+
+                          {selectedWork.coverImage ? (
+                            <div className="mt-4 overflow-hidden rounded-[1.25rem] border border-[var(--color-border)] bg-white">
+                              <div className="relative aspect-[16/9] w-full">
+                                <Image
+                                  alt={getDisplayLabel(selectedWork.title)}
+                                  className="object-cover"
+                                  fill
+                                  sizes="(max-width: 768px) 100vw, 48rem"
+                                  src={selectedWork.coverImage}
+                                  unoptimized
+                                />
+                              </div>
+                            </div>
+                          ) : null}
+                        </div>
+                      </div>
+                    </Field>
+                    <Field
+                      className="md:col-span-2"
+                      hint="هذه الصور ستظهر داخل صفحة المشروع بدل البطاقات التوضيحية الحالية."
+                      label="صور المشروع"
+                    >
+                      <div className="space-y-4 rounded-[1.35rem] border border-[var(--color-border)] bg-[#fcfcfd] p-4">
+                        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                          <div className="space-y-1">
+                            <p className="text-sm font-semibold">معرض صور العمل</p>
+                            <p className="text-xs leading-6 text-[var(--color-text-muted)]">
+                              يمكنك رفع عدة صور دفعة واحدة، وسيتم عرضها داخل صفحة
+                              المشروع بتنسيق بصري مباشر.
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <input
+                              accept="image/jpeg,image/png,image/webp,image/avif"
+                              className="hidden"
+                              multiple
+                              onChange={uploadWorkGallery}
+                              ref={workGalleryInputRef}
+                              type="file"
+                            />
+                            <button
+                              className="inline-flex items-center gap-2 rounded-full bg-[#17181b] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                              disabled={isUploadingWorkGallery}
+                              onClick={() => workGalleryInputRef.current?.click()}
+                              type="button"
+                            >
+                              <Upload size={15} />
+                              {isUploadingWorkGallery ? "جارٍ رفع الصور..." : "إضافة صور من الجهاز"}
+                            </button>
+                          </div>
+                        </div>
+
+                        {workGalleryStatus ? (
+                          <div
+                            className={`rounded-[1rem] px-3 py-2 text-sm ${
+                              workGalleryStatusTone === "success"
+                                ? "bg-emerald-50 text-emerald-700"
+                                : "bg-rose-50 text-rose-700"
+                            }`}
+                          >
+                            {workGalleryStatus}
+                          </div>
+                        ) : null}
+
+                        {selectedWork.gallery.length > 0 ? (
+                          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                            {selectedWork.gallery.map((imagePath, imageIndex) => (
+                              <div
+                                className="overflow-hidden rounded-[1.25rem] border border-[var(--color-border)] bg-white"
+                                key={`${imagePath}-${imageIndex}`}
+                              >
+                                <div className="relative aspect-[4/3] w-full">
+                                  <Image
+                                    alt={`${getDisplayLabel(selectedWork.title)} ${imageIndex + 1}`}
+                                    className="object-cover"
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 20rem"
+                                    src={imagePath}
+                                    unoptimized
+                                  />
+                                </div>
+                                <div className="flex items-center justify-between gap-3 px-3 py-3">
+                                  <span className="text-xs font-semibold text-[var(--color-text-muted)]">
+                                    صورة {imageIndex + 1}
+                                  </span>
+                                  <button
+                                    className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[#8f5752] transition hover:border-[#C27068] hover:bg-[#C27068] hover:text-white"
+                                    onClick={() =>
+                                      updateContent((draft) => {
+                                        draft.works[selectedWorkIndex].gallery = draft.works[
+                                          selectedWorkIndex
+                                        ].gallery.filter((_, index) => index !== imageIndex);
+                                      })
+                                    }
+                                    type="button"
+                                  >
+                                    <X size={13} />
+                                    إزالة
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="rounded-[1.2rem] border border-dashed border-[var(--color-border)] bg-white/70 px-4 py-5 text-sm leading-7 text-[var(--color-text-muted)]">
+                            لا توجد صور مرفوعة لهذا المشروع حتى الآن.
+                          </div>
+                        )}
+                      </div>
                     </Field>
                     <Field className="md:col-span-2" label="وصف مختصر بالعربية">
                       <TextArea
@@ -850,13 +1199,13 @@ export function AdminDashboard({
         ) : null}
 
         {activeTab === "team" ? (
-          <div className="mt-6 grid gap-6 md:grid-cols-[22rem,minmax(0,1fr)]">
-            <div className={panelClassName()}>
-              <div className="flex items-center justify-between gap-3">
+          <div className="mt-6 grid gap-6 md:grid-cols-12">
+            <div className={`${panelClassName()} md:col-span-7`}>
+              <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                 <div>
-                  <p className="text-lg font-black">أقسام الفريق</p>
+                  <p className="text-lg font-black">استعراض الفريق</p>
                   <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                    اختر القسم ثم أضف أعضاءه أو عدّل بياناتهم.
+                    اختر القسم ثم اضغط على بطاقة العضو نفسها لبدء التعديل عليه.
                   </p>
                 </div>
                 <button
@@ -869,16 +1218,15 @@ export function AdminDashboard({
                 </button>
               </div>
 
-              <div className="mt-5 grid gap-3">
-                {content.teamGroups.map((group) => {
-                  const isActive = group.key === activeTeamGroupKey;
-
-                  return (
+              <div className="mt-6 overflow-x-auto pb-2">
+                <div className="inline-flex min-w-max items-center gap-2 rounded-full border border-white/30 bg-white/72 p-1.5 backdrop-blur-xl">
+                  {content.teamGroups.map((group) => (
                     <button
-                      className={`w-full rounded-[1.5rem] border px-4 py-4 text-start transition ${
-                        isActive
-                          ? "border-[var(--color-primary)] bg-[var(--color-primary)]/6"
-                          : "border-[var(--color-border)] bg-white/70 hover:border-[var(--color-primary)]/30"
+                      aria-pressed={activeTeamGroupKey === group.key}
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition ${
+                        activeTeamGroupKey === group.key
+                          ? "bg-[var(--color-primary)] text-white shadow-[0_14px_28px_rgba(30,70,79,0.18)]"
+                          : "text-[var(--color-text)] hover:text-[var(--color-primary)]"
                       }`}
                       key={group.key}
                       onClick={() => {
@@ -887,146 +1235,129 @@ export function AdminDashboard({
                       }}
                       type="button"
                     >
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="text-base font-black">
-                          {getDisplayLabel(group.title)}
-                        </p>
-                        <span className="rounded-full bg-[var(--color-primary)]/8 px-2.5 py-1 text-xs font-semibold text-[var(--color-primary)]">
-                          {group.members.length}
-                        </span>
-                      </div>
-                      <p className="mt-2 line-clamp-2 text-sm leading-7 text-[var(--color-text-muted)]">
-                        {getDisplayLabel(group.description)}
-                      </p>
+                      <span>{getDisplayLabel(group.title)}</span>
+                      <span
+                        className={`inline-flex h-7 min-w-7 items-center justify-center rounded-full px-1.5 text-xs font-bold ${
+                          activeTeamGroupKey === group.key
+                            ? "bg-white/16 text-white"
+                            : "bg-[var(--color-primary)]/8 text-[var(--color-primary)]"
+                        }`}
+                      >
+                        {group.members.length}
+                      </span>
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-6 border-t border-[var(--color-border)] pt-5">
-                <p className="text-sm font-black">أعضاء القسم</p>
-                <div className="mt-3 space-y-2.5">
-                  {activeTeamGroup?.members.map((member, index) => {
-                    const isActive = selectedTeamMemberIndex === index;
+              <div className="mt-8">
+                {activeTeamGroup?.members.length ? (
+                  <div className="grid justify-center gap-5 [grid-template-columns:repeat(auto-fit,minmax(18.75rem,19.75rem))]">
+                    {activeTeamGroup.members.map((member, index) => {
+                      const isActive = selectedTeamMemberIndex === index;
 
-                    return (
-                      <button
-                        className={`w-full rounded-[1.3rem] border px-4 py-3 text-start transition ${
-                          isActive
-                            ? "border-[var(--color-primary)] bg-[var(--color-primary)]/6"
-                            : "border-[var(--color-border)] bg-white/70 hover:border-[var(--color-primary)]/30"
-                        }`}
-                        key={`${member.email}-${index}`}
-                        onClick={() => setSelectedTeamMemberIndex(index)}
-                        type="button"
-                      >
-                        <p className="text-sm font-semibold">
-                          {getDisplayLabel(member.name)}
-                        </p>
-                        <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-                          {getDisplayLabel(member.title)}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
+                      return (
+                        <button
+                          className="group block w-full max-w-[19.75rem] text-start"
+                          key={`${member.email}-${index}`}
+                          onClick={() => setSelectedTeamMemberIndex(index)}
+                          type="button"
+                        >
+                          <article
+                            className={`relative h-[33rem] w-full overflow-hidden rounded-[2.1rem] bg-[#e9efec] transition hover:-translate-y-1 dark:bg-[#20292d] ${
+                              isActive
+                                ? "shadow-[0_28px_70px_rgba(30,70,79,0.14)] ring-2 ring-[var(--color-accent)]/70"
+                                : "shadow-[0_22px_60px_rgba(30,70,79,0.08)] ring-1 ring-white/80"
+                            }`}
+                          >
+                            <Image
+                              alt={member.name[locale]}
+                              className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                              fill
+                              sizes="(max-width: 768px) 100vw, 19.75rem"
+                              src={member.image}
+                              unoptimized
+                            />
+                            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.02)_0%,rgba(255,255,255,0.01)_26%,rgba(11,18,21,0.18)_54%,rgba(11,18,21,0.62)_100%)]" />
+                            <div className="absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.05)_18%,rgba(19,28,31,0.2)_42%,rgba(11,18,21,0.84)_100%)]" />
+
+                            <div className="absolute inset-x-4 bottom-4">
+                              <div className="relative overflow-hidden rounded-[1.8rem] border border-white/18 bg-[linear-gradient(180deg,rgba(255,255,255,0.28)_0%,rgba(255,255,255,0.16)_24%,rgba(255,255,255,0.06)_100%)] p-4 shadow-[0_24px_48px_rgba(9,15,18,0.18)] backdrop-blur-[24px] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.14)_0%,rgba(31,43,48,0.34)_34%,rgba(11,18,21,0.52)_100%)]">
+                                <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(234,207,155,0)_0%,rgba(234,207,155,0.16)_100%)]" />
+                                <div className="flex items-center gap-2">
+                                  <p className="text-[1.45rem] font-black leading-tight text-white">
+                                    {member.name[locale]}
+                                  </p>
+                                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#2f7d32] text-white shadow-[0_8px_18px_rgba(47,125,50,0.24)]">
+                                    <Check size={14} strokeWidth={3} />
+                                  </span>
+                                </div>
+
+                                <p className="mt-2 text-sm font-medium text-white/72">
+                                  {member.title[locale]}
+                                </p>
+
+                                <p className="mt-3 max-w-[18rem] text-base leading-8 text-white/84">
+                                  {getMemberSummary(activeTeamGroup, member, locale)}
+                                </p>
+
+                                <div className="mt-5 flex items-center gap-4 border-t border-white/14 pt-4 text-white/82">
+                                  <span className="inline-flex h-8 w-8 items-center justify-center">
+                                    <InstagramIcon className="h-[1.05rem] w-[1.05rem]" />
+                                  </span>
+                                  <span className="inline-flex h-8 w-8 items-center justify-center">
+                                    <TwitterIcon className="h-[0.95rem] w-[0.95rem]" />
+                                  </span>
+                                  <span className="inline-flex h-8 w-8 items-center justify-center">
+                                    <LinkedInIcon className="h-[1rem] w-[1rem]" />
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <EmptyState
+                    actionLabel="إضافة أول عضو"
+                    onAction={addTeamMember}
+                    title="لا يوجد أعضاء في هذا القسم"
+                  />
+                )}
               </div>
             </div>
 
-            <div className={panelClassName()}>
+            <div className={`${panelClassName()} md:col-span-5`}>
               {activeTeamGroup ? (
                 <div className="space-y-8">
-                  <div>
-                    <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                      <div>
-                        <p className="text-2xl font-black">تحرير القسم</p>
-                        <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-                          عدّل اسم القسم ووصفه، ثم تحكم في بيانات أعضاء الفريق.
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)]/8 px-4 py-2 text-sm font-semibold text-[var(--color-primary)]">
-                        <LayoutGrid size={15} />
-                        {activeTeamGroup.members.length} أعضاء
-                      </span>
-                    </div>
-
-                    <div className="mt-6 grid gap-6 md:grid-cols-2">
-                      <Field label="اسم القسم بالعربية">
-                        <TextInput
-                          onChange={(value) =>
-                            updateContent((draft) => {
-                              draft.teamGroups[activeTeamGroupIndex].title.ar = value;
-                            })
-                          }
-                          value={activeTeamGroup.title.ar}
-                        />
-                      </Field>
-                      <Field label="اسم القسم بالإنجليزية">
-                        <TextInput
-                          onChange={(value) =>
-                            updateContent((draft) => {
-                              draft.teamGroups[activeTeamGroupIndex].title.en = value;
-                            })
-                          }
-                          value={activeTeamGroup.title.en}
-                        />
-                      </Field>
-                      <Field className="md:col-span-2" label="وصف القسم بالعربية">
-                        <TextArea
-                          onChange={(value) =>
-                            updateContent((draft) => {
-                              draft.teamGroups[activeTeamGroupIndex].description.ar = value;
-                            })
-                          }
-                          rows={4}
-                          value={activeTeamGroup.description.ar}
-                        />
-                      </Field>
-                      <Field className="md:col-span-2" label="وصف القسم بالإنجليزية">
-                        <TextArea
-                          onChange={(value) =>
-                            updateContent((draft) => {
-                              draft.teamGroups[activeTeamGroupIndex].description.en = value;
-                            })
-                          }
-                          rows={4}
-                          value={activeTeamGroup.description.en}
-                        />
-                      </Field>
-                      <Field className="md:col-span-2" label="خلفية القسم">
-                        <TextInput
-                          onChange={(value) =>
-                            updateContent((draft) => {
-                              draft.teamGroups[activeTeamGroupIndex].accent = value;
-                            })
-                          }
-                          value={activeTeamGroup.accent}
-                        />
-                      </Field>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-[var(--color-border)] pt-8">
-                    {selectedTeamMember ? (
-                      <>
-                        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                          <div>
-                            <p className="text-2xl font-black">تحرير العضو</p>
-                            <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-                              حدّث الاسم والمسمى وصورته وروابطه الاجتماعية.
-                            </p>
-                          </div>
+                  {selectedTeamMember ? (
+                    <>
+                      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                        <div>
+                          <p className="text-2xl font-black">تحرير العضو</p>
+                          <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+                            حدّث الاسم والمسمى وصورته وروابطه الاجتماعية.
+                          </p>
+                        </div>
+                        <div className="inline-flex overflow-hidden rounded-full border border-black/6 bg-[#fcfcfd] shadow-[0_10px_24px_rgba(15,23,42,0.05)]">
+                          <span className="inline-flex items-center gap-1.5 bg-[var(--color-primary)]/8 px-3 py-1.5 text-xs font-semibold text-[var(--color-primary)]">
+                            <LayoutGrid size={13} />
+                            {getDisplayLabel(activeTeamGroup.title)}
+                          </span>
                           <button
-                            className="inline-flex items-center gap-2 rounded-full border border-[#C27068]/25 bg-[#C27068]/10 px-4 py-2.5 text-sm font-semibold text-[#8f5752] transition hover:bg-[#C27068] hover:text-white"
+                            className="inline-flex items-center gap-1.5 border-s border-[#C27068]/18 bg-white px-3 py-1.5 text-xs font-semibold text-[#8f5752] transition hover:bg-[#C27068] hover:text-white"
                             onClick={() => removeTeamMember(selectedTeamMemberIndex)}
                             type="button"
                           >
-                            <Trash2 size={15} />
+                            <Trash2 size={13} />
                             حذف العضو
                           </button>
                         </div>
+                      </div>
 
-                        <div className="mt-6 grid gap-6 md:grid-cols-2">
+                      <div className="mt-6 grid gap-6 md:grid-cols-2">
                           <Field label="الاسم بالعربية">
                             <TextInput
                               onChange={(value) =>
@@ -1107,26 +1438,25 @@ export function AdminDashboard({
                               value={selectedTeamMember.twitter}
                             />
                           </Field>
-                          <Field label="رابط LinkedIn">
-                            <TextInput
-                              onChange={(value) =>
-                                updateContent((draft) => {
-                                  draft.teamGroups[activeTeamGroupIndex].members[selectedTeamMemberIndex].linkedin = value;
-                                })
-                              }
-                              value={selectedTeamMember.linkedin}
-                            />
-                          </Field>
-                        </div>
-                      </>
-                    ) : (
-                      <EmptyState
-                        actionLabel="إضافة أول عضو"
-                        onAction={addTeamMember}
-                        title="لا يوجد أعضاء في هذا القسم"
-                      />
-                    )}
-                  </div>
+                        <Field label="رابط LinkedIn">
+                          <TextInput
+                            onChange={(value) =>
+                              updateContent((draft) => {
+                                draft.teamGroups[activeTeamGroupIndex].members[selectedTeamMemberIndex].linkedin = value;
+                              })
+                            }
+                            value={selectedTeamMember.linkedin}
+                          />
+                        </Field>
+                      </div>
+                    </>
+                  ) : (
+                    <EmptyState
+                      actionLabel="إضافة أول عضو"
+                      onAction={addTeamMember}
+                      title="لا يوجد أعضاء في هذا القسم"
+                    />
+                  )}
                 </div>
               ) : (
                 <EmptyState
@@ -1140,252 +1470,145 @@ export function AdminDashboard({
         ) : null}
 
         {activeTab === "blog" ? (
-          <div className="mt-6 grid gap-6 md:grid-cols-[24rem,minmax(0,1fr)]">
-            <div className={panelClassName()}>
-              <div className="flex items-center justify-between gap-3">
+          <div className="mt-6 grid gap-6 md:grid-cols-12">
+            <div className={`${panelClassName()} md:col-span-3`}>
+              <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-lg font-black">قائمة التدوينات</p>
+                  <p className="text-lg font-black">غرفة التدوينات</p>
                   <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                    أضف التدوينات وعدّل عنوانها ومحتواها والكاتب.
+                    استعرض التدوينات بصورها البارزة وافتح كل تدوينة في صفحة تحرير مستقلة وأكثر احترافية.
                   </p>
                 </div>
-                <button
+                <Link
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
-                  onClick={addBlogPost}
-                  type="button"
+                  href="/admin/blog-posts/new"
                 >
                   <Plus size={15} />
-                  إضافة تدوينة
-                </button>
+                  تدوينة جديدة
+                </Link>
               </div>
 
-              <div className="mt-5 space-y-3">
-                {content.blogPosts.map((post, index) => {
-                  const isActive = selectedBlogIndex === index;
-
-                  return (
-                    <button
-                      className={`w-full rounded-[1.5rem] border px-4 py-4 text-start transition ${
-                        isActive
-                          ? "border-[var(--color-primary)] bg-[var(--color-primary)]/6"
-                          : "border-[var(--color-border)] bg-white/70 hover:border-[var(--color-primary)]/30"
-                      }`}
-                      key={`${post.slug}-${index}`}
-                      onClick={() => setSelectedBlogIndex(index)}
-                      type="button"
-                    >
-                      <p className="text-base font-black">{getDisplayLabel(post.title)}</p>
-                      <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                        {getDisplayLabel(post.author)}
-                      </p>
-                    </button>
-                  );
-                })}
+              <div className="mt-5 grid gap-3">
+                <div className="rounded-[1.55rem] border border-black/5 bg-[#fcfcfd] p-4">
+                  <p className="text-xs font-bold tracking-[0.18em] text-[#a2a7b0] uppercase">
+                    إجمالي التدوينات
+                  </p>
+                  <p className="mt-2 text-2xl font-black text-[#20242c]">
+                    {content.blogPosts.length}
+                  </p>
+                </div>
+                <div className="rounded-[1.55rem] border border-black/5 bg-[#fcfcfd] p-4">
+                  <p className="text-xs font-bold tracking-[0.18em] text-[#a2a7b0] uppercase">
+                    النتائج الحالية
+                  </p>
+                  <p className="mt-2 text-2xl font-black text-[#20242c]">
+                    {filteredBlogPosts.length}
+                  </p>
+                </div>
+                <div className="rounded-[1.55rem] border border-black/5 bg-[#fcfcfd] p-4">
+                  <p className="text-xs font-bold tracking-[0.18em] text-[#a2a7b0] uppercase">
+                    المنشور الآن
+                  </p>
+                  <p className="mt-2 text-2xl font-black text-[#20242c]">
+                    {content.blogPosts.filter((post) => post.status === "published").length}
+                  </p>
+                  <p className="mt-2 text-xs leading-6 text-[#8a8f98]">
+                    المسودات لا تظهر في الموقع حتى يتم نشرها من صفحة التحرير.
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div className={panelClassName()}>
-              {selectedBlog ? (
-                <>
-                  <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                    <div>
-                      <p className="text-2xl font-black">تحرير التدوينة</p>
-                      <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-                        أدر العنوان والوصف والمحتوى والكاتب من نفس الشاشة.
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      {selectedBlog.slug ? (
-                        <Link
-                          className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-2.5 text-sm font-semibold transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-                          href={`/blog/${selectedBlog.slug}`}
-                          target="_blank"
-                        >
-                          معاينة التدوينة
-                          <ExternalLink size={15} />
-                        </Link>
-                      ) : null}
-                      <button
-                        className="inline-flex items-center gap-2 rounded-full border border-[#C27068]/25 bg-[#C27068]/10 px-4 py-2.5 text-sm font-semibold text-[#8f5752] transition hover:bg-[#C27068] hover:text-white"
-                        onClick={() => removeBlogPost(selectedBlogIndex)}
-                        type="button"
-                      >
-                        <Trash2 size={15} />
-                        حذف التدوينة
-                      </button>
-                    </div>
-                  </div>
+            <div className="md:col-span-9">
+              {filteredBlogPosts.length > 0 ? (
+                <div className="grid gap-6 lg:grid-cols-2">
+                  {filteredBlogPosts.map((post) => (
+                    <article
+                      className="rounded-[1.9rem] border border-black/5 bg-white p-5 shadow-[0_18px_48px_rgba(15,23,42,0.04)]"
+                      key={post.slug}
+                    >
+                      <Link className="block" href={`/admin/blog-posts/${post.slug}`}>
+                        <BlogPostCover
+                          category={post.section.ar}
+                          className="h-[14rem]"
+                          image={post.coverImage}
+                          title={post.title.ar}
+                        />
+                      </Link>
 
-                  <div className="mt-8 grid gap-6 md:grid-cols-2">
-                    <Field label="عنوان التدوينة بالعربية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].title.ar = value;
-                          })
-                        }
-                        value={selectedBlog.title.ar}
-                      />
-                    </Field>
-                    <Field label="عنوان التدوينة بالإنجليزية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].title.en = value;
-                          })
-                        }
-                        value={selectedBlog.title.en}
-                      />
-                    </Field>
-                    <Field label="الرابط المختصر">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].slug = value;
-                          })
-                        }
-                        value={selectedBlog.slug}
-                      />
-                    </Field>
-                    <Field label="اسم الكاتب بالعربية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].author.ar = value;
-                          })
-                        }
-                        value={selectedBlog.author.ar}
-                      />
-                    </Field>
-                    <Field label="اسم الكاتب بالإنجليزية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].author.en = value;
-                          })
-                        }
-                        value={selectedBlog.author.en}
-                      />
-                    </Field>
-                    <Field label="التصنيف بالعربية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].category.ar = value;
-                          })
-                        }
-                        value={selectedBlog.category.ar}
-                      />
-                    </Field>
-                    <Field label="التصنيف بالإنجليزية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].category.en = value;
-                          })
-                        }
-                        value={selectedBlog.category.en}
-                      />
-                    </Field>
-                    <Field label="القسم بالعربية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].section.ar = value;
-                          })
-                        }
-                        value={selectedBlog.section.ar}
-                      />
-                    </Field>
-                    <Field label="القسم بالإنجليزية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].section.en = value;
-                          })
-                        }
-                        value={selectedBlog.section.en}
-                      />
-                    </Field>
-                    <Field label="مدة القراءة بالعربية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].readTime.ar = value;
-                          })
-                        }
-                        value={selectedBlog.readTime.ar}
-                      />
-                    </Field>
-                    <Field label="مدة القراءة بالإنجليزية">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].readTime.en = value;
-                          })
-                        }
-                        value={selectedBlog.readTime.en}
-                      />
-                    </Field>
-                    <Field className="md:col-span-2" label="ملخص التدوينة بالعربية">
-                      <TextArea
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].excerpt.ar = value;
-                          })
-                        }
-                        rows={4}
-                        value={selectedBlog.excerpt.ar}
-                      />
-                    </Field>
-                    <Field className="md:col-span-2" label="ملخص التدوينة بالإنجليزية">
-                      <TextArea
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].excerpt.en = value;
-                          })
-                        }
-                        rows={4}
-                        value={selectedBlog.excerpt.en}
-                      />
-                    </Field>
-                    <Field
-                      className="md:col-span-2"
-                      hint="اكتب كل فقرة في سطر مستقل."
-                      label="محتوى التدوينة بالعربية"
-                    >
-                      <TextArea
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].content.ar = parseLines(value);
-                          })
-                        }
-                        rows={10}
-                        value={selectedBlog.content.ar.join("\n")}
-                      />
-                    </Field>
-                    <Field
-                      className="md:col-span-2"
-                      hint="Write one paragraph per line."
-                      label="محتوى التدوينة بالإنجليزية"
-                    >
-                      <TextArea
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.blogPosts[selectedBlogIndex].content.en = parseLines(value);
-                          })
-                        }
-                        rows={10}
-                        value={selectedBlog.content.en.join("\n")}
-                      />
-                    </Field>
-                  </div>
-                </>
+                      <div className="mt-5 flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-black text-white">
+                          {post.category.ar}
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
+                            post.status === "published"
+                              ? "bg-[#1E464F]/10 text-[var(--color-primary)]"
+                              : "bg-[#EACF9B]/28 text-[#7b5a1b]"
+                          }`}
+                        >
+                          {post.status === "published" ? (
+                            <CircleCheckBig size={13} />
+                          ) : (
+                            <CircleDashed size={13} />
+                          )}
+                          {post.status === "published" ? "منشورة" : "مسودة"}
+                        </span>
+                        <span className="rounded-full border border-black/8 px-3 py-1 text-xs font-semibold text-[#4b5563]">
+                          {post.author.ar}
+                        </span>
+                        <span className="rounded-full border border-black/8 px-3 py-1 text-xs font-semibold text-[#4b5563]">
+                          {post.readTime.ar}
+                        </span>
+                      </div>
+
+                      <div className="mt-4">
+                        <Link
+                          className="text-[1.35rem] font-black leading-[1.45] text-[#17181b] transition hover:text-[var(--color-primary)]"
+                          href={`/admin/blog-posts/${post.slug}`}
+                        >
+                          {post.title.ar}
+                        </Link>
+                        <p className="mt-3 line-clamp-3 text-sm leading-7 text-[#8a8f98]">
+                          {post.excerpt.ar}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-black/5 pt-4">
+                        <span className="text-sm font-semibold text-[#9ca3af]">
+                          اضغط على البطاقة لفتح صفحة تحرير التدوينة
+                        </span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Link
+                            className="inline-flex items-center gap-2 rounded-full bg-[#17181b] px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-[1px] hover:brightness-105"
+                            href={`/admin/blog-posts/${post.slug}`}
+                          >
+                            تحرير التدوينة
+                          </Link>
+                          {post.status === "published" ? (
+                            <Link
+                              className="inline-flex items-center gap-2 rounded-full border border-black/8 px-4 py-2.5 text-sm font-semibold text-[#3a4352] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                              href={`/blog/${post.slug}`}
+                              target="_blank"
+                            >
+                              معاينة
+                              <ExternalLink size={15} />
+                            </Link>
+                          ) : (
+                            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-black/8 px-4 py-2.5 text-sm font-semibold text-[#9ca3af]">
+                              غير ظاهرة في الموقع
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               ) : (
                 <EmptyState
-                  actionLabel="إضافة أول تدوينة"
-                  onAction={addBlogPost}
-                  title="لا توجد تدوينات بعد"
+                  actionLabel="إنشاء تدوينة جديدة"
+                  onAction={() => router.push("/admin/blog-posts/new")}
+                  title="لا توجد تدوينات مطابقة لهذا البحث"
                 />
               )}
             </div>
@@ -1393,8 +1616,8 @@ export function AdminDashboard({
         ) : null}
 
         {activeTab === "testimonials" ? (
-          <div className="mt-6 grid gap-6 md:grid-cols-[24rem,minmax(0,1fr)]">
-            <div className={panelClassName()}>
+          <div className="mt-6 grid gap-6 md:grid-cols-12">
+            <div className={`${panelClassName()} md:col-span-3`}>
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-lg font-black">قائمة الشهادات</p>
@@ -1439,7 +1662,7 @@ export function AdminDashboard({
               </div>
             </div>
 
-            <div className={panelClassName()}>
+            <div className={`${panelClassName()} md:col-span-9`}>
               {selectedTestimonial ? (
                 <>
                   <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
@@ -1617,6 +1840,30 @@ export function AdminDashboard({
                     </div>
                   );
                 })}
+                <Link
+                  className="flex w-full items-center justify-between rounded-full px-4 py-3 text-sm font-semibold text-[#3a4352] transition hover:bg-black/4"
+                  href="/admin/users"
+                >
+                  <span className="flex items-center gap-3">
+                    <Users size={16} />
+                    المستخدمين
+                  </span>
+                  <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-[#eef1f5] px-1.5 text-xs font-bold text-[#636b77]">
+                    {content.users.length}
+                  </span>
+                </Link>
+                <Link
+                  className="flex w-full items-center justify-between rounded-full px-4 py-3 text-sm font-semibold text-[#3a4352] transition hover:bg-black/4"
+                  href="/admin/store"
+                >
+                  <span className="flex items-center gap-3">
+                    <ShoppingBag size={16} />
+                    المتجر
+                  </span>
+                  <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-[#eef1f5] px-1.5 text-xs font-bold text-[#636b77]">
+                    {content.storeProducts.length}
+                  </span>
+                </Link>
               </div>
             </div>
 
@@ -1648,9 +1895,9 @@ export function AdminDashboard({
 
           <div className="mt-auto space-y-3" dir="rtl">
             <div className="rounded-[1.6rem] border border-black/5 bg-[#fcfcfd] p-4">
-              <p className="text-sm font-black text-[#20242c]">حالة الجلسة</p>
+              <p className="text-sm font-black text-[#20242c]">المستخدم الحالي</p>
               <p className="mt-2 text-sm leading-7 text-[#8a8f98]">
-                مدير الموقع مسجل الدخول ويمكنه تعديل المحتوى وحفظه مباشرة.
+                {currentUser.name} مسجل الدخول بصلاحية {getAdminRoleLabel(currentUser.role, locale)}.
               </p>
             </div>
             <button

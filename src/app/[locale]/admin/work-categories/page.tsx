@@ -2,7 +2,10 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 
 import { AdminWorkCategoriesManager } from "@/components/admin/AdminWorkCategoriesManager";
-import { isAdminAuthenticated } from "@/lib/admin-auth";
+import {
+  getAuthenticatedAdminUser,
+  isAdminAuthenticated,
+} from "@/lib/admin-auth";
 import { getManagedContent } from "@/lib/cms-server";
 import { getLocalePath } from "@/lib/locale-path";
 import { createMetadata } from "@/lib/metadata";
@@ -41,6 +44,13 @@ export default async function AdminWorkCategoriesPage({
   }
 
   const content = await getManagedContent();
+  const currentUser = await getAuthenticatedAdminUser();
 
-  return <AdminWorkCategoriesManager initialContent={content} locale={locale} />;
+  return (
+    <AdminWorkCategoriesManager
+      currentUser={currentUser ?? content.users[0]!}
+      initialContent={content}
+      locale={locale}
+    />
+  );
 }

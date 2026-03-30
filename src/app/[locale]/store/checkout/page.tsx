@@ -4,8 +4,15 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/shared/PageHero";
 import { StoreCartCheckoutForm } from "@/components/store/StoreCartCheckoutForm";
 import { StoreCheckoutForm } from "@/components/store/StoreCheckoutForm";
+import {
+  getManagedStoreCategories,
+  getManagedStoreProductById,
+  getManagedStoreSettings,
+} from "@/lib/cms-server";
 import { createMetadata } from "@/lib/metadata";
-import { getStoreProductById, isLocale, localize } from "@/lib/site-data";
+import { isLocale, localize } from "@/lib/site-data";
+
+export const dynamic = "force-dynamic";
 
 interface StoreCheckoutPageProps {
   params: Promise<{ locale: string }>;
@@ -32,7 +39,11 @@ export default async function StoreCheckoutPage({
     notFound();
   }
 
-  const product = productId ? getStoreProductById(productId) : undefined;
+  const [product, categories, settings] = await Promise.all([
+    productId ? getManagedStoreProductById(productId) : Promise.resolve(undefined),
+    getManagedStoreCategories(),
+    getManagedStoreSettings(),
+  ]);
 
   setRequestLocale(locale);
 
@@ -63,9 +74,18 @@ export default async function StoreCheckoutPage({
 
       <div className="section py-10 md:py-14">
         {product ? (
-          <StoreCheckoutForm initialQuantity={quantity} locale={locale} product={product} />
+          <StoreCheckoutForm
+            categories={categories}
+            deliveryFee={settings.defaultDeliveryFee}
+            initialQuantity={quantity}
+            locale={locale}
+            product={product}
+          />
         ) : (
-          <StoreCartCheckoutForm locale={locale} />
+          <StoreCartCheckoutForm
+            deliveryFee={settings.defaultDeliveryFee}
+            locale={locale}
+          />
         )}
       </div>
     </>

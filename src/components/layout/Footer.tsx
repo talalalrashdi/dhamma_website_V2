@@ -19,8 +19,7 @@ const links = [
   { href: "/contact", key: "contact" },
 ] as const;
 
-const footerLogoSrc =
-  "https://dhamma.om/store/wp-content/uploads/2025/02/Asset-2.svg";
+const footerLogoSrc = "/brand/main-logo.svg";
 
 function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (

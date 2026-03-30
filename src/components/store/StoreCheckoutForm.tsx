@@ -12,17 +12,25 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import { localize, serviceCategories, type AppLocale, type StoreProduct } from "@/lib/site-data";
+import {
+  type ManagedStoreCategory,
+  type ManagedStoreProduct,
+} from "@/lib/cms-types";
+import { localize, type AppLocale } from "@/lib/site-data";
 
 interface StoreCheckoutFormProps {
+  categories: ManagedStoreCategory[];
+  deliveryFee: number;
   initialQuantity: number;
   locale: AppLocale;
-  product: StoreProduct;
+  product: ManagedStoreProduct;
 }
 
 type ShippingMethod = "pickup" | "delivery";
 
 export function StoreCheckoutForm({
+  categories,
+  deliveryFee,
   initialQuantity,
   locale,
   product,
@@ -47,8 +55,8 @@ export function StoreCheckoutForm({
     style: "currency",
   });
 
-  const service = serviceCategories.find((item) => item.slug === product.category);
-  const shippingFee = shippingMethod === "delivery" ? 5 : 0;
+  const service = categories.find((item) => item.slug === product.category);
+  const shippingFee = shippingMethod === "delivery" ? deliveryFee : 0;
   const subtotal = quantity * product.price;
   const total = subtotal + shippingFee;
 

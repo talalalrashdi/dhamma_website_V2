@@ -5,27 +5,23 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { StoreFloatingPurchaseBar } from "@/components/store/StoreFloatingPurchaseBar";
 import { StoreProductGallery } from "@/components/store/StoreProductGallery";
-import { createMetadata } from "@/lib/metadata";
 import {
-  getStoreProductById,
-  isLocale,
-  localize,
-  serviceCategories,
-  storeProducts,
-} from "@/lib/site-data";
+  getManagedStoreCategories,
+  getManagedStoreProductById,
+} from "@/lib/cms-server";
+import { createMetadata } from "@/lib/metadata";
+import { isLocale, localize } from "@/lib/site-data";
+
+export const dynamic = "force-dynamic";
 
 interface StoreProductPageProps {
   params: Promise<{ locale: string; id: string }>;
 }
 
-export async function generateStaticParams() {
-  return storeProducts.map((product) => ({ id: product.id }));
-}
-
 export async function generateMetadata({ params }: StoreProductPageProps) {
   const { locale, id } = await params;
-  const product = getStoreProductById(id);
   const resolvedLocale = isLocale(locale) ? locale : "ar";
+  const product = await getManagedStoreProductById(id);
 
   return createMetadata(
     resolvedLocale,
@@ -41,7 +37,10 @@ export default async function StoreProductPage({ params }: StoreProductPageProps
     notFound();
   }
 
-  const product = getStoreProductById(id);
+  const [product, categories] = await Promise.all([
+    getManagedStoreProductById(id),
+    getManagedStoreCategories(),
+  ]);
 
   if (!product) {
     notFound();
@@ -50,7 +49,7 @@ export default async function StoreProductPage({ params }: StoreProductPageProps
   setRequestLocale(locale);
   const heroImage = product.image ?? product.gallery?.[0];
   const galleryImages = product.gallery?.length ? product.gallery : heroImage ? [heroImage] : [];
-  const service = serviceCategories.find((item) => item.slug === product.category);
+  const service = categories.find((item) => item.slug === product.category);
 
   return (
     <>
@@ -74,7 +73,7 @@ export default async function StoreProductPage({ params }: StoreProductPageProps
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.94)_0%,rgba(7,12,14,0.72)_22%,rgba(7,12,14,0.34)_58%,rgba(255,255,255,0.08)_100%)]" />
         </div>
 
-        <div className="section relative z-10 w-full pb-10 pt-28 md:pb-12 md:pt-32" />
+        <div className="section relative z-10 w-full pb-10 pt-36 md:pb-12 md:pt-40" />
       </section>
 
       <section className="relative isolate w-full overflow-hidden bg-[linear-gradient(135deg,rgba(234,207,155,0.18)_0%,rgba(255,255,255,0.95)_28%,rgba(214,233,230,0.82)_58%,rgba(194,112,104,0.12)_100%)] px-6 py-12 text-center md:px-8 md:py-14 lg:px-10">

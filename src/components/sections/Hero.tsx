@@ -98,7 +98,7 @@ export function Hero({ locale }: { locale: AppLocale }) {
         ))}
       </div>
 
-      <div className="section relative z-10 w-full pb-16 pt-32 md:pb-20 md:pt-36">
+      <div className="section relative z-10 w-full pb-16 pt-44 md:pb-20 md:pt-48 lg:pt-52">
         <ScrollReveal className="relative max-w-4xl">
           <p className="text-sm font-bold tracking-[0.2em] text-[var(--color-accent)] uppercase">
             {localize(heroCopy.eyebrow, locale)}

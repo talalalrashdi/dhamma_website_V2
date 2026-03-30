@@ -17,10 +17,14 @@ import { useCartStore } from "@/store/cartStore";
 type ShippingMethod = "pickup" | "delivery";
 
 interface StoreCartCheckoutFormProps {
+  deliveryFee: number;
   locale: AppLocale;
 }
 
-export function StoreCartCheckoutForm({ locale }: StoreCartCheckoutFormProps) {
+export function StoreCartCheckoutForm({
+  deliveryFee,
+  locale,
+}: StoreCartCheckoutFormProps) {
   const { clearCart, items } = useCartStore();
   const [shippingMethod, setShippingMethod] = useState<ShippingMethod>("pickup");
   const [name, setName] = useState("");
@@ -58,7 +62,7 @@ export function StoreCartCheckoutForm({ locale }: StoreCartCheckoutFormProps) {
     style: "currency",
   });
 
-  const shippingFee = shippingMethod === "delivery" ? 5 : 0;
+  const shippingFee = shippingMethod === "delivery" ? deliveryFee : 0;
   const subtotal = items.reduce((sum, item) => sum + item.price, 0);
   const total = subtotal + shippingFee;
 
@@ -177,6 +181,10 @@ export function StoreCartCheckoutForm({ locale }: StoreCartCheckoutFormProps) {
         clearCart();
         window.location.href = data.url;
         return;
+      }
+
+      if (response.ok) {
+        clearCart();
       }
 
       setFeedback({

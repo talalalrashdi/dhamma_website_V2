@@ -89,7 +89,7 @@ export function WorksPreview({
   };
 
   return (
-    <section className="w-full py-14">
+    <section className="w-full pb-14 pt-24 md:pt-28">
       <motion.div
         animate={
           isInView

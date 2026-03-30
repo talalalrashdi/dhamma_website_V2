@@ -1,6 +1,8 @@
 import { Check, Layers3, MessageSquareQuote } from "lucide-react";
+import Image from "next/image";
 
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { WorkProjectGallery } from "@/components/works/WorkProjectGallery";
 import { type AppLocale, localize } from "@/lib/site-data";
 
 type WorkDetailsShowcaseProps = {
@@ -8,6 +10,8 @@ type WorkDetailsShowcaseProps = {
   serviceLabel?: string;
   work: {
     client: Record<AppLocale, string>;
+    coverImage?: string;
+    gallery: string[];
     deliverables: Record<AppLocale, string[]>;
     excerpt: Record<AppLocale, string>;
     results: Record<AppLocale, string[]>;
@@ -95,6 +99,8 @@ export function WorkDetailsShowcase({
   const client = localize(work.client, locale);
   const summary = localize(work.summary, locale);
   const excerpt = localize(work.excerpt, locale);
+  const hasCoverImage = Boolean(work.coverImage);
+  const galleryImages = work.gallery ?? [];
 
   return (
     <section className="section py-10 md:py-14">
@@ -274,7 +280,23 @@ export function WorkDetailsShowcase({
               className="relative min-h-[24rem] overflow-hidden p-6 md:min-h-[31rem] md:p-8"
               style={{ backgroundImage: visuals.heroBackground }}
             >
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.06),rgba(7,12,14,0.18),rgba(7,12,14,0.54))]" />
+              {work.coverImage ? (
+                <Image
+                  alt={title}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 80rem"
+                  src={work.coverImage}
+                  unoptimized
+                />
+              ) : null}
+              <div
+                className={
+                  hasCoverImage
+                    ? "absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.12),rgba(7,12,14,0.26),rgba(7,12,14,0.68))]"
+                    : "absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.06),rgba(7,12,14,0.18),rgba(7,12,14,0.54))]"
+                }
+              />
               <div className="absolute end-6 top-6 text-[4.8rem] font-black leading-none text-white/10 md:text-[6rem]">
                 01
               </div>
@@ -289,33 +311,35 @@ export function WorkDetailsShowcase({
                 </span>
               </div>
 
-              <div className="absolute inset-x-6 top-24 z-10 grid gap-4 md:inset-x-auto md:start-8 md:top-24 md:w-[55%]">
-                <div className="rounded-[1.6rem] border border-white/12 bg-white/10 p-4 backdrop-blur-md">
-                  <div className="mb-4 flex gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/70" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+              {!hasCoverImage ? (
+                <div className="absolute inset-x-6 top-24 z-10 grid gap-4 md:inset-x-auto md:start-8 md:top-24 md:w-[55%]">
+                  <div className="rounded-[1.6rem] border border-white/12 bg-white/10 p-4 backdrop-blur-md">
+                    <div className="mb-4 flex gap-2">
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/70" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="h-3 w-24 rounded-full bg-white/45" />
+                      <div className="h-3 w-full rounded-full bg-white/20" />
+                      <div className="h-3 w-[82%] rounded-full bg-white/18" />
+                      <div className="h-10 w-full rounded-[1rem] bg-black/12" />
+                    </div>
                   </div>
-                  <div className="space-y-3">
-                    <div className="h-3 w-24 rounded-full bg-white/45" />
-                    <div className="h-3 w-full rounded-full bg-white/20" />
-                    <div className="h-3 w-[82%] rounded-full bg-white/18" />
-                    <div className="h-10 w-full rounded-[1rem] bg-black/12" />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="rounded-[1.45rem] border border-white/12 bg-black/10 p-4 backdrop-blur-md">
+                      <div className="h-16 rounded-[1rem] bg-white/14" />
+                      <div className="mt-3 h-3 w-16 rounded-full bg-white/30" />
+                      <div className="mt-2 h-3 w-full rounded-full bg-white/16" />
+                    </div>
+                    <div className="rounded-[1.45rem] border border-white/12 bg-black/10 p-4 backdrop-blur-md">
+                      <div className="h-16 rounded-[1rem] bg-white/14" />
+                      <div className="mt-3 h-3 w-16 rounded-full bg-white/30" />
+                      <div className="mt-2 h-3 w-full rounded-full bg-white/16" />
+                    </div>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-[1.45rem] border border-white/12 bg-black/10 p-4 backdrop-blur-md">
-                    <div className="h-16 rounded-[1rem] bg-white/14" />
-                    <div className="mt-3 h-3 w-16 rounded-full bg-white/30" />
-                    <div className="mt-2 h-3 w-full rounded-full bg-white/16" />
-                  </div>
-                  <div className="rounded-[1.45rem] border border-white/12 bg-black/10 p-4 backdrop-blur-md">
-                    <div className="h-16 rounded-[1rem] bg-white/14" />
-                    <div className="mt-3 h-3 w-16 rounded-full bg-white/30" />
-                    <div className="mt-2 h-3 w-full rounded-full bg-white/16" />
-                  </div>
-                </div>
-              </div>
+              ) : null}
 
               <div className="absolute inset-x-6 bottom-6 z-10 rounded-[1.8rem] border border-white/12 bg-black/16 p-5 backdrop-blur-md md:inset-x-8 md:p-6">
                 <p className="text-sm font-semibold text-white/72">{client}</p>
@@ -325,92 +349,102 @@ export function WorkDetailsShowcase({
             </div>
           </ScrollReveal>
 
-          <ScrollReveal className="relative overflow-hidden rounded-[2rem] text-white shadow-[0_22px_60px_rgba(16,38,44,0.16)]" delay={0.08}>
-            <div
-              className="relative min-h-[18rem] overflow-hidden p-5 md:min-h-[20rem]"
-              style={{ backgroundImage: visuals.panelBackground }}
-            >
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.08),rgba(7,12,14,0.18),rgba(7,12,14,0.44))]" />
-              <div className="relative z-10">
-                <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-white/68 uppercase">
-                  {locale === "ar" ? "مخرجات رئيسية" : "Core outputs"}
-                </p>
-                <div className="mt-5 space-y-3">
-                  {deliverables.slice(0, 4).map((item) => (
-                    <div
-                      className="rounded-[1.2rem] border border-white/12 bg-white/10 px-4 py-3 text-sm backdrop-blur-sm"
-                      key={item}
-                    >
-                      {item}
+          {galleryImages.length > 0 ? (
+            <WorkProjectGallery
+              images={galleryImages}
+              locale={locale}
+              title={title}
+            />
+          ) : (
+            <>
+              <ScrollReveal className="relative overflow-hidden rounded-[2rem] text-white shadow-[0_22px_60px_rgba(16,38,44,0.16)]" delay={0.08}>
+                <div
+                  className="relative min-h-[18rem] overflow-hidden p-5 md:min-h-[20rem]"
+                  style={{ backgroundImage: visuals.panelBackground }}
+                >
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.08),rgba(7,12,14,0.18),rgba(7,12,14,0.44))]" />
+                  <div className="relative z-10">
+                    <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-white/68 uppercase">
+                      {locale === "ar" ? "مخرجات رئيسية" : "Core outputs"}
+                    </p>
+                    <div className="mt-5 space-y-3">
+                      {deliverables.slice(0, 4).map((item) => (
+                        <div
+                          className="rounded-[1.2rem] border border-white/12 bg-white/10 px-4 py-3 text-sm backdrop-blur-sm"
+                          key={item}
+                        >
+                          {item}
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
                 </div>
-              </div>
-            </div>
-          </ScrollReveal>
+              </ScrollReveal>
 
-          <ScrollReveal className="relative overflow-hidden rounded-[2rem] text-white shadow-[0_22px_60px_rgba(16,38,44,0.16)]" delay={0.12}>
-            <div
-              className="relative min-h-[18rem] overflow-hidden p-5 md:min-h-[20rem]"
-              style={{ backgroundImage: visuals.softBackground }}
-            >
-              <div
-                className="absolute inset-0 opacity-95"
-                style={{ backgroundImage: visuals.panelBackground }}
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.08),rgba(7,12,14,0.16),rgba(7,12,14,0.38))]" />
-              <div className="relative z-10">
-                <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-white/68 uppercase">
-                  {locale === "ar" ? "أثر المشروع" : "Project impact"}
-                </p>
-                <div className="mt-5 space-y-4">
-                  {results.slice(0, 2).map((item) => (
-                    <div className="rounded-[1.35rem] border border-white/12 bg-black/10 p-4 backdrop-blur-sm" key={item}>
-                      <div className="flex items-start gap-3">
+              <ScrollReveal className="relative overflow-hidden rounded-[2rem] text-white shadow-[0_22px_60px_rgba(16,38,44,0.16)]" delay={0.12}>
+                <div
+                  className="relative min-h-[18rem] overflow-hidden p-5 md:min-h-[20rem]"
+                  style={{ backgroundImage: visuals.softBackground }}
+                >
+                  <div
+                    className="absolute inset-0 opacity-95"
+                    style={{ backgroundImage: visuals.panelBackground }}
+                  />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.08),rgba(7,12,14,0.16),rgba(7,12,14,0.38))]" />
+                  <div className="relative z-10">
+                    <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-white/68 uppercase">
+                      {locale === "ar" ? "أثر المشروع" : "Project impact"}
+                    </p>
+                    <div className="mt-5 space-y-4">
+                      {results.slice(0, 2).map((item) => (
+                        <div className="rounded-[1.35rem] border border-white/12 bg-black/10 p-4 backdrop-blur-sm" key={item}>
+                          <div className="flex items-start gap-3">
+                            <span
+                              className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: visuals.accent }}
+                            />
+                            <p className="text-sm leading-7 text-white/84">{item}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+
+              <ScrollReveal className="relative overflow-hidden rounded-[2rem] text-white shadow-[0_22px_60px_rgba(16,38,44,0.16)] md:col-span-2" delay={0.18}>
+                <div
+                  className="relative min-h-[15rem] overflow-hidden p-6 md:min-h-[18rem] md:p-8"
+                  style={{ backgroundImage: visuals.panelBackground }}
+                >
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.1),rgba(7,12,14,0.18),rgba(7,12,14,0.4))]" />
+                  <div className="relative z-10 flex h-full flex-col justify-between gap-6">
+                    <div className="flex items-center gap-3 text-white/72">
+                      <MessageSquareQuote size={18} />
+                      <p className="text-[0.72rem] font-semibold tracking-[0.18em] uppercase">
+                        {locale === "ar" ? "ملمح بصري من المشروع" : "Project note"}
+                      </p>
+                    </div>
+
+                    <p className="max-w-3xl text-xl leading-9 md:text-2xl md:leading-10">
+                      {summary}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+                      {deliverables.slice(0, 3).map((item) => (
                         <span
-                          className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: visuals.accent }}
-                        />
-                        <p className="text-sm leading-7 text-white/84">{item}</p>
-                      </div>
+                          className="rounded-full border border-white/12 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/84"
+                          key={item}
+                        >
+                          {item}
+                        </span>
+                      ))}
                     </div>
-                  ))}
+                  </div>
                 </div>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal className="relative overflow-hidden rounded-[2rem] text-white shadow-[0_22px_60px_rgba(16,38,44,0.16)] md:col-span-2" delay={0.18}>
-            <div
-              className="relative min-h-[15rem] overflow-hidden p-6 md:min-h-[18rem] md:p-8"
-              style={{ backgroundImage: visuals.panelBackground }}
-            >
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.1),rgba(7,12,14,0.18),rgba(7,12,14,0.4))]" />
-              <div className="relative z-10 flex h-full flex-col justify-between gap-6">
-                <div className="flex items-center gap-3 text-white/72">
-                  <MessageSquareQuote size={18} />
-                  <p className="text-[0.72rem] font-semibold tracking-[0.18em] uppercase">
-                    {locale === "ar" ? "ملمح بصري من المشروع" : "Project note"}
-                  </p>
-                </div>
-
-                <p className="max-w-3xl text-xl leading-9 md:text-2xl md:leading-10">
-                  {summary}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {deliverables.slice(0, 3).map((item) => (
-                    <span
-                      className="rounded-full border border-white/12 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/84"
-                      key={item}
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
+              </ScrollReveal>
+            </>
+          )}
         </div>
       </div>
     </section>
