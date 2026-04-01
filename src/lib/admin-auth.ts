@@ -1,18 +1,13 @@
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 
 import { cookies } from "next/headers";
 
-import {
-  createDefaultAdminUsers,
-  normalizeAdminUser,
-} from "@/lib/admin-users";
+import { createDefaultAdminUsers } from "@/lib/admin-users";
+import { getManagedContent } from "@/lib/cms-server";
 import { type ManagedAdminUser } from "@/lib/cms-types";
 
 const ADMIN_COOKIE_NAME = "dhamma-admin-session";
 const ADMIN_SESSION_DAYS = 7;
-const contentFilePath = path.join(process.cwd(), "content", "admin-content.json");
 
 function createSessionToken(userId: string) {
   return createHash("sha256")
@@ -22,14 +17,13 @@ function createSessionToken(userId: string) {
 
 async function readAdminUsers() {
   try {
-    const raw = await readFile(contentFilePath, "utf8");
-    const parsed = JSON.parse(raw) as { users?: unknown };
+    const content = await getManagedContent();
 
-    if (!Array.isArray(parsed.users) || parsed.users.length === 0) {
+    if (!Array.isArray(content.users) || content.users.length === 0) {
       return createDefaultAdminUsers();
     }
 
-    return parsed.users.map((user, index) => normalizeAdminUser(user, index));
+    return content.users;
   } catch {
     return createDefaultAdminUsers();
   }

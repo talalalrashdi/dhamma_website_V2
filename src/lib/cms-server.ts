@@ -14,6 +14,11 @@ import {
   createDefaultAdminUsers,
   normalizeAdminUser,
 } from "@/lib/admin-users";
+import {
+  readManagedContentFromPostgres,
+  writeManagedContentToPostgres,
+} from "@/lib/cms-postgres";
+import { isPostgresEnabled } from "@/lib/postgres";
 import { baseTeamGroups } from "@/lib/team-data";
 import {
   type ManagedAdminUser,
@@ -805,15 +810,53 @@ async function ensureContentFile() {
   await mkdir(path.dirname(contentFilePath), { recursive: true });
 }
 
+async function readLocalManagedContent() {
+  const raw = await readFile(contentFilePath, "utf8");
+  const parsed = JSON.parse(raw);
+  const normalized = normalizeContent(parsed);
+
+  return {
+    normalized,
+    parsed,
+  };
+}
+
 export async function getManagedContent(): Promise<ManagedContent> {
   if (isRailsBackendEnabled()) {
     return requestRailsContent("GET");
   }
 
+  if (isPostgresEnabled()) {
+    const postgresContent = await readManagedContentFromPostgres();
+
+    if (postgresContent) {
+      return postgresContent;
+    }
+
+    try {
+      const { normalized, parsed } = await readLocalManagedContent();
+
+      await writeManagedContentToPostgres(normalized);
+
+      if (!parsed || typeof parsed !== "object" || parsed.initialized !== true) {
+        await ensureContentFile();
+        await writeFile(
+          contentFilePath,
+          JSON.stringify(prepareManagedContent(normalized), null, 2),
+          "utf8",
+        );
+      }
+
+      return normalized;
+    } catch {
+      const defaults = getDefaultContent();
+      await writeManagedContentToPostgres(defaults);
+      return defaults;
+    }
+  }
+
   try {
-    const raw = await readFile(contentFilePath, "utf8");
-    const parsed = JSON.parse(raw);
-    const normalized = normalizeContent(parsed);
+    const { normalized, parsed } = await readLocalManagedContent();
 
     if (!parsed || typeof parsed !== "object" || parsed.initialized !== true) {
       await saveManagedContent(normalized);
@@ -830,6 +873,11 @@ export async function getManagedContent(): Promise<ManagedContent> {
 export async function saveManagedContent(content: ManagedContent) {
   if (isRailsBackendEnabled()) {
     await requestRailsContent("PUT", content);
+    return;
+  }
+
+  if (isPostgresEnabled()) {
+    await writeManagedContentToPostgres(prepareManagedContent(content));
     return;
   }
 

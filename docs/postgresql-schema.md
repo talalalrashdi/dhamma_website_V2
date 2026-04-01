@@ -1,119 +1,92 @@
 # PostgreSQL Schema
 
-This file defines the next implementation step for moving the project backend to:
+The project can now use PostgreSQL directly from Next.js when `DATABASE_URL`
+is set.
 
-- `Ruby on Rails API`
-- `PostgreSQL`
+## Runtime source of truth
 
-The executable schema file is:
+With `DATABASE_URL` configured:
 
-- `/Users/user/Documents/Talal /Dhamma_v2/database/postgresql/001_init_schema.sql`
-- `/Users/user/Documents/Talal /Dhamma_v2/database/postgresql/002_seed_content.sql`
+- managed content reads from PostgreSQL through
+  [cms-server.ts](/Users/user/Documents/Talal%20/Dhamma_v2/src/lib/cms-server.ts)
+- admin login reads users from PostgreSQL through
+  [admin-auth.ts](/Users/user/Documents/Talal%20/Dhamma_v2/src/lib/admin-auth.ts)
+- the first empty database is bootstrapped from
+  [admin-content.json](/Users/user/Documents/Talal%20/Dhamma_v2/content/admin-content.json)
 
-## Main areas covered
+Without `DATABASE_URL`, the project still falls back to the local JSON file.
 
-### CMS content
+## Executable SQL assets
+
+- [001_init_schema.sql](/Users/user/Documents/Talal%20/Dhamma_v2/database/postgresql/001_init_schema.sql)
+- [002_seed_content.sql](/Users/user/Documents/Talal%20/Dhamma_v2/database/postgresql/002_seed_content.sql)
+
+## Tables covered
+
+### Admin
+
+- `admin_users`
+
+### Works CMS
 
 - `work_categories`
 - `works`
+
+### Team CMS
+
 - `team_groups`
 - `team_members`
+
+### Blog CMS
+
 - `blog_posts`
+
+### Testimonials CMS
+
 - `testimonials`
-- `site_settings`
 
-### Commerce
+### Store CMS
 
+- `store_categories`
+- `store_settings`
 - `store_products`
-- `orders`
-- `order_items`
+- `store_orders`
+- `store_order_items`
 
-### Admin and operations
+### Operations
 
-- `admin_users`
 - `contact_submissions`
 
-## Why this structure
+## Why this shape
 
-### Work categories
+- localized text stays in explicit `*_ar` and `*_en` columns
+- repeated fields stay in `JSONB` arrays:
+  - `offerings_*`
+  - `gallery`
+  - `deliverables_*`
+  - `results_*`
+  - `details_*`
+- blog content is stored as HTML text because the current editor writes rich
+  text HTML directly
+- orders keep snapshot item rows in `store_order_items`
 
-They now have their own table because the admin panel already supports category management separately from works.
+## Local bootstrap
 
-### JSONB fields
+1. create the schema
+2. generate the seed file
+3. load the seed into PostgreSQL
+4. run the app with `DATABASE_URL`
 
-The current frontend stores multi-line and repeated content in arrays:
+Example:
 
-- deliverables
-- results
-- offerings
-- blog paragraphs
-- store product galleries
-- store product details
+```bash
+psql "$DATABASE_URL" -f database/postgresql/001_init_schema.sql
+npm run db:postgres:seed
+psql "$DATABASE_URL" -f database/postgresql/002_seed_content.sql
+```
 
-Using `JSONB` keeps the first Rails implementation simple and close to the current data shape.
+## Remaining gap
 
-### Orders
-
-Orders use snapshot fields in `order_items`:
-
-- `product_code`
-- `product_name_ar`
-- `product_name_en`
-- `unit_price`
-
-This preserves historical order data even if a product changes later.
-
-## Suggested Rails models
-
-- `AdminUser`
-- `SiteSetting`
-- `WorkCategory`
-- `Work`
-- `TeamGroup`
-- `TeamMember`
-- `BlogPost`
-- `Testimonial`
-- `StoreProduct`
-- `Order`
-- `OrderItem`
-- `ContactSubmission`
-
-## Suggested model relations
-
-- `WorkCategory has_many :works`
-- `WorkCategory has_many :store_products`
-- `TeamGroup has_many :team_members`
-- `Order has_many :order_items`
-- `StoreProduct has_many :order_items`
-
-## Rails migration order
-
-1. `admin_users`
-2. `site_settings`
-3. `work_categories`
-4. `works`
-5. `team_groups`
-6. `team_members`
-7. `blog_posts`
-8. `testimonials`
-9. `store_products`
-10. `orders`
-11. `order_items`
-12. `contact_submissions`
-
-## Next implementation step after schema
-
-The next concrete backend step is:
-
-1. bootstrap the Rails API app
-2. generate the models above
-3. point Next.js to Rails through:
-   - `RAILS_API_URL`
-   - `RAILS_API_TOKEN`
-
-## Notes
-
-- The schema is intentionally compatible with the current Next.js content shapes.
-- The frontend does not need a redesign for this backend migration.
-- The initial content seed can be regenerated at any time with:
-  - `npm run db:postgres:seed`
+This step moves the structured content into PostgreSQL. Uploaded image files
+still live on disk for now and should be moved later to a dedicated object
+store such as Cloudinary or S3.

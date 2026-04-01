@@ -172,7 +172,33 @@
       }
     }
   ],
-  "storeOrders": [],
+  "storeOrders": [
+    {
+      "createdAt": "2026-03-30T20:45:13.841Z",
+      "customer": {
+        "email": "dr.usb3@gmail.com",
+        "name": "talal",
+        "phone": "95569239"
+      },
+      "id": "order-1774903513841",
+      "items": [
+        {
+          "id": "content-sprint",
+          "name": "سبرنت محتوى أسبوعي",
+          "price": 250,
+          "quantity": 1
+        }
+      ],
+      "notes": "",
+      "shipping": {
+        "fee": 0,
+        "method": "pickup"
+      },
+      "status": "pending",
+      "subtotal": 250,
+      "total": 250
+    }
+  ],
   "storeProducts": [
     {
       "category": "creative-writing",
