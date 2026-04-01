@@ -16,6 +16,9 @@ import { StoreCartDrawer } from "../store/StoreCartDrawer";
 const floatingStoreSurface =
   "!border-white/10 !bg-[linear-gradient(180deg,rgba(11,15,18,0.62)_0%,rgba(11,15,18,0.42)_100%)] !shadow-[0_20px_50px_rgba(0,0,0,0.22)] text-white backdrop-blur-[14px]";
 
+const floatingHeaderSurface =
+  "relative isolate overflow-hidden border border-[#eadfcd]/90 bg-[linear-gradient(180deg,rgba(255,251,246,0.97)_0%,rgba(255,247,239,0.95)_100%)] text-[var(--color-text)] shadow-[0_20px_56px_rgba(15,23,42,0.18)] backdrop-blur-[26px] dark:border-white/10 dark:bg-[linear-gradient(180deg,rgba(17,24,28,0.9)_0%,rgba(17,24,28,0.82)_100%)] dark:text-[var(--color-text-dark)]";
+
 const fullHeaderSurface =
   "relative isolate overflow-hidden border-b border-white/10 bg-[linear-gradient(180deg,rgba(12,17,22,0.34)_0%,rgba(12,17,22,0.16)_100%)] text-white shadow-[0_18px_46px_rgba(7,12,16,0.12)] backdrop-blur-[26px]";
 
@@ -84,9 +87,9 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[140]">
+      <header className="fixed inset-x-0 top-0 z-[500]">
         <div
-          className={`absolute inset-x-0 top-0 transition-all duration-500 ${
+          className={`absolute inset-x-0 top-0 z-[501] transition-all duration-500 ${
             isScrolled
               ? "pointer-events-none -translate-y-4 opacity-0"
               : "pointer-events-auto translate-y-0 opacity-100"
@@ -134,7 +137,7 @@ export function Header() {
         </div>
 
         <div
-          className={`absolute inset-x-0 top-0 px-4 pt-1.5 transition-all duration-500 ${
+          className={`absolute inset-x-0 top-0 z-[502] px-4 pt-1.5 transition-all duration-500 ${
             isScrolled
               ? "pointer-events-auto translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-4 opacity-0"
@@ -142,11 +145,17 @@ export function Header() {
         >
           <div className="section">
             <div
-              className={`glass-card flex items-center justify-between rounded-full px-4 py-3 md:px-6 ${
-                isStorePage ? floatingStoreSurface : ""
+              className={`flex items-center justify-between rounded-full px-4 py-3 md:px-6 ${
+                isStorePage ? floatingStoreSurface : floatingHeaderSurface
               }`}
             >
-              <Link className="flex items-center gap-3" href="/">
+              {!isStorePage ? (
+                <>
+                  <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.5),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(234,207,155,0.22),transparent_26%)]" />
+                  <div className="absolute inset-x-0 top-0 h-px rounded-full bg-white/70 dark:bg-white/14" />
+                </>
+              ) : null}
+              <Link className="relative z-10 flex items-center gap-3" href="/">
                 <BrandSymbol />
                 <span className="flex flex-col">
                   <span className={`text-lg font-black ${isStorePage ? "text-white" : ""}`}>
@@ -158,11 +167,11 @@ export function Header() {
                 </span>
               </Link>
 
-              <div className="hidden items-center gap-4 lg:flex">
+              <div className="relative z-10 hidden items-center gap-4 lg:flex">
                 <Navigation tone={activeTone} />
               </div>
 
-              <div className="hidden items-center gap-2 lg:flex">
+              <div className="relative z-10 hidden items-center gap-2 lg:flex">
                 {storeCta}
                 {cartButton}
                 <ThemeToggle tone={activeTone} />
@@ -170,7 +179,7 @@ export function Header() {
 
               <button
                 aria-label="Toggle menu"
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border lg:hidden ${utilityButtonClass}`}
+                className={`relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border lg:hidden ${utilityButtonClass}`}
                 onClick={() => setOpen((value) => !value)}
                 type="button"
               >
@@ -182,7 +191,7 @@ export function Header() {
       </header>
 
       {open ? (
-        <div className="fixed inset-x-4 top-24 z-[139] lg:hidden">
+        <div className="fixed inset-x-4 top-24 z-[490] lg:hidden">
           <div className={`glass-card rounded-[1.75rem] p-4 ${mobilePanelSurface}`}>
             <Navigation
               onNavigate={() => setOpen(false)}

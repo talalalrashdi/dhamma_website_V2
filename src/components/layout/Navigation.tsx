@@ -52,12 +52,12 @@ export function Navigation({
 
         return (
           <Link
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition ${
               isActive
-                ? "bg-[var(--color-primary)] !text-white [&_svg]:text-white"
+                ? "bg-[var(--color-primary)] !text-white font-bold [&_svg]:text-white"
                 : tone === "inverse"
-                  ? "text-white/82 hover:bg-white/10 hover:text-white"
-                  : "text-[var(--color-text)] hover:bg-black/5 dark:text-[var(--color-text-dark)] dark:hover:bg-white/8"
+                  ? "font-medium text-white/82 hover:bg-white/10 hover:text-white"
+                  : "font-medium text-[var(--color-text)] hover:bg-black/5 dark:text-[var(--color-text-dark)] dark:hover:bg-white/8"
             }`}
             href={item.href}
             key={item.href}

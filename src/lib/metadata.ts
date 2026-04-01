@@ -21,6 +21,25 @@ export function createMetadata(
     metadataBase: new URL("https://dhamma.om"),
     title: resolvedTitle,
     description: resolvedDescription,
+    icons: {
+      icon: [
+        {
+          type: "image/svg+xml",
+          url: "/brand/icon-logo.svg",
+        },
+      ],
+      shortcut: [
+        {
+          type: "image/svg+xml",
+          url: "/brand/icon-logo.svg",
+        },
+      ],
+      apple: [
+        {
+          url: "/brand/icon-logo.svg",
+        },
+      ],
+    },
     alternates: {
       canonical: localePath,
       languages: {

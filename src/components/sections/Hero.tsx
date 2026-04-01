@@ -58,9 +58,10 @@ export function Hero({ locale }: { locale: AppLocale }) {
                     <Image
                       alt=""
                       aria-hidden="true"
-                      className="h-[60px] w-auto shrink-0 object-contain opacity-[0.9] [filter:brightness(0)_invert(1)] md:h-[76px] lg:h-[92px]"
+                      className="h-[52px] w-auto shrink-0 object-contain [filter:brightness(0)_invert(1)] md:h-[66px] lg:h-[80px]"
                       height={84}
                       key={`${groupIndex}-${logoPath}-${index}`}
+                      quality={100}
                       sizes="(max-width: 768px) 140px, (max-width: 1024px) 180px, 220px"
                       src={logoPath}
                       width={180}
