@@ -4,7 +4,6 @@ import path from "node:path";
 
 import { type AdminUploadFolder } from "@/lib/admin-media";
 
-const uploadRootDirectory = path.join(process.cwd(), "public", "uploads");
 const maxFileSize = 8 * 1024 * 1024;
 
 const allowedMimeTypes = new Map<string, string>([
@@ -16,6 +15,16 @@ const allowedMimeTypes = new Map<string, string>([
 ]);
 
 const allowedExtensions = new Set(allowedMimeTypes.values());
+
+export function getUploadRootDirectory() {
+  const customRoot = process.env.UPLOAD_ROOT_PATH?.trim();
+
+  if (customRoot) {
+    return customRoot;
+  }
+
+  return path.join(process.cwd(), "public", "uploads");
+}
 
 function sanitizeSegment(value: string) {
   const normalized = value
@@ -78,6 +87,7 @@ export async function saveAdminUpload({
 
   const fileSlug = sanitizeSegment(slug || folder);
   const fileName = `${fileSlug}-${Date.now()}-${randomUUID().slice(0, 8)}${extension}`;
+  const uploadRootDirectory = getUploadRootDirectory();
   const destinationDirectory = path.join(uploadRootDirectory, folder);
   const destinationPath = path.join(destinationDirectory, fileName);
 
