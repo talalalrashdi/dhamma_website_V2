@@ -7,11 +7,12 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Link } from "@/i18n/navigation";
+import { type ManagedStoreProduct } from "@/lib/cms-types";
+import { shouldBypassImageOptimization } from "@/lib/image-utils";
 import {
   type AppLocale,
   localize,
   serviceCategories,
-  storeProducts,
 } from "@/lib/site-data";
 
 import { ScrollReveal } from "../shared/ScrollReveal";
@@ -40,13 +41,19 @@ const serviceGalleryArtworks: Record<
   },
 };
 
-export function ServicesPreview({ locale }: { locale: AppLocale }) {
+export function ServicesPreview({
+  locale,
+  products,
+}: {
+  locale: AppLocale;
+  products: ManagedStoreProduct[];
+}) {
   const t = useTranslations();
   const [activeTab, setActiveTab] = useState<"services" | "products">("services");
   const [activeServiceSlug, setActiveServiceSlug] = useState(
     serviceCategories[0]?.slug ?? "",
   );
-  const featuredProducts = storeProducts.filter((product) => product.image).slice(0, 2);
+  const featuredProducts = products.filter((product) => product.image).slice(0, 2);
   const currency = new Intl.NumberFormat(locale === "ar" ? "ar-OM" : "en-US", {
     currency: "OMR",
     maximumFractionDigits: 2,
@@ -284,6 +291,7 @@ export function ServicesPreview({ locale }: { locale: AppLocale }) {
                           fill
                           sizes="(max-width: 1280px) 100vw, 50vw"
                           src={product.image!}
+                          unoptimized={shouldBypassImageOptimization(product.image)}
                         />
                         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,14,16,0.08),rgba(8,14,16,0.16),rgba(8,14,16,0.64))]" />
                         <div className="absolute inset-x-5 top-5 flex items-center justify-between gap-3">

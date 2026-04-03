@@ -9,6 +9,7 @@ import {
   getManagedStoreCategories,
   getManagedStoreProductById,
 } from "@/lib/cms-server";
+import { shouldBypassImageOptimization } from "@/lib/image-utils";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale, localize } from "@/lib/site-data";
 
@@ -65,6 +66,7 @@ export default async function StoreProductPage({ params }: StoreProductPageProps
               priority
               sizes="100vw"
               src={heroImage}
+              unoptimized={shouldBypassImageOptimization(heroImage)}
             />
           ) : (
             <div className="absolute inset-0 bg-[linear-gradient(135deg,#17363d_0%,#1E464F_44%,#455D65_72%,#EACF9B_100%)]" />

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { LoaderCircle, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 
+import { shouldBypassImageOptimization } from "@/lib/image-utils";
 import { localize, serviceCategories, type AppLocale, type StoreProduct } from "@/lib/site-data";
 
 interface StoreProductDetailsProps {
@@ -135,6 +136,7 @@ export function StoreProductDetails({ locale, product }: StoreProductDetailsProp
                   fill
                   sizes="(max-width: 1024px) 100vw, 24rem"
                   src={image}
+                  unoptimized={shouldBypassImageOptimization(image)}
                   style={{
                     objectPosition:
                       index === 0 ? "center center" : index === 1 ? "center top" : "center bottom",

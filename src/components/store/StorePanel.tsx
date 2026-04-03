@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { type ManagedStoreCategory, type ManagedStoreProduct } from "@/lib/cms-types";
+import { shouldBypassImageOptimization } from "@/lib/image-utils";
 import { localize, type AppLocale } from "@/lib/site-data";
 import { useCartStore } from "@/store/cartStore";
 
@@ -110,6 +111,7 @@ export function StorePanel({ categories: storeCategories, products }: StorePanel
                   fill
                   sizes="(max-width: 768px) 100vw, 39.5rem"
                   src={product.image}
+                  unoptimized={shouldBypassImageOptimization(product.image)}
                 />
               ) : (
                 <div className="absolute inset-0 bg-[linear-gradient(135deg,#1E464F_0%,#455D65_46%,#EACF9B_100%)]" />

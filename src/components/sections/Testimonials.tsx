@@ -10,6 +10,7 @@ import {
   testimonials,
   type AppLocale,
 } from "@/lib/site-data";
+import { shouldBypassImageOptimization } from "@/lib/image-utils";
 
 const portraitCloud = [
   {
@@ -249,6 +250,7 @@ export function Testimonials({
                     fill
                     sizes="(max-width: 768px) 96px, 160px"
                     src={testimonial.portrait}
+                    unoptimized={shouldBypassImageOptimization(testimonial.portrait)}
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,15,18,0.04),rgba(9,15,18,0.12),rgba(9,15,18,0.34))]" />
                 </div>
@@ -283,6 +285,7 @@ export function Testimonials({
                   fill
                   sizes="88px"
                   src={activeTestimonial.portrait}
+                  unoptimized={shouldBypassImageOptimization(activeTestimonial.portrait)}
                 />
               </div>
             </div>
@@ -326,6 +329,7 @@ export function Testimonials({
                       fill
                       sizes="40px"
                       src={testimonial.portrait}
+                      unoptimized={shouldBypassImageOptimization(testimonial.portrait)}
                     />
                   </span>
                   <span className="flex flex-col">
