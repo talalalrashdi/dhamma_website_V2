@@ -13,7 +13,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
     members: [
       {
         email: "arwa@dhamma.om",
-        image: "/team/asset-01.svg",
+        image: "",
         instagram: "https://instagram.com/arwa.dhamma",
         linkedin: "https://linkedin.com/in/arwa-dhamma",
         name: {
@@ -28,7 +28,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
       },
       {
         email: "muzoon@dhamma.om",
-        image: "/team/asset-02.svg",
+        image: "",
         instagram: "https://instagram.com/muzoon.dhamma",
         linkedin: "https://linkedin.com/in/muzoon-dhamma",
         name: {
@@ -59,7 +59,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
     members: [
       {
         email: "shahd@dhamma.om",
-        image: "/team/asset-03.svg",
+        image: "",
         instagram: "https://instagram.com/shahd.dhamma",
         linkedin: "https://linkedin.com/in/shahd-dhamma",
         name: {
@@ -74,7 +74,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
       },
       {
         email: "mayassa@dhamma.om",
-        image: "/team/asset-04.svg",
+        image: "",
         instagram: "https://instagram.com/mayassa.dhamma",
         linkedin: "https://linkedin.com/in/mayassa-dhamma",
         name: {
@@ -89,7 +89,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
       },
       {
         email: "amna@dhamma.om",
-        image: "/team/asset-05.svg",
+        image: "",
         instagram: "https://instagram.com/amna.dhamma",
         linkedin: "https://linkedin.com/in/amna-dhamma",
         name: {
@@ -120,7 +120,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
     members: [
       {
         email: "ruba@dhamma.om",
-        image: "/team/asset-06.svg",
+        image: "",
         instagram: "https://instagram.com/ruba.dhamma",
         linkedin: "https://linkedin.com/in/ruba-dhamma",
         name: {
@@ -135,7 +135,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
       },
       {
         email: "nujood@dhamma.om",
-        image: "/team/asset-07.svg",
+        image: "",
         instagram: "https://instagram.com/nujood.dhamma",
         linkedin: "https://linkedin.com/in/nujood-dhamma",
         name: {
@@ -150,7 +150,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
       },
       {
         email: "aisha@dhamma.om",
-        image: "/team/asset-08.svg",
+        image: "",
         instagram: "https://instagram.com/aisha.dhamma",
         linkedin: "https://linkedin.com/in/aisha-dhamma",
         name: {
@@ -181,7 +181,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
     members: [
       {
         email: "noura@dhamma.om",
-        image: "/team/asset-09.svg",
+        image: "",
         instagram: "https://instagram.com/noura.dhamma",
         linkedin: "https://linkedin.com/in/noura-dhamma",
         name: {
@@ -196,7 +196,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
       },
       {
         email: "bayan@dhamma.om",
-        image: "/team/asset-10.svg",
+        image: "",
         instagram: "https://instagram.com/bayan.dhamma",
         linkedin: "https://linkedin.com/in/bayan-dhamma",
         name: {
@@ -211,7 +211,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
       },
       {
         email: "mayar@dhamma.om",
-        image: "/team/asset-11.svg",
+        image: "",
         instagram: "https://instagram.com/mayar.dhamma",
         linkedin: "https://linkedin.com/in/mayar-dhamma",
         name: {
@@ -226,7 +226,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
       },
       {
         email: "jood@dhamma.om",
-        image: "/team/asset-12.svg",
+        image: "",
         instagram: "https://instagram.com/jood.dhamma",
         linkedin: "https://linkedin.com/in/jood-dhamma",
         name: {

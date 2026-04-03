@@ -532,8 +532,33 @@ html[lang="en"] .display-title {
   }
 }
 
+.about-manifesto-row {
+  position: relative;
+  padding-block: 2rem;
+}
+
+.about-manifesto-copy {
+  max-width: 68rem;
+  font-family: var(--font-arabic), sans-serif;
+  font-size: clamp(1.55rem, 3.35vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+html[lang="en"] .about-manifesto-copy {
+  font-family: var(--font-latin), serif;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
 @media (min-width: 1024px) {
   .service-scene-shell {
     height: 28rem;
+  }
+
+  .about-manifesto-row {
+    padding-block: 2.6rem;
   }
 }

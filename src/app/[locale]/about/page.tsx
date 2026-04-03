@@ -34,6 +34,19 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
   setRequestLocale(locale);
 
+  const manifestoItems = [
+    {
+      description: localize(aboutContent.vision, locale),
+      eyebrow: locale === "ar" ? "الرؤية" : "Vision",
+      tone: "vision",
+    },
+    {
+      description: localize(aboutContent.mission, locale),
+      eyebrow: locale === "ar" ? "الرسالة" : "Mission",
+      tone: "mission",
+    },
+  ] as const;
+
   return (
     <>
       <PageHero
@@ -67,19 +80,21 @@ export default async function AboutPage({ params }: AboutPageProps) {
           </div>
         </ScrollReveal>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-2">
-          <ScrollReveal className="glass-card rounded-[2rem] p-6 md:p-8">
-            <p className="eyebrow">{locale === "ar" ? "الرؤية" : "Vision"}</p>
-            <p className="mt-4 text-2xl font-black leading-10">
-              {localize(aboutContent.vision, locale)}
-            </p>
-          </ScrollReveal>
-          <ScrollReveal className="glass-card rounded-[2rem] p-6 md:p-8" delay={0.1}>
-            <p className="eyebrow">{locale === "ar" ? "الرسالة" : "Mission"}</p>
-            <p className="mt-4 text-2xl font-black leading-10">
-              {localize(aboutContent.mission, locale)}
-            </p>
-          </ScrollReveal>
+        <div className="mt-10 space-y-2">
+          {manifestoItems.map((item, index) => (
+            <ScrollReveal
+              className={`about-manifesto-row about-manifesto-row--${item.tone}`}
+              delay={index * 0.08}
+              key={item.eyebrow}
+            >
+              <div className="relative z-10 mx-auto max-w-6xl text-center">
+                <p className="eyebrow">{item.eyebrow}</p>
+                <p className="about-manifesto-copy service-title-gradient mt-5 bg-[linear-gradient(120deg,#17363d_0%,#1E464F_20%,#C27068_52%,#EACF9B_78%,#17363d_100%)] bg-[length:220%_220%] bg-clip-text text-transparent dark:bg-[linear-gradient(120deg,#f7f1e5_0%,#EACF9B_22%,#CB897E_52%,#ffffff_72%,#f7f1e5_100%)]">
+                  {item.description}
+                </p>
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
 
         <section className="mt-12">

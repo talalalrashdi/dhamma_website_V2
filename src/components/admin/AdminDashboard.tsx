@@ -111,7 +111,7 @@ function createTestimonialDraft(): ManagedTestimonial {
 function createTeamMemberDraft(index: number): ManagedTeamMember {
   return {
     email: `team${index + 1}@dhamma.om`,
-    image: `/team/asset-${String(((index % 12) + 1)).padStart(2, "0")}.svg`,
+    image: "",
     instagram: "https://instagram.com/dhamma_om",
     linkedin: "https://linkedin.com/company/dhamma-om",
     name: createLocalizedText("عضو جديد"),
