@@ -38,6 +38,7 @@ import {
 import { AdminProfileMenu } from "@/components/admin/AdminProfileMenu";
 import { BlogPostCover } from "@/components/blog/BlogPostCover";
 import { Link, useRouter } from "@/i18n/navigation";
+import { uploadAdminMedia } from "@/lib/admin-media-client";
 import { getAdminRoleLabel } from "@/lib/admin-users";
 import {
   type AppLocale,
@@ -248,10 +249,21 @@ export function AdminDashboard({
   const [workGalleryStatus, setWorkGalleryStatus] = useState("");
   const [workGalleryStatusTone, setWorkGalleryStatusTone] =
     useState<StatusTone>("success");
+  const [isUploadingTeamImage, setIsUploadingTeamImage] = useState(false);
+  const [teamImageStatus, setTeamImageStatus] = useState("");
+  const [teamImageStatusTone, setTeamImageStatusTone] =
+    useState<StatusTone>("success");
+  const [isUploadingTestimonialImage, setIsUploadingTestimonialImage] =
+    useState(false);
+  const [testimonialImageStatus, setTestimonialImageStatus] = useState("");
+  const [testimonialImageStatusTone, setTestimonialImageStatusTone] =
+    useState<StatusTone>("success");
   const [isSaving, startSaving] = useTransition();
   const [isLoggingOut, startLoggingOut] = useTransition();
   const workImageInputRef = useRef<HTMLInputElement | null>(null);
   const workGalleryInputRef = useRef<HTMLInputElement | null>(null);
+  const teamImageInputRef = useRef<HTMLInputElement | null>(null);
+  const testimonialImageInputRef = useRef<HTMLInputElement | null>(null);
 
   const hasChanges = useMemo(() => {
     return JSON.stringify(content) !== JSON.stringify(initialSnapshot.current);
@@ -428,24 +440,11 @@ export function AdminDashboard({
   };
 
   const uploadWorkFile = async (file: File, slug: string) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("slug", slug);
-
-    const response = await fetch("/api/admin/uploads/work-image", {
-      body: formData,
-      method: "POST",
+    return uploadAdminMedia({
+      file,
+      folder: "works",
+      slug,
     });
-
-    const payload = (await response.json().catch(() => null)) as
-      | { message?: string; path?: string }
-      | null;
-
-    if (!response.ok || !payload?.path) {
-      throw new Error(payload?.message ?? "تعذر رفع الصورة حاليًا.");
-    }
-
-    return payload.path;
   };
 
   const uploadWorkImage = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -518,6 +517,83 @@ export function AdminDashboard({
       );
     } finally {
       setIsUploadingWorkGallery(false);
+      event.target.value = "";
+    }
+  };
+
+  const uploadTeamImage = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (!file || !selectedTeamMember || !activeTeamGroup) {
+      event.target.value = "";
+      return;
+    }
+
+    setIsUploadingTeamImage(true);
+    setTeamImageStatus("");
+
+    try {
+      const imagePath = await uploadAdminMedia({
+        file,
+        folder: "team",
+        slug:
+          selectedTeamMember.name.ar ||
+          selectedTeamMember.name.en ||
+          activeTeamGroup.title.ar ||
+          activeTeamGroup.title.en ||
+          "team-member",
+      });
+
+      updateContent((draft) => {
+        draft.teamGroups[activeTeamGroupIndex].members[selectedTeamMemberIndex].image =
+          imagePath;
+      });
+      setTeamImageStatusTone("success");
+      setTeamImageStatus("تم رفع صورة العضو، وسيتم تثبيت المسار بعد الحفظ.");
+    } catch (error) {
+      setTeamImageStatusTone("error");
+      setTeamImageStatus(
+        error instanceof Error ? error.message : "تعذر رفع صورة العضو حاليًا.",
+      );
+    } finally {
+      setIsUploadingTeamImage(false);
+      event.target.value = "";
+    }
+  };
+
+  const uploadTestimonialImage = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (!file || !selectedTestimonial) {
+      event.target.value = "";
+      return;
+    }
+
+    setIsUploadingTestimonialImage(true);
+    setTestimonialImageStatus("");
+
+    try {
+      const imagePath = await uploadAdminMedia({
+        file,
+        folder: "testimonials",
+        slug:
+          selectedTestimonial.author.ar ||
+          selectedTestimonial.author.en ||
+          "testimonial",
+      });
+
+      updateContent((draft) => {
+        draft.testimonials[selectedTestimonialIndex].portrait = imagePath;
+      });
+      setTestimonialImageStatusTone("success");
+      setTestimonialImageStatus("تم رفع صورة الشهادة، وسيتم تثبيت المسار بعد الحفظ.");
+    } catch (error) {
+      setTestimonialImageStatusTone("error");
+      setTestimonialImageStatus(
+        error instanceof Error ? error.message : "تعذر رفع صورة الشهادة حاليًا.",
+      );
+    } finally {
+      setIsUploadingTestimonialImage(false);
       event.target.value = "";
     }
   };
@@ -1399,14 +1475,88 @@ export function AdminDashboard({
                             />
                           </Field>
                           <Field className="md:col-span-2" label="مسار الصورة">
-                            <TextInput
-                              onChange={(value) =>
-                                updateContent((draft) => {
-                                  draft.teamGroups[activeTeamGroupIndex].members[selectedTeamMemberIndex].image = value;
-                                })
-                              }
-                              value={selectedTeamMember.image}
-                            />
+                            <div className="space-y-3">
+                              <TextInput
+                                onChange={(value) =>
+                                  updateContent((draft) => {
+                                    draft.teamGroups[activeTeamGroupIndex].members[selectedTeamMemberIndex].image = value;
+                                  })
+                                }
+                                value={selectedTeamMember.image}
+                              />
+
+                              <div className="rounded-[1.35rem] border border-[var(--color-border)] bg-[#fcfcfd] p-4">
+                                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                                  <div className="space-y-1">
+                                    <p className="text-sm font-semibold">رفع صورة العضو</p>
+                                    <p className="text-xs leading-6 text-[var(--color-text-muted)]">
+                                      تُحفظ الصورة على الخادم ويُحفظ رابطها فقط داخل البيانات.
+                                    </p>
+                                  </div>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <input
+                                      accept="image/jpeg,image/png,image/webp,image/avif"
+                                      className="hidden"
+                                      onChange={uploadTeamImage}
+                                      ref={teamImageInputRef}
+                                      type="file"
+                                    />
+                                    <button
+                                      className="inline-flex items-center gap-2 rounded-full bg-[#17181b] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                                      disabled={isUploadingTeamImage}
+                                      onClick={() => teamImageInputRef.current?.click()}
+                                      type="button"
+                                    >
+                                      <Upload size={15} />
+                                      {isUploadingTeamImage ? "جارٍ الرفع..." : "رفع من الجهاز"}
+                                    </button>
+                                    {selectedTeamMember.image ? (
+                                      <button
+                                        className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text-muted)] transition hover:border-[#C27068] hover:text-[#C27068]"
+                                        onClick={() =>
+                                          updateContent((draft) => {
+                                            draft.teamGroups[activeTeamGroupIndex].members[
+                                              selectedTeamMemberIndex
+                                            ].image = "";
+                                          })
+                                        }
+                                        type="button"
+                                      >
+                                        <X size={15} />
+                                        إزالة الصورة
+                                      </button>
+                                    ) : null}
+                                  </div>
+                                </div>
+
+                                {teamImageStatus ? (
+                                  <div
+                                    className={`mt-3 rounded-[1rem] px-3 py-2 text-sm ${
+                                      teamImageStatusTone === "success"
+                                        ? "bg-emerald-50 text-emerald-700"
+                                        : "bg-rose-50 text-rose-700"
+                                    }`}
+                                  >
+                                    {teamImageStatus}
+                                  </div>
+                                ) : null}
+
+                                {selectedTeamMember.image ? (
+                                  <div className="mt-4 overflow-hidden rounded-[1.25rem] border border-[var(--color-border)] bg-white">
+                                    <div className="relative aspect-[4/3] w-full">
+                                      <Image
+                                        alt={getDisplayLabel(selectedTeamMember.name)}
+                                        className="object-cover"
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, 28rem"
+                                        src={selectedTeamMember.image}
+                                        unoptimized
+                                      />
+                                    </div>
+                                  </div>
+                                ) : null}
+                              </div>
+                            </div>
                           </Field>
                           <Field label="البريد الإلكتروني">
                             <TextInput
@@ -1724,14 +1874,86 @@ export function AdminDashboard({
                       />
                     </Field>
                     <Field className="md:col-span-2" label="مسار الصورة">
-                      <TextInput
-                        onChange={(value) =>
-                          updateContent((draft) => {
-                            draft.testimonials[selectedTestimonialIndex].portrait = value;
-                          })
-                        }
-                        value={selectedTestimonial.portrait}
-                      />
+                      <div className="space-y-3">
+                        <TextInput
+                          onChange={(value) =>
+                            updateContent((draft) => {
+                              draft.testimonials[selectedTestimonialIndex].portrait = value;
+                            })
+                          }
+                          value={selectedTestimonial.portrait}
+                        />
+
+                        <div className="rounded-[1.35rem] border border-[var(--color-border)] bg-[#fcfcfd] p-4">
+                          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                            <div className="space-y-1">
+                              <p className="text-sm font-semibold">رفع صورة صاحب الشهادة</p>
+                              <p className="text-xs leading-6 text-[var(--color-text-muted)]">
+                                تُخزن الصورة على الخادم بشكل مستقل ويُحفظ رابطها داخل قاعدة البيانات.
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <input
+                                accept="image/jpeg,image/png,image/webp,image/avif"
+                                className="hidden"
+                                onChange={uploadTestimonialImage}
+                                ref={testimonialImageInputRef}
+                                type="file"
+                              />
+                              <button
+                                className="inline-flex items-center gap-2 rounded-full bg-[#17181b] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                                disabled={isUploadingTestimonialImage}
+                                onClick={() => testimonialImageInputRef.current?.click()}
+                                type="button"
+                              >
+                                <Upload size={15} />
+                                {isUploadingTestimonialImage ? "جارٍ الرفع..." : "رفع من الجهاز"}
+                              </button>
+                              {selectedTestimonial.portrait ? (
+                                <button
+                                  className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text-muted)] transition hover:border-[#C27068] hover:text-[#C27068]"
+                                  onClick={() =>
+                                    updateContent((draft) => {
+                                      draft.testimonials[selectedTestimonialIndex].portrait = "";
+                                    })
+                                  }
+                                  type="button"
+                                >
+                                  <X size={15} />
+                                  إزالة الصورة
+                                </button>
+                              ) : null}
+                            </div>
+                          </div>
+
+                          {testimonialImageStatus ? (
+                            <div
+                              className={`mt-3 rounded-[1rem] px-3 py-2 text-sm ${
+                                testimonialImageStatusTone === "success"
+                                  ? "bg-emerald-50 text-emerald-700"
+                                  : "bg-rose-50 text-rose-700"
+                              }`}
+                            >
+                              {testimonialImageStatus}
+                            </div>
+                          ) : null}
+
+                          {selectedTestimonial.portrait ? (
+                            <div className="mt-4 overflow-hidden rounded-[1.25rem] border border-[var(--color-border)] bg-white">
+                              <div className="relative aspect-[4/3] w-full">
+                                <Image
+                                  alt={getDisplayLabel(selectedTestimonial.author)}
+                                  className="object-cover"
+                                  fill
+                                  sizes="(max-width: 768px) 100vw, 28rem"
+                                  src={selectedTestimonial.portrait}
+                                  unoptimized
+                                />
+                              </div>
+                            </div>
+                          ) : null}
+                        </div>
+                      </div>
                     </Field>
                     <Field className="md:col-span-2" label="نص الشهادة بالعربية">
                       <TextArea

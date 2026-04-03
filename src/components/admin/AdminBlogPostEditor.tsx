@@ -39,6 +39,7 @@ import {
 } from "react";
 
 import { Link, useRouter } from "@/i18n/navigation";
+import { uploadAdminMedia } from "@/lib/admin-media-client";
 import {
   type ManagedBlogPost,
   type ManagedBlogStatus,
@@ -262,6 +263,7 @@ export function AdminBlogPostEditor({
   const editorRef = useRef<HTMLDivElement | null>(null);
   const selectionRangeRef = useRef<Range | null>(null);
   const imageUploadInputRef = useRef<HTMLInputElement | null>(null);
+  const coverImageInputRef = useRef<HTMLInputElement | null>(null);
   const didMountRef = useRef(false);
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestVersionRef = useRef(0);
@@ -281,6 +283,11 @@ export function AdminBlogPostEditor({
   const [selectedColor, setSelectedColor] = useState("#1f2937");
   const [imageMenuOpen, setImageMenuOpen] = useState(false);
   const [imageUrlInput, setImageUrlInput] = useState("");
+  const [isUploadingCoverImage, setIsUploadingCoverImage] = useState(false);
+  const [coverImageStatus, setCoverImageStatus] = useState("");
+  const [coverImageStatusTone, setCoverImageStatusTone] =
+    useState<StatusTone>("success");
+  const [isUploadingInlineImage, setIsUploadingInlineImage] = useState(false);
   const [isSaving, startSaving] = useTransition();
   const [isDeleting, startDeleting] = useTransition();
   const [isAutoSaving, setIsAutoSaving] = useState(false);
@@ -502,23 +509,68 @@ export function AdminBlogPostEditor({
     setImageUrlInput("");
   };
 
-  const handleImageUpload = (event: ChangeEvent<HTMLInputElement>) => {
+  const uploadCoverImage = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
 
     if (!file) {
+      event.target.value = "";
       return;
     }
 
-    const reader = new FileReader();
+    setIsUploadingCoverImage(true);
+    setCoverImageStatus("");
 
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        insertImage(reader.result);
-      }
-    };
+    try {
+      const imagePath = await uploadAdminMedia({
+        file,
+        folder: "blog",
+        slug: post.slug || post.title.ar || post.title.en || "blog-post",
+      });
 
-    reader.readAsDataURL(file);
-    event.target.value = "";
+      updatePost((draft) => {
+        draft.coverImage = imagePath;
+      });
+      setCoverImageStatusTone("success");
+      setCoverImageStatus("تم رفع غلاف التدوينة، وسيتم تثبيت الرابط بعد الحفظ.");
+    } catch (error) {
+      setCoverImageStatusTone("error");
+      setCoverImageStatus(
+        error instanceof Error ? error.message : "تعذر رفع غلاف التدوينة حاليًا.",
+      );
+    } finally {
+      setIsUploadingCoverImage(false);
+      event.target.value = "";
+    }
+  };
+
+  const handleImageUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (!file) {
+      event.target.value = "";
+      return;
+    }
+
+    setIsUploadingInlineImage(true);
+
+    try {
+      const imagePath = await uploadAdminMedia({
+        file,
+        folder: "blog",
+        slug: post.slug || post.title.ar || post.title.en || "blog-post",
+      });
+
+      insertImage(imagePath);
+      showStatus("تم رفع الصورة وإدراجها داخل التدوينة.", "success");
+    } catch (error) {
+      showStatus(
+        error instanceof Error ? error.message : "تعذر رفع الصورة داخل التدوينة.",
+        "error",
+      );
+    } finally {
+      setIsUploadingInlineImage(false);
+      event.target.value = "";
+    }
   };
 
   const switchLocale = (nextLocale: EditableLocale) => {
@@ -911,15 +963,65 @@ export function AdminBlogPostEditor({
                   hint="يمكنك استخدام رابط خارجي أو مسار من public/."
                   label="الصورة البارزة"
                 >
-                  <TextInput
-                    onChange={(value) =>
-                      updatePost((draft) => {
-                        draft.coverImage = value;
-                      })
-                    }
-                    placeholder="https://..."
-                    value={post.coverImage ?? ""}
-                  />
+                  <div className="space-y-3">
+                    <TextInput
+                      onChange={(value) =>
+                        updatePost((draft) => {
+                          draft.coverImage = value;
+                        })
+                      }
+                      placeholder="https://..."
+                      value={post.coverImage ?? ""}
+                    />
+
+                    <div className="rounded-[1.25rem] border border-black/6 bg-[#fcfcfd] p-4">
+                      <div className="flex flex-col gap-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <input
+                            accept="image/jpeg,image/png,image/webp,image/avif"
+                            className="hidden"
+                            onChange={uploadCoverImage}
+                            ref={coverImageInputRef}
+                            type="file"
+                          />
+                          <button
+                            className="inline-flex items-center gap-2 rounded-full bg-[#17181b] px-3 py-2 text-xs font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                            disabled={isUploadingCoverImage}
+                            onClick={() => coverImageInputRef.current?.click()}
+                            type="button"
+                          >
+                            <Upload size={14} />
+                            {isUploadingCoverImage ? "جارٍ الرفع..." : "رفع الغلاف من الجهاز"}
+                          </button>
+                          {post.coverImage ? (
+                            <button
+                              className="inline-flex items-center gap-2 rounded-full border border-black/6 bg-white px-3 py-2 text-xs font-semibold text-[#3a4352] transition hover:border-[#C27068] hover:text-[#C27068]"
+                              onClick={() =>
+                                updatePost((draft) => {
+                                  draft.coverImage = "";
+                                })
+                              }
+                              type="button"
+                            >
+                              إزالة الصورة
+                            </button>
+                          ) : null}
+                        </div>
+
+                        {coverImageStatus ? (
+                          <div
+                            className={`rounded-[1rem] px-3 py-2 text-sm ${
+                              coverImageStatusTone === "success"
+                                ? "bg-emerald-50 text-emerald-700"
+                                : "bg-rose-50 text-rose-700"
+                            }`}
+                          >
+                            {coverImageStatus}
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
                 </Field>
 
                 {post.coverImage ? (
@@ -931,6 +1033,7 @@ export function AdminBlogPostEditor({
                         fill
                         sizes="20rem"
                         src={post.coverImage}
+                        unoptimized
                       />
                     </div>
                   </div>
@@ -1186,12 +1289,13 @@ export function AdminBlogPostEditor({
                                   إدراج من الرابط
                                 </button>
                                 <button
-                                  className="inline-flex items-center gap-2 rounded-full border border-black/6 bg-white px-3 py-2 text-xs font-semibold text-[#3a4352] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                                  className="inline-flex items-center gap-2 rounded-full border border-black/6 bg-white px-3 py-2 text-xs font-semibold text-[#3a4352] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-60"
+                                  disabled={isUploadingInlineImage}
                                   onClick={() => imageUploadInputRef.current?.click()}
                                   type="button"
                                 >
                                   <Upload size={14} />
-                                  رفع من الجهاز
+                                  {isUploadingInlineImage ? "جارٍ الرفع..." : "رفع من الجهاز"}
                                 </button>
                               </div>
                             </div>

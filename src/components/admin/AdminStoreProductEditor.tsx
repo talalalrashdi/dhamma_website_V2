@@ -1,11 +1,13 @@
 "use client";
 
-import { ExternalLink, Save, Trash2 } from "lucide-react";
-import { useRef, useState, useTransition } from "react";
+import { ExternalLink, Save, Trash2, Upload, X } from "lucide-react";
+import Image from "next/image";
+import { type ChangeEvent, useRef, useState, useTransition } from "react";
 
 import { Field, SelectInput, TextArea, TextInput } from "@/components/admin/AdminFormFields";
 import { AdminStoreShell } from "@/components/admin/AdminStoreShell";
 import { Link, useRouter } from "@/i18n/navigation";
+import { uploadAdminMedia } from "@/lib/admin-media-client";
 import {
   type ManagedAdminUser,
   type ManagedContent,
@@ -87,7 +89,17 @@ export function AdminStoreProductEditor({
   const [currentProductId, setCurrentProductId] = useState(seededStateRef.current.productId);
   const [statusMessage, setStatusMessage] = useState("");
   const [statusTone, setStatusTone] = useState<StatusTone>("success");
+  const [isUploadingProductImage, setIsUploadingProductImage] = useState(false);
+  const [productImageStatus, setProductImageStatus] = useState("");
+  const [productImageStatusTone, setProductImageStatusTone] =
+    useState<StatusTone>("success");
+  const [isUploadingProductGallery, setIsUploadingProductGallery] = useState(false);
+  const [productGalleryStatus, setProductGalleryStatus] = useState("");
+  const [productGalleryStatusTone, setProductGalleryStatusTone] =
+    useState<StatusTone>("success");
   const [isSaving, startSaving] = useTransition();
+  const productImageInputRef = useRef<HTMLInputElement | null>(null);
+  const productGalleryInputRef = useRef<HTMLInputElement | null>(null);
 
   const productIndex = content.storeProducts.findIndex((product) => product.id === currentProductId);
   const product = content.storeProducts[productIndex] ?? null;
@@ -107,6 +119,87 @@ export function AdminStoreProductEditor({
   const showStatus = (message: string, tone: StatusTone) => {
     setStatusMessage(message);
     setStatusTone(tone);
+  };
+
+  const uploadProductImage = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (!file || !product) {
+      event.target.value = "";
+      return;
+    }
+
+    setIsUploadingProductImage(true);
+    setProductImageStatus("");
+
+    try {
+      const imagePath = await uploadAdminMedia({
+        file,
+        folder: "products",
+        slug: product.id || product.title.ar || product.title.en || "product",
+      });
+
+      updateContent((draft) => {
+        draft.storeProducts[productIndex].image = imagePath;
+      });
+      setProductImageStatusTone("success");
+      setProductImageStatus("تم رفع صورة المنتج، وسيتم تثبيت المسار بعد الحفظ.");
+    } catch (error) {
+      setProductImageStatusTone("error");
+      setProductImageStatus(
+        error instanceof Error ? error.message : "تعذر رفع صورة المنتج حاليًا.",
+      );
+    } finally {
+      setIsUploadingProductImage(false);
+      event.target.value = "";
+    }
+  };
+
+  const uploadProductGallery = async (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files ?? []);
+
+    if (files.length === 0 || !product) {
+      event.target.value = "";
+      return;
+    }
+
+    setIsUploadingProductGallery(true);
+    setProductGalleryStatus("");
+
+    try {
+      const uploadedPaths: string[] = [];
+
+      for (const file of files) {
+        uploadedPaths.push(
+          await uploadAdminMedia({
+            file,
+            folder: "products",
+            slug: product.id || product.title.ar || product.title.en || "product",
+          }),
+        );
+      }
+
+      updateContent((draft) => {
+        draft.storeProducts[productIndex].gallery = [
+          ...(draft.storeProducts[productIndex].gallery ?? []),
+          ...uploadedPaths,
+        ];
+      });
+      setProductGalleryStatusTone("success");
+      setProductGalleryStatus(
+        files.length === 1
+          ? "تم رفع صورة واحدة وإضافتها إلى معرض المنتج."
+          : `تم رفع ${files.length} صور وإضافتها إلى معرض المنتج.`,
+      );
+    } catch (error) {
+      setProductGalleryStatusTone("error");
+      setProductGalleryStatus(
+        error instanceof Error ? error.message : "تعذر رفع صور المنتج حاليًا.",
+      );
+    } finally {
+      setIsUploadingProductGallery(false);
+      event.target.value = "";
+    }
   };
 
   const saveContent = () => {
@@ -332,25 +425,174 @@ export function AdminStoreProductEditor({
             />
           </Field>
           <Field label="الصورة البارزة">
-            <TextInput
-              onChange={(value) =>
-                updateContent((draft) => {
-                  draft.storeProducts[productIndex].image = value;
-                })
-              }
-              value={product.image}
-            />
+            <div className="space-y-3">
+              <TextInput
+                onChange={(value) =>
+                  updateContent((draft) => {
+                    draft.storeProducts[productIndex].image = value;
+                  })
+                }
+                value={product.image}
+              />
+
+              <div className="rounded-[1.35rem] border border-[var(--color-border)] bg-[#fcfcfd] p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    className="hidden"
+                    onChange={uploadProductImage}
+                    ref={productImageInputRef}
+                    type="file"
+                  />
+                  <button
+                    className="inline-flex items-center gap-2 rounded-full bg-[#17181b] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                    disabled={isUploadingProductImage}
+                    onClick={() => productImageInputRef.current?.click()}
+                    type="button"
+                  >
+                    <Upload size={15} />
+                    {isUploadingProductImage ? "جارٍ الرفع..." : "رفع من الجهاز"}
+                  </button>
+                  {product.image ? (
+                    <button
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text-muted)] transition hover:border-[#C27068] hover:text-[#C27068]"
+                      onClick={() =>
+                        updateContent((draft) => {
+                          draft.storeProducts[productIndex].image = "";
+                        })
+                      }
+                      type="button"
+                    >
+                      <X size={15} />
+                      إزالة الصورة
+                    </button>
+                  ) : null}
+                </div>
+
+                {productImageStatus ? (
+                  <div
+                    className={`mt-3 rounded-[1rem] px-3 py-2 text-sm ${
+                      productImageStatusTone === "success"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-rose-50 text-rose-700"
+                    }`}
+                  >
+                    {productImageStatus}
+                  </div>
+                ) : null}
+
+                {product.image ? (
+                  <div className="mt-4 overflow-hidden rounded-[1.25rem] border border-[var(--color-border)] bg-white">
+                    <div className="relative aspect-[4/3] w-full">
+                      <Image
+                        alt={localize(product.title, locale)}
+                        className="object-cover"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 28rem"
+                        src={product.image}
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            </div>
           </Field>
-          <Field className="md:col-span-2" hint="اكتب كل صورة في سطر مستقل." label="صور المعرض">
-            <TextArea
-              onChange={(value) =>
-                updateContent((draft) => {
-                  draft.storeProducts[productIndex].gallery = parseLines(value);
-                })
-              }
-              rows={5}
-              value={product.gallery.join("\n")}
-            />
+          <Field className="md:col-span-2" hint="يمكنك إضافة الصور بالرفع من الجهاز أو بإدخال روابط يدوية كل سطر على حدة." label="صور المعرض">
+            <div className="space-y-3">
+              <TextArea
+                onChange={(value) =>
+                  updateContent((draft) => {
+                    draft.storeProducts[productIndex].gallery = parseLines(value);
+                  })
+                }
+                rows={5}
+                value={product.gallery.join("\n")}
+              />
+
+              <div className="rounded-[1.35rem] border border-[var(--color-border)] bg-[#fcfcfd] p-4">
+                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold">رفع صور المنتج</p>
+                    <p className="text-xs leading-6 text-[var(--color-text-muted)]">
+                      يمكنك رفع عدة صور دفعة واحدة، وسيتم حفظ روابطها داخل بيانات المنتج.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      accept="image/jpeg,image/png,image/webp,image/avif"
+                      className="hidden"
+                      multiple
+                      onChange={uploadProductGallery}
+                      ref={productGalleryInputRef}
+                      type="file"
+                    />
+                    <button
+                      className="inline-flex items-center gap-2 rounded-full bg-[#17181b] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                      disabled={isUploadingProductGallery}
+                      onClick={() => productGalleryInputRef.current?.click()}
+                      type="button"
+                    >
+                      <Upload size={15} />
+                      {isUploadingProductGallery ? "جارٍ رفع الصور..." : "إضافة صور من الجهاز"}
+                    </button>
+                  </div>
+                </div>
+
+                {productGalleryStatus ? (
+                  <div
+                    className={`mt-3 rounded-[1rem] px-3 py-2 text-sm ${
+                      productGalleryStatusTone === "success"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-rose-50 text-rose-700"
+                    }`}
+                  >
+                    {productGalleryStatus}
+                  </div>
+                ) : null}
+
+                {product.gallery.length > 0 ? (
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                    {product.gallery.map((imagePath, imageIndex) => (
+                      <div
+                        className="overflow-hidden rounded-[1.25rem] border border-[var(--color-border)] bg-white"
+                        key={`${imagePath}-${imageIndex}`}
+                      >
+                        <div className="relative aspect-[4/3] w-full">
+                          <Image
+                            alt={`${localize(product.title, locale)} ${imageIndex + 1}`}
+                            className="object-cover"
+                            fill
+                            sizes="(max-width: 768px) 100vw, 20rem"
+                            src={imagePath}
+                            unoptimized
+                          />
+                        </div>
+                        <div className="flex items-center justify-between gap-3 px-3 py-3">
+                          <span className="text-xs font-semibold text-[var(--color-text-muted)]">
+                            صورة {imageIndex + 1}
+                          </span>
+                          <button
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[#8f5752] transition hover:border-[#C27068] hover:bg-[#C27068] hover:text-white"
+                            onClick={() =>
+                              updateContent((draft) => {
+                                draft.storeProducts[productIndex].gallery = draft.storeProducts[
+                                  productIndex
+                                ].gallery.filter((_, index) => index !== imageIndex);
+                              })
+                            }
+                            type="button"
+                          >
+                            <X size={13} />
+                            إزالة
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </div>
           </Field>
           <Field className="md:col-span-2" label="الوصف بالعربية">
             <TextArea
