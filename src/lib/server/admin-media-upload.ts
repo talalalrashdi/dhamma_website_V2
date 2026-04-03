@@ -12,7 +12,10 @@ const allowedMimeTypes = new Map<string, string>([
   ["image/png", ".png"],
   ["image/webp", ".webp"],
   ["image/avif", ".avif"],
+  ["image/svg+xml", ".svg"],
 ]);
+
+const allowedExtensions = new Set(allowedMimeTypes.values());
 
 function sanitizeSegment(value: string) {
   const normalized = value
@@ -25,6 +28,35 @@ function sanitizeSegment(value: string) {
   return normalized || "media";
 }
 
+function resolveUploadExtension(file: File) {
+  const byMimeType = allowedMimeTypes.get(file.type);
+
+  if (byMimeType) {
+    return byMimeType;
+  }
+
+  const byFileName = path.extname(file.name).toLowerCase();
+  return allowedExtensions.has(byFileName) ? byFileName : null;
+}
+
+function sanitizeSvgMarkup(markup: string) {
+  return markup
+    .replace(/<\?xml[\s\S]*?\?>/gi, "")
+    .replace(/<!doctype[\s\S]*?>/gi, "")
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+    .replace(/<foreignObject[\s\S]*?>[\s\S]*?<\/foreignObject>/gi, "")
+    .replace(/\s+on[a-z-]+\s*=\s*"[^"]*"/gi, "")
+    .replace(/\s+on[a-z-]+\s*=\s*'[^']*'/gi, "")
+    .replace(/\s+on[a-z-]+\s*=\s*[^\s>]+/gi, "")
+    .replace(
+      /\s+(href|xlink:href)\s*=\s*(['"])\s*javascript:[\s\S]*?\2/gi,
+      "",
+    )
+    .replace(/expression\s*\(/gi, "")
+    .replace(/url\s*\(\s*['"]?\s*javascript:[^)]+/gi, "")
+    .trim();
+}
+
 export async function saveAdminUpload({
   file,
   folder,
@@ -34,22 +66,34 @@ export async function saveAdminUpload({
   folder: AdminUploadFolder;
   slug: string;
 }) {
-  if (!allowedMimeTypes.has(file.type)) {
-    throw new Error("صيغة الصورة غير مدعومة. استخدم JPG أو PNG أو WEBP أو AVIF.");
+  const extension = resolveUploadExtension(file);
+
+  if (!extension) {
+    throw new Error("صيغة الصورة غير مدعومة. استخدم JPG أو PNG أو WEBP أو AVIF أو SVG.");
   }
 
   if (file.size > maxFileSize) {
     throw new Error("حجم الصورة كبير جدًا. الحد الأقصى هو 8MB.");
   }
 
-  const extension = allowedMimeTypes.get(file.type) ?? ".jpg";
   const fileSlug = sanitizeSegment(slug || folder);
   const fileName = `${fileSlug}-${Date.now()}-${randomUUID().slice(0, 8)}${extension}`;
   const destinationDirectory = path.join(uploadRootDirectory, folder);
   const destinationPath = path.join(destinationDirectory, fileName);
 
   await mkdir(destinationDirectory, { recursive: true });
-  await writeFile(destinationPath, Buffer.from(await file.arrayBuffer()));
+
+  if (extension === ".svg") {
+    const sanitizedMarkup = sanitizeSvgMarkup(await file.text());
+
+    if (!/<svg\b[^>]*>/i.test(sanitizedMarkup)) {
+      throw new Error("ملف SVG غير صالح.");
+    }
+
+    await writeFile(destinationPath, sanitizedMarkup, "utf8");
+  } else {
+    await writeFile(destinationPath, Buffer.from(await file.arrayBuffer()));
+  }
 
   return `/uploads/${folder}/${fileName}`;
 }

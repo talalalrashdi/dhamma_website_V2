@@ -40,6 +40,7 @@ import {
 
 import { Link, useRouter } from "@/i18n/navigation";
 import { uploadAdminMedia } from "@/lib/admin-media-client";
+import { adminImageAccept } from "@/lib/admin-media";
 import {
   type ManagedBlogPost,
   type ManagedBlogStatus,
@@ -978,7 +979,7 @@ export function AdminBlogPostEditor({
                       <div className="flex flex-col gap-3">
                         <div className="flex flex-wrap items-center gap-2">
                           <input
-                            accept="image/jpeg,image/png,image/webp,image/avif"
+                            accept={adminImageAccept}
                             className="hidden"
                             onChange={uploadCoverImage}
                             ref={coverImageInputRef}
@@ -1304,7 +1305,7 @@ export function AdminBlogPostEditor({
                       </div>
 
                       <input
-                        accept="image/*"
+                        accept={adminImageAccept}
                         className="hidden"
                         onChange={handleImageUpload}
                         ref={imageUploadInputRef}

@@ -8,6 +8,7 @@ import { Field, SelectInput, TextArea, TextInput } from "@/components/admin/Admi
 import { AdminStoreShell } from "@/components/admin/AdminStoreShell";
 import { Link, useRouter } from "@/i18n/navigation";
 import { uploadAdminMedia } from "@/lib/admin-media-client";
+import { adminImageAccept } from "@/lib/admin-media";
 import {
   type ManagedAdminUser,
   type ManagedContent,
@@ -438,7 +439,7 @@ export function AdminStoreProductEditor({
               <div className="rounded-[1.35rem] border border-[var(--color-border)] bg-[#fcfcfd] p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <input
-                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    accept={adminImageAccept}
                     className="hidden"
                     onChange={uploadProductImage}
                     ref={productImageInputRef}
@@ -520,7 +521,7 @@ export function AdminStoreProductEditor({
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <input
-                      accept="image/jpeg,image/png,image/webp,image/avif"
+                      accept={adminImageAccept}
                       className="hidden"
                       multiple
                       onChange={uploadProductGallery}

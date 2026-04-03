@@ -39,6 +39,10 @@ import { AdminProfileMenu } from "@/components/admin/AdminProfileMenu";
 import { BlogPostCover } from "@/components/blog/BlogPostCover";
 import { Link, useRouter } from "@/i18n/navigation";
 import { uploadAdminMedia } from "@/lib/admin-media-client";
+import {
+  adminImageAccept,
+  adminSupportedImageFormatsLabel,
+} from "@/lib/admin-media";
 import { getAdminRoleLabel } from "@/lib/admin-users";
 import {
   type AppLocale,
@@ -1001,13 +1005,13 @@ export function AdminDashboard({
                                 رفع صورة من الجهاز
                               </p>
                               <p className="text-xs leading-6 text-[var(--color-text-muted)]">
-                                يدعم JPG وPNG وWEBP وAVIF حتى 8MB. سيُحفظ مسار
+                                يدعم {adminSupportedImageFormatsLabel} حتى 8MB. سيُحفظ مسار
                                 الصورة مع العمل عند الضغط على حفظ.
                               </p>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
                               <input
-                                accept="image/jpeg,image/png,image/webp,image/avif"
+                                accept={adminImageAccept}
                                 className="hidden"
                                 onChange={uploadWorkImage}
                                 ref={workImageInputRef}
@@ -1084,7 +1088,7 @@ export function AdminDashboard({
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <input
-                              accept="image/jpeg,image/png,image/webp,image/avif"
+                              accept={adminImageAccept}
                               className="hidden"
                               multiple
                               onChange={uploadWorkGallery}
@@ -1495,7 +1499,7 @@ export function AdminDashboard({
                                   </div>
                                   <div className="flex flex-wrap items-center gap-2">
                                     <input
-                                      accept="image/jpeg,image/png,image/webp,image/avif"
+                                      accept={adminImageAccept}
                                       className="hidden"
                                       onChange={uploadTeamImage}
                                       ref={teamImageInputRef}
@@ -1894,7 +1898,7 @@ export function AdminDashboard({
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
                               <input
-                                accept="image/jpeg,image/png,image/webp,image/avif"
+                                accept={adminImageAccept}
                                 className="hidden"
                                 onChange={uploadTestimonialImage}
                                 ref={testimonialImageInputRef}
