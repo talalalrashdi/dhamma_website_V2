@@ -46,6 +46,7 @@ import {
   type ManagedBlogStatus,
   type ManagedContent,
 } from "@/lib/cms-types";
+import { getDisplayImageSrc } from "@/lib/image-utils";
 import { type AppLocale } from "@/lib/site-data";
 
 type AdminBlogPostEditorProps = {
@@ -1033,7 +1034,7 @@ export function AdminBlogPostEditor({
                         className="object-cover"
                         fill
                         sizes="20rem"
-                        src={post.coverImage}
+                        src={getDisplayImageSrc(post.coverImage)}
                         unoptimized
                       />
                     </div>

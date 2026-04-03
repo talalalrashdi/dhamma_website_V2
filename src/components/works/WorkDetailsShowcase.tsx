@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { WorkProjectGallery } from "@/components/works/WorkProjectGallery";
+import { getDisplayImageSrc } from "@/lib/image-utils";
 import { type AppLocale, localize } from "@/lib/site-data";
 
 type WorkDetailsShowcaseProps = {
@@ -286,7 +287,7 @@ export function WorkDetailsShowcase({
                   className="absolute inset-0 h-full w-full object-cover"
                   fill
                   sizes="(max-width: 768px) 100vw, 80rem"
-                  src={work.coverImage}
+                  src={getDisplayImageSrc(work.coverImage)}
                   unoptimized
                 />
               ) : null}

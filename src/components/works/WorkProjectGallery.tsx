@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { getDisplayImageSrc } from "@/lib/image-utils";
 import { type AppLocale } from "@/lib/site-data";
 
 type WorkProjectGalleryProps = {
@@ -76,6 +77,7 @@ export function WorkProjectGallery({
   }, [images.length, lightboxIndex, locale]);
 
   const activeImage = lightboxIndex !== null ? images[lightboxIndex] : null;
+  const activeDisplayImage = getDisplayImageSrc(activeImage);
   const activeLightboxLabel =
     lightboxIndex !== null ? `${title} ${lightboxIndex + 1}` : title;
 
@@ -102,7 +104,7 @@ export function WorkProjectGallery({
                 alt={`${title} ${index + 1}`}
                 className="block h-auto w-full"
                 loading="lazy"
-                src={image}
+                src={getDisplayImageSrc(image)}
               />
             </button>
           </ScrollReveal>
@@ -154,7 +156,7 @@ export function WorkProjectGallery({
 
             <a
               className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[var(--color-primary)]"
-              href={activeImage}
+              href={activeDisplayImage}
               onClick={(event) => event.stopPropagation()}
               rel="noreferrer"
               target="_blank"
@@ -182,7 +184,7 @@ export function WorkProjectGallery({
               <img
                 alt={activeLightboxLabel}
                 className="block h-auto max-w-none rounded-[1rem]"
-                src={activeImage}
+                src={activeDisplayImage}
               />
             </div>
           </div>

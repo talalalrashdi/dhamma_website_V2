@@ -44,6 +44,7 @@ import {
   adminSupportedImageFormatsLabel,
 } from "@/lib/admin-media";
 import { getAdminRoleLabel } from "@/lib/admin-users";
+import { getDisplayImageSrc } from "@/lib/image-utils";
 import {
   type AppLocale,
 } from "@/lib/site-data";
@@ -1063,7 +1064,7 @@ export function AdminDashboard({
                                   className="object-cover"
                                   fill
                                   sizes="(max-width: 768px) 100vw, 48rem"
-                                  src={selectedWork.coverImage}
+                                  src={getDisplayImageSrc(selectedWork.coverImage)}
                                   unoptimized
                                 />
                               </div>
@@ -1132,7 +1133,7 @@ export function AdminDashboard({
                                     className="object-cover"
                                     fill
                                     sizes="(max-width: 768px) 100vw, 20rem"
-                                    src={imagePath}
+                                    src={getDisplayImageSrc(imagePath)}
                                     unoptimized
                                   />
                                 </div>
@@ -1355,7 +1356,7 @@ export function AdminDashboard({
                               className="object-cover transition duration-700 group-hover:scale-[1.03]"
                               fill
                               sizes="(max-width: 768px) 100vw, 19.75rem"
-                              src={member.image}
+                              src={getDisplayImageSrc(member.image)}
                               unoptimized
                             />
                             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.02)_0%,rgba(255,255,255,0.01)_26%,rgba(11,18,21,0.18)_54%,rgba(11,18,21,0.62)_100%)]" />
@@ -1553,7 +1554,7 @@ export function AdminDashboard({
                                         className="object-cover"
                                         fill
                                         sizes="(max-width: 768px) 100vw, 28rem"
-                                        src={selectedTeamMember.image}
+                                        src={getDisplayImageSrc(selectedTeamMember.image)}
                                         unoptimized
                                       />
                                     </div>
@@ -1950,7 +1951,7 @@ export function AdminDashboard({
                                   className="object-cover"
                                   fill
                                   sizes="(max-width: 768px) 100vw, 28rem"
-                                  src={selectedTestimonial.portrait}
+                                  src={getDisplayImageSrc(selectedTestimonial.portrait)}
                                   unoptimized
                                 />
                               </div>

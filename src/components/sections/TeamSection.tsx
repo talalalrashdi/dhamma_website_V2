@@ -15,6 +15,7 @@ import {
   type ManagedTeamGroup,
   type ManagedTeamMember,
 } from "@/lib/cms-types";
+import { getDisplayImageSrc } from "@/lib/image-utils";
 import { type AppLocale } from "@/lib/site-data";
 import { baseTeamGroups } from "@/lib/team-data";
 
@@ -195,7 +196,7 @@ export function TeamSection({
                           className="object-cover transition duration-700 group-hover:scale-[1.03]"
                           fill
                           sizes="(max-width: 768px) 100vw, 19.75rem"
-                          src={member.image}
+                          src={getDisplayImageSrc(member.image)}
                           unoptimized
                         />
                         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.02)_0%,rgba(255,255,255,0.01)_26%,rgba(11,18,21,0.18)_54%,rgba(11,18,21,0.62)_100%)]" />

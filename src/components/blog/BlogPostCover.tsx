@@ -1,6 +1,9 @@
 import Image from "next/image";
 
-import { shouldBypassImageOptimization } from "@/lib/image-utils";
+import {
+  getDisplayImageSrc,
+  shouldBypassImageOptimization,
+} from "@/lib/image-utils";
 
 type BlogPostCoverProps = {
   category?: string;
@@ -26,7 +29,7 @@ export function BlogPostCover({
             className="object-cover transition duration-700 group-hover:scale-[1.03]"
             fill
             sizes="(max-width: 768px) 100vw, 36rem"
-            src={image}
+            src={getDisplayImageSrc(image)}
             unoptimized={shouldBypassImageOptimization(image)}
           />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,12,14,0.18)_0%,rgba(8,12,14,0.08)_28%,rgba(8,12,14,0.58)_100%)]" />

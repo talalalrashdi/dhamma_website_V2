@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+import { getDisplayImageSrc } from "@/lib/image-utils";
 import {
   getServiceBySlug,
   localize,
@@ -178,7 +179,7 @@ export function WorksPreview({
                           className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                           fill
                           sizes="(max-width: 768px) 84vw, 31rem"
-                          src={work.coverImage}
+                          src={getDisplayImageSrc(work.coverImage)}
                           unoptimized
                         />
                       ) : null}

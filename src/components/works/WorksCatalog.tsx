@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Link } from "@/i18n/navigation";
+import { getDisplayImageSrc } from "@/lib/image-utils";
 import {
   type AppLocale,
   localize,
@@ -172,7 +173,7 @@ export function WorksCatalog({
                       className="absolute inset-0 h-full w-full object-cover"
                       fill
                       sizes="(max-width: 768px) 100vw, 40rem"
-                      src={work.coverImage}
+                      src={getDisplayImageSrc(work.coverImage)}
                       unoptimized
                     />
                   ) : null}

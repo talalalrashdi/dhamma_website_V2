@@ -15,6 +15,7 @@ import {
   type ManagedStoreProduct,
   type ManagedStoreProductStatus,
 } from "@/lib/cms-types";
+import { getDisplayImageSrc } from "@/lib/image-utils";
 import { localize, type AppLocale } from "@/lib/site-data";
 
 type StatusTone = "error" | "success";
@@ -490,7 +491,7 @@ export function AdminStoreProductEditor({
                         className="object-cover"
                         fill
                         sizes="(max-width: 768px) 100vw, 28rem"
-                        src={product.image}
+                        src={getDisplayImageSrc(product.image)}
                         unoptimized
                       />
                     </div>
@@ -565,7 +566,7 @@ export function AdminStoreProductEditor({
                             className="object-cover"
                             fill
                             sizes="(max-width: 768px) 100vw, 20rem"
-                            src={imagePath}
+                            src={getDisplayImageSrc(imagePath)}
                             unoptimized
                           />
                         </div>

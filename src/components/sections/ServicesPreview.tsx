@@ -8,7 +8,10 @@ import { useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { type ManagedStoreProduct } from "@/lib/cms-types";
-import { shouldBypassImageOptimization } from "@/lib/image-utils";
+import {
+  getDisplayImageSrc,
+  shouldBypassImageOptimization,
+} from "@/lib/image-utils";
 import {
   type AppLocale,
   localize,
@@ -290,7 +293,7 @@ export function ServicesPreview({
                           className="object-cover transition duration-700 hover:scale-[1.04]"
                           fill
                           sizes="(max-width: 1280px) 100vw, 50vw"
-                          src={product.image!}
+                          src={getDisplayImageSrc(product.image)}
                           unoptimized={shouldBypassImageOptimization(product.image)}
                         />
                         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,14,16,0.08),rgba(8,14,16,0.16),rgba(8,14,16,0.64))]" />

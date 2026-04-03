@@ -7,7 +7,10 @@ import { useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { type ManagedStoreCategory, type ManagedStoreProduct } from "@/lib/cms-types";
-import { shouldBypassImageOptimization } from "@/lib/image-utils";
+import {
+  getDisplayImageSrc,
+  shouldBypassImageOptimization,
+} from "@/lib/image-utils";
 import { localize, type AppLocale } from "@/lib/site-data";
 import { useCartStore } from "@/store/cartStore";
 
@@ -110,7 +113,7 @@ export function StorePanel({ categories: storeCategories, products }: StorePanel
                   className="object-cover transition duration-700 group-hover:scale-[1.03]"
                   fill
                   sizes="(max-width: 768px) 100vw, 39.5rem"
-                  src={product.image}
+                  src={getDisplayImageSrc(product.image)}
                   unoptimized={shouldBypassImageOptimization(product.image)}
                 />
               ) : (

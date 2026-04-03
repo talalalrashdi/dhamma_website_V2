@@ -4,7 +4,10 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useRef, useState } from "react";
 
-import { shouldBypassImageOptimization } from "@/lib/image-utils";
+import {
+  getDisplayImageSrc,
+  shouldBypassImageOptimization,
+} from "@/lib/image-utils";
 import type { AppLocale } from "@/lib/site-data";
 
 interface StoreProductGalleryProps {
@@ -97,7 +100,7 @@ export function StoreProductGallery({ images, locale, title }: StoreProductGalle
                       className="object-cover"
                       fill
                       sizes="(max-width: 768px) 72vw, (max-width: 1024px) 31rem, 36rem"
-                      src={image}
+                      src={getDisplayImageSrc(image)}
                       unoptimized={shouldBypassImageOptimization(image)}
                     />
                   </button>
@@ -133,7 +136,7 @@ export function StoreProductGallery({ images, locale, title }: StoreProductGalle
               className="object-contain"
               fill
               sizes="100vw"
-              src={images[lightboxIndex]}
+              src={getDisplayImageSrc(images[lightboxIndex])}
               unoptimized={shouldBypassImageOptimization(images[lightboxIndex])}
             />
           </div>

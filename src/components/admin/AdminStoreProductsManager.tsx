@@ -10,6 +10,10 @@ import {
   type ManagedAdminUser,
   type ManagedContent,
 } from "@/lib/cms-types";
+import {
+  getDisplayImageSrc,
+  shouldBypassImageOptimization,
+} from "@/lib/image-utils";
 import { type AppLocale, localize } from "@/lib/site-data";
 
 type AdminStoreProductsManagerProps = {
@@ -97,7 +101,8 @@ export function AdminStoreProductsManager({
                     className="object-cover transition duration-500 group-hover:scale-[1.03]"
                     fill
                     sizes="(max-width: 1280px) 50vw, 24rem"
-                    src={product.image}
+                    src={getDisplayImageSrc(product.image)}
+                    unoptimized={shouldBypassImageOptimization(product.image)}
                   />
                 ) : (
                   <div className="absolute inset-0 bg-[linear-gradient(135deg,#1E464F_0%,#455D65_46%,#EACF9B_100%)]" />

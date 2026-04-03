@@ -9,7 +9,10 @@ import {
   getManagedStoreCategories,
   getManagedStoreProductById,
 } from "@/lib/cms-server";
-import { shouldBypassImageOptimization } from "@/lib/image-utils";
+import {
+  getDisplayImageSrc,
+  shouldBypassImageOptimization,
+} from "@/lib/image-utils";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale, localize } from "@/lib/site-data";
 
@@ -65,7 +68,7 @@ export default async function StoreProductPage({ params }: StoreProductPageProps
               fill
               priority
               sizes="100vw"
-              src={heroImage}
+              src={getDisplayImageSrc(heroImage)}
               unoptimized={shouldBypassImageOptimization(heroImage)}
             />
           ) : (
