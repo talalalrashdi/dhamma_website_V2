@@ -3,6 +3,7 @@ import path from "node:path";
 
 import {
   blogPosts,
+  clientLogoImages,
   serviceCategories,
   siteContact,
   storeProducts as defaultStoreProducts,
@@ -93,6 +94,7 @@ function buildRailsContentUrl() {
 function getDefaultContent(): ManagedContent {
   return {
     blogPosts: clone(blogPosts).map((post, index) => normalizeBlogPost(post, index)),
+    clientLogos: clone(clientLogoImages),
     initialized: true,
     storeCategories: clone(serviceCategories).map((category) => ({
       accent: category.accent,
@@ -743,6 +745,9 @@ function normalizeContent(value: unknown): ManagedContent {
     blogPosts: Array.isArray(content.blogPosts)
       ? content.blogPosts.map((post, index) => normalizeBlogPost(post, index))
       : defaults.blogPosts,
+    clientLogos: Array.isArray(content.clientLogos)
+      ? normalizeStringList(content.clientLogos)
+      : defaults.clientLogos,
     initialized: true,
     storeCategories: normalizeStoreCategories(content.storeCategories),
     storeOrders: normalizeStoreOrders(content.storeOrders),
@@ -766,6 +771,7 @@ export function prepareManagedContent(content: ManagedContent): ManagedContent {
   return {
     ...content,
     blogPosts: content.blogPosts.map((post, index) => normalizeBlogPost(post, index)),
+    clientLogos: normalizeStringList(content.clientLogos),
     initialized: true,
     storeCategories: normalizeStoreCategories(content.storeCategories),
     storeOrders: normalizeStoreOrders(content.storeOrders),
@@ -907,6 +913,11 @@ export async function getManagedWorkBySlug(slug: string) {
 export async function getManagedTestimonials() {
   const content = await getManagedContent();
   return content.testimonials;
+}
+
+export async function getManagedClientLogos() {
+  const content = await getManagedContent();
+  return content.clientLogos;
 }
 
 export async function getManagedStoreCategories() {

@@ -171,6 +171,7 @@ export type ManagedBlogBlock = {
 
 export type ManagedContent = {
   blogPosts: ManagedBlogPost[];
+  clientLogos: string[];
   initialized: boolean;
   storeCategories: ManagedStoreCategory[];
   storeOrders: ManagedStoreOrder[];

@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  ArrowDown,
+  ArrowUp,
   Bell,
   BookText,
   BriefcaseBusiness,
@@ -66,7 +68,7 @@ type AdminDashboardProps = {
   locale: AppLocale;
 };
 
-type AdminTab = "works" | "team" | "blog" | "testimonials";
+type AdminTab = "works" | "team" | "logos" | "blog" | "testimonials";
 type StatusTone = "error" | "success";
 
 type TabItem = {
@@ -263,12 +265,17 @@ export function AdminDashboard({
   const [testimonialImageStatus, setTestimonialImageStatus] = useState("");
   const [testimonialImageStatusTone, setTestimonialImageStatusTone] =
     useState<StatusTone>("success");
+  const [isUploadingClientLogos, setIsUploadingClientLogos] = useState(false);
+  const [clientLogosStatus, setClientLogosStatus] = useState("");
+  const [clientLogosStatusTone, setClientLogosStatusTone] =
+    useState<StatusTone>("success");
   const [isSaving, startSaving] = useTransition();
   const [isLoggingOut, startLoggingOut] = useTransition();
   const workImageInputRef = useRef<HTMLInputElement | null>(null);
   const workGalleryInputRef = useRef<HTMLInputElement | null>(null);
   const teamImageInputRef = useRef<HTMLInputElement | null>(null);
   const testimonialImageInputRef = useRef<HTMLInputElement | null>(null);
+  const clientLogosInputRef = useRef<HTMLInputElement | null>(null);
 
   const hasChanges = useMemo(() => {
     return JSON.stringify(content) !== JSON.stringify(initialSnapshot.current);
@@ -333,6 +340,12 @@ export function AdminDashboard({
       icon: Users,
       key: "team",
       label: "الفريق",
+    },
+    {
+      count: content.clientLogos.length,
+      icon: Upload,
+      key: "logos",
+      label: "شعارات العملاء",
     },
     {
       count: content.blogPosts.length,
@@ -603,6 +616,75 @@ export function AdminDashboard({
     }
   };
 
+  const uploadClientLogos = async (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files ?? []);
+
+    if (files.length === 0) {
+      event.target.value = "";
+      return;
+    }
+
+    setIsUploadingClientLogos(true);
+    setClientLogosStatus("");
+
+    try {
+      const uploadedPaths: string[] = [];
+
+      for (const file of files) {
+        uploadedPaths.push(
+          await uploadAdminMedia({
+            file,
+            folder: "clients",
+            slug: "client-logo",
+          }),
+        );
+      }
+
+      updateContent((draft) => {
+        draft.clientLogos = [...draft.clientLogos, ...uploadedPaths];
+      });
+      setClientLogosStatusTone("success");
+      setClientLogosStatus(
+        files.length === 1
+          ? "تم رفع الشعار، وسيظهر بعد الحفظ مباشرة في الشريط المتحرك."
+          : `تم رفع ${files.length} شعارات، وسيتم تثبيت الترتيب والمسارات بعد الحفظ.`,
+      );
+    } catch (error) {
+      setClientLogosStatusTone("error");
+      setClientLogosStatus(
+        error instanceof Error ? error.message : "تعذر رفع الشعارات حاليًا.",
+      );
+    } finally {
+      setIsUploadingClientLogos(false);
+      event.target.value = "";
+    }
+  };
+
+  const moveClientLogo = (index: number, direction: "up" | "down") => {
+    updateContent((draft) => {
+      const targetIndex = direction === "up" ? index - 1 : index + 1;
+
+      if (
+        targetIndex < 0 ||
+        targetIndex >= draft.clientLogos.length ||
+        targetIndex === index
+      ) {
+        return;
+      }
+
+      const nextLogos = [...draft.clientLogos];
+      const [movedLogo] = nextLogos.splice(index, 1);
+      nextLogos.splice(targetIndex, 0, movedLogo);
+      draft.clientLogos = nextLogos;
+    });
+  };
+
+  const removeClientLogo = (index: number) => {
+    updateContent((draft) => {
+      draft.clientLogos = draft.clientLogos.filter((_, itemIndex) => itemIndex !== index);
+    });
+  };
+
   const addTestimonial = () => {
     updateContent((draft) => {
       draft.testimonials.unshift(createTestimonialDraft());
@@ -649,6 +731,11 @@ export function AdminDashboard({
 
     if (activeTab === "team") {
       addTeamMember();
+      return;
+    }
+
+    if (activeTab === "logos") {
+      clientLogosInputRef.current?.click();
       return;
     }
 
@@ -1620,6 +1707,175 @@ export function AdminDashboard({
                   title="لا توجد أقسام فريق"
                 />
               )}
+            </div>
+          </div>
+        ) : null}
+
+        {activeTab === "logos" ? (
+          <div className="mt-6 grid gap-6 md:grid-cols-12">
+            <div className={`${panelClassName()} md:col-span-4`}>
+              <div className="flex flex-col gap-4">
+                <div>
+                  <p className="text-lg font-black">مكتبة شعارات العملاء</p>
+                  <p className="mt-1 text-sm leading-7 text-[var(--color-text-muted)]">
+                    ارفع الشعارات هنا بدل الاعتماد على الملفات الثابتة، وحدد ترتيب
+                    ظهورها داخل الشريط المتحرك في الصفحة الرئيسية.
+                  </p>
+                </div>
+
+                <div className={softPanelClassName("space-y-3")}>
+                  <p className="text-sm font-semibold text-[#20242c]">
+                    رفع شعارات جديدة
+                  </p>
+                  <p className="text-xs leading-6 text-[var(--color-text-muted)]">
+                    يدعم {adminSupportedImageFormatsLabel}. يفضل استخدام SVG أو PNG
+                    بخلفية شفافة حتى تظهر بجودة أفضل.
+                  </p>
+                  <input
+                    accept={adminImageAccept}
+                    className="hidden"
+                    multiple
+                    onChange={uploadClientLogos}
+                    ref={clientLogosInputRef}
+                    type="file"
+                  />
+                  <button
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#17181b] px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                    disabled={isUploadingClientLogos}
+                    onClick={() => clientLogosInputRef.current?.click()}
+                    type="button"
+                  >
+                    <Upload size={15} />
+                    {isUploadingClientLogos ? "جارٍ رفع الشعارات..." : "اختيار شعارات من الجهاز"}
+                  </button>
+                </div>
+
+                {clientLogosStatus ? (
+                  <div
+                    className={`rounded-[1.2rem] px-4 py-3 text-sm ${
+                      clientLogosStatusTone === "success"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-rose-50 text-rose-700"
+                    }`}
+                  >
+                    {clientLogosStatus}
+                  </div>
+                ) : null}
+
+                <div className={softPanelClassName("grid gap-3 sm:grid-cols-2 md:grid-cols-1")}>
+                  <div>
+                    <p className="text-xs font-bold tracking-[0.18em] text-[#a2a7b0] uppercase">
+                      عدد الشعارات
+                    </p>
+                    <p className="mt-2 text-2xl font-black text-[#20242c]">
+                      {content.clientLogos.length}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold tracking-[0.18em] text-[#a2a7b0] uppercase">
+                      الظهور
+                    </p>
+                    <p className="mt-2 text-sm leading-7 text-[#5f6773]">
+                      أي تغيير في الترتيب أو الحذف ينعكس على الماركيه بعد الضغط على حفظ.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className={`${panelClassName()} md:col-span-8`}>
+              <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                <div>
+                  <p className="text-2xl font-black">معاينة وترتيب الشعارات</p>
+                  <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+                    هذا الترتيب هو نفسه المستخدم في الشريط المتحرك داخل الصفحة الرئيسية.
+                  </p>
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-black/6 bg-[#fcfcfd] px-4 py-2.5 text-sm font-semibold text-[#636b77]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)]/8 text-[var(--color-primary)]">
+                    {content.clientLogos.length}
+                  </span>
+                  شعارات فعّالة
+                </div>
+              </div>
+
+              <div className="mt-8">
+                {content.clientLogos.length > 0 ? (
+                  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    {content.clientLogos.map((logoPath, index) => (
+                      <article
+                        className="overflow-hidden rounded-[1.6rem] border border-black/5 bg-white shadow-[0_18px_48px_rgba(15,23,42,0.04)]"
+                        key={`${logoPath}-${index}`}
+                      >
+                        <div className="relative overflow-hidden bg-[linear-gradient(135deg,#17363d_0%,#1E464F_44%,#455D65_72%,#EACF9B_100%)] px-4 py-5">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(234,207,155,0.2),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.08),transparent_28%)]" />
+                          <div className="relative flex h-24 items-center justify-center rounded-[1.2rem] border border-white/10 bg-white/6 px-4 backdrop-blur-sm">
+                            <Image
+                              alt={`شعار عميل ${index + 1}`}
+                              className="h-[52px] w-auto max-w-full object-contain [filter:brightness(0)_invert(1)]"
+                              height={84}
+                              quality={100}
+                              src={getDisplayImageSrc(logoPath)}
+                              unoptimized
+                              width={180}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-4 px-4 py-4">
+                          <div className="flex items-center justify-between gap-3">
+                            <p className="text-sm font-black text-[#20242c]">
+                              شعار {index + 1}
+                            </p>
+                            <span className="rounded-full bg-[var(--color-primary)]/8 px-2.5 py-1 text-xs font-semibold text-[var(--color-primary)]">
+                              ترتيب {index + 1}
+                            </span>
+                          </div>
+
+                          <p className="line-clamp-2 break-all text-xs leading-6 text-[#8a8f98]" dir="ltr">
+                            {logoPath}
+                          </p>
+
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              className="inline-flex items-center gap-1.5 rounded-full border border-black/8 px-3 py-2 text-xs font-semibold text-[#3a4352] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                              disabled={index === 0}
+                              onClick={() => moveClientLogo(index, "up")}
+                              type="button"
+                            >
+                              <ArrowUp size={13} />
+                              للأعلى
+                            </button>
+                            <button
+                              className="inline-flex items-center gap-1.5 rounded-full border border-black/8 px-3 py-2 text-xs font-semibold text-[#3a4352] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                              disabled={index === content.clientLogos.length - 1}
+                              onClick={() => moveClientLogo(index, "down")}
+                              type="button"
+                            >
+                              <ArrowDown size={13} />
+                              للأسفل
+                            </button>
+                            <button
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#C27068]/20 bg-[#C27068]/8 px-3 py-2 text-xs font-semibold text-[#8f5752] transition hover:bg-[#C27068] hover:text-white"
+                              onClick={() => removeClientLogo(index)}
+                              type="button"
+                            >
+                              <Trash2 size={13} />
+                              حذف
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <EmptyState
+                    actionLabel="رفع أول شعار"
+                    onAction={() => clientLogosInputRef.current?.click()}
+                    title="لا توجد شعارات عملاء بعد"
+                  />
+                )}
+              </div>
             </div>
           </div>
         ) : null}

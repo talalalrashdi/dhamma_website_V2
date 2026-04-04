@@ -19,7 +19,7 @@ import {
   type ManagedWork,
   type ManagedWorkCategory,
 } from "@/lib/cms-types";
-import { type LocalizedValue } from "@/lib/site-data";
+import { clientLogoImages, type LocalizedValue } from "@/lib/site-data";
 
 function localized(ar: unknown, en: unknown): LocalizedValue<string> {
   return {
@@ -81,6 +81,15 @@ function toIsoDate(value: unknown) {
 
 function json(value: unknown) {
   return JSON.stringify(value ?? null);
+}
+
+async function hasTable(client: PoolClient, tableName: string) {
+  const result = await client.query<{ table_name: string | null }>(
+    "SELECT to_regclass($1) AS table_name",
+    [tableName],
+  );
+
+  return Boolean(result.rows[0]?.table_name);
 }
 
 async function readWorkCategories(client: PoolClient): Promise<ManagedWorkCategory[]> {
@@ -281,6 +290,17 @@ async function readTestimonials(client: PoolClient): Promise<ManagedTestimonial[
     quote: localized(row.quote_ar, row.quote_en),
     role: localized(row.role_ar, row.role_en),
   }));
+}
+
+async function readClientLogos(client: PoolClient): Promise<string[]> {
+  const result = await client.query(
+    `SELECT image_path
+    FROM client_logos
+    WHERE active = TRUE
+    ORDER BY position ASC, id ASC`,
+  );
+
+  return result.rows.map((row) => stringValue(row.image_path)).filter(Boolean);
 }
 
 async function readStoreCategories(client: PoolClient): Promise<ManagedStoreCategory[]> {
@@ -491,6 +511,7 @@ async function readAdminUsers(client: PoolClient): Promise<ManagedAdminUser[]> {
 
 export async function readManagedContentFromPostgres() {
   return withPostgresClient(async (client) => {
+    const hasClientLogosTable = await hasTable(client, "client_logos");
     const [
       users,
       workCategories,
@@ -498,6 +519,7 @@ export async function readManagedContentFromPostgres() {
       teamGroups,
       blogPosts,
       testimonials,
+      clientLogos,
       storeCategories,
       storeProducts,
       storeSettings,
@@ -509,6 +531,7 @@ export async function readManagedContentFromPostgres() {
       readTeamGroups(client),
       readBlogPosts(client),
       readTestimonials(client),
+      hasClientLogosTable ? readClientLogos(client) : Promise.resolve([]),
       readStoreCategories(client),
       readStoreProducts(client),
       readStoreSettings(client),
@@ -522,6 +545,7 @@ export async function readManagedContentFromPostgres() {
       teamGroups.length === 0 &&
       blogPosts.length === 0 &&
       testimonials.length === 0 &&
+      clientLogos.length === 0 &&
       storeCategories.length === 0 &&
       storeProducts.length === 0 &&
       !storeSettings &&
@@ -533,6 +557,7 @@ export async function readManagedContentFromPostgres() {
 
     return {
       blogPosts,
+      clientLogos: hasClientLogosTable ? clientLogos : [...clientLogoImages],
       initialized: true,
       storeCategories,
       storeOrders,
@@ -558,20 +583,28 @@ export async function readManagedContentFromPostgres() {
 }
 
 async function truncateContentTables(client: PoolClient) {
+  const tables = [
+    "store_order_items",
+    "store_orders",
+    "store_products",
+    "store_categories",
+    "store_settings",
+    "testimonials",
+    "blog_posts",
+    "team_members",
+    "team_groups",
+    "works",
+    "work_categories",
+    "admin_users",
+  ];
+
+  if (await hasTable(client, "client_logos")) {
+    tables.splice(5, 0, "client_logos");
+  }
+
   await client.query(
     `TRUNCATE TABLE
-      store_order_items,
-      store_orders,
-      store_products,
-      store_categories,
-      store_settings,
-      testimonials,
-      blog_posts,
-      team_members,
-      team_groups,
-      works,
-      work_categories,
-      admin_users
+      ${tables.join(",\n      ")}
     RESTART IDENTITY CASCADE`,
   );
 }
@@ -581,6 +614,7 @@ export async function writeManagedContentToPostgres(content: ManagedContent) {
     await client.query("BEGIN");
 
     try {
+      const hasClientLogosTable = await hasTable(client, "client_logos");
       await truncateContentTables(client);
 
       for (const [index, user] of content.users.entries()) {
@@ -829,6 +863,21 @@ export async function writeManagedContentToPostgres(content: ManagedContent) {
             index,
           ],
         );
+      }
+
+      if (hasClientLogosTable) {
+        for (const [index, clientLogo] of content.clientLogos.entries()) {
+          await client.query(
+            `INSERT INTO client_logos (
+              image_path,
+              position,
+              active
+            ) VALUES (
+              $1, $2, TRUE
+            )`,
+            [clientLogo, index],
+          );
+        }
       }
 
       for (const [index, category] of content.storeCategories.entries()) {

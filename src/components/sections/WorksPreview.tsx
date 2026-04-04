@@ -142,10 +142,10 @@ export function WorksPreview({
         </div>
 
         <div
-          className="mt-8 w-full snap-x snap-mandatory overflow-x-auto px-6 pb-4 md:px-8 lg:px-10"
+          className="mt-8 w-full snap-x snap-mandatory overflow-x-auto ps-5 pe-3 pb-4 md:px-8 lg:px-10"
           ref={scrollerRef}
         >
-          <div className="flex w-max gap-5">
+          <div className="flex w-max gap-4 md:gap-5">
             {featuredWorks.map((work, index) => {
               const service = getServiceBySlug(work.category);
               const artwork = workGalleryArtworks[work.slug] ?? {
@@ -168,7 +168,7 @@ export function WorksPreview({
                     className="group block h-full"
                     href={`/works/${work.slug}`}
                   >
-                    <article className="relative h-[27rem] w-[84vw] max-w-[24rem] overflow-hidden rounded-[2rem] bg-[var(--color-primary)] text-white ring-0 ring-inset ring-transparent transition-[box-shadow] duration-500 group-hover:ring-[4px] group-hover:ring-[#a7a7a7] group-focus-within:ring-[4px] group-focus-within:ring-[#a7a7a7] md:h-[33rem] md:w-[calc((100vw-12rem)/2.5)] md:min-w-[24rem] md:max-w-[31rem]">
+                    <article className="relative h-[24rem] w-[64vw] min-w-[15rem] max-w-[17.75rem] overflow-hidden rounded-[2rem] bg-[var(--color-primary)] text-white ring-0 ring-inset ring-transparent transition-[box-shadow] duration-500 group-hover:ring-[4px] group-hover:ring-[#a7a7a7] group-focus-within:ring-[4px] group-focus-within:ring-[#a7a7a7] md:h-[33rem] md:w-[calc((100vw-12rem)/2.5)] md:min-w-[24rem] md:max-w-[31rem]">
                       <div
                         className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]"
                         style={{ backgroundImage: artwork.background }}
@@ -178,34 +178,34 @@ export function WorksPreview({
                           alt={localize(work.title, locale)}
                           className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                           fill
-                          sizes="(max-width: 768px) 84vw, 31rem"
+                          sizes="(max-width: 768px) 64vw, 31rem"
                           src={getDisplayImageSrc(work.coverImage)}
                           unoptimized
                         />
                       ) : null}
                       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,18,21,0.06),rgba(11,18,21,0.12),rgba(11,18,21,0.36))]" />
-                      <div className="absolute start-6 top-6 z-10 flex max-w-[70%] items-center gap-2">
-                        <span className="rounded-full border border-white/18 bg-white/8 px-3 py-1 text-[0.68rem] font-semibold tracking-[0.18em] text-white/88 uppercase backdrop-blur-sm">
+                      <div className="absolute start-4 top-4 z-10 flex max-w-[72%] items-center gap-2 md:start-6 md:top-6">
+                        <span className="rounded-full border border-white/18 bg-white/8 px-2.5 py-1 text-[0.62rem] font-semibold tracking-[0.16em] text-white/88 uppercase backdrop-blur-sm md:px-3 md:text-[0.68rem] md:tracking-[0.18em]">
                           {serviceTitle}
                         </span>
                       </div>
                       <div
-                        className="absolute end-5 top-4 text-[4.5rem] font-black leading-none text-white/10"
+                        className="absolute end-4 top-3 text-[3.4rem] font-black leading-none text-white/10 md:end-5 md:top-4 md:text-[4.5rem]"
                         style={{ color: `${artwork.accent}22` }}
                       >
                         {workNumber}
                       </div>
 
-                      <div className="absolute inset-x-6 bottom-6 z-10 transition duration-500 group-hover:translate-y-4 group-hover:opacity-0">
-                        <p className="text-sm font-semibold text-white/72">
+                      <div className="absolute inset-x-4 bottom-4 z-10 transition duration-500 group-hover:translate-y-4 group-hover:opacity-0 md:inset-x-6 md:bottom-6">
+                        <p className="text-[0.78rem] font-semibold text-white/72 md:text-sm">
                           {localize(work.client, locale)}
                         </p>
-                        <h3 className="mt-3 max-w-md text-2xl font-black md:text-[2.2rem]">
+                        <h3 className="mt-2.5 max-w-md text-[1.35rem] font-black leading-[1.35] md:mt-3 md:text-[2.2rem]">
                           {localize(work.title, locale)}
                         </h3>
                       </div>
 
-                      <div className="absolute inset-0 z-20 flex items-end p-5 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-within:opacity-100">
+                      <div className="absolute inset-0 z-20 hidden items-end p-5 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-within:opacity-100 md:flex">
                         <div className="w-full rounded-[1.5rem] bg-black/16 p-5 backdrop-blur-md">
                           <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-white/66 uppercase">
                             {serviceTitle}

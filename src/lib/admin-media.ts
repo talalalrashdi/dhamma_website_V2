@@ -1,5 +1,6 @@
 export const adminUploadFolders = [
   "blog",
+  "clients",
   "products",
   "team",
   "testimonials",

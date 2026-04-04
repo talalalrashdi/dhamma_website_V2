@@ -7,6 +7,7 @@ import { TeamSection } from "@/components/sections/TeamSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WorksPreview } from "@/components/sections/WorksPreview";
 import {
+  getManagedClientLogos,
   getManagedStoreProducts,
   getManagedTeamGroups,
   getManagedTestimonials,
@@ -38,16 +39,23 @@ export default async function HomePage({ params }: HomePageProps) {
   }
 
   setRequestLocale(locale);
-  const [managedWorks, managedTestimonials, managedTeamGroups, managedStoreProducts] = await Promise.all([
+  const [
+    managedWorks,
+    managedTestimonials,
+    managedTeamGroups,
+    managedStoreProducts,
+    managedClientLogos,
+  ] = await Promise.all([
     getManagedWorks(),
     getManagedTestimonials(),
     getManagedTeamGroups(),
     getManagedStoreProducts(),
+    getManagedClientLogos(),
   ]);
 
   return (
     <>
-      <Hero locale={locale} />
+      <Hero clientLogos={managedClientLogos} locale={locale} />
       <WorksPreview locale={locale} workItems={managedWorks} />
       <ServicesPreview locale={locale} products={managedStoreProducts} />
       <Testimonials items={managedTestimonials} locale={locale} />

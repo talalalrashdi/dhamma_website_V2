@@ -13,6 +13,10 @@ import {
   heroCopy,
   localize,
 } from "@/lib/site-data";
+import {
+  getDisplayImageSrc,
+  shouldBypassImageOptimization,
+} from "@/lib/image-utils";
 
 import { Header } from "../layout/Header";
 import { ScrollReveal } from "../shared/ScrollReveal";
@@ -20,9 +24,16 @@ import { ScrollReveal } from "../shared/ScrollReveal";
 const arabicLetters = ["ض", "م", "ة", "ن", "ص"];
 const latinLetters = ["D", "H", "A", "M", "M", "A"];
 
-export function Hero({ locale }: { locale: AppLocale }) {
+export function Hero({
+  clientLogos,
+  locale,
+}: {
+  clientLogos?: string[];
+  locale: AppLocale;
+}) {
   const t = useTranslations("actions");
   const letters = locale === "ar" ? arabicLetters : latinLetters;
+  const logoPaths = clientLogos ?? clientLogoImages;
   const sectionRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -54,7 +65,7 @@ export function Hero({ locale }: { locale: AppLocale }) {
                   className="logo-marquee-group"
                   key={groupIndex}
                 >
-                  {clientLogoImages.map((logoPath, index) => (
+                  {logoPaths.map((logoPath, index) => (
                     <Image
                       alt=""
                       aria-hidden="true"
@@ -63,7 +74,8 @@ export function Hero({ locale }: { locale: AppLocale }) {
                       key={`${groupIndex}-${logoPath}-${index}`}
                       quality={100}
                       sizes="(max-width: 768px) 140px, (max-width: 1024px) 180px, 220px"
-                      src={logoPath}
+                      src={getDisplayImageSrc(logoPath)}
+                      unoptimized={shouldBypassImageOptimization(logoPath)}
                       width={180}
                     />
                   ))}

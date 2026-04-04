@@ -148,130 +148,128 @@ export function ServicesPreview({
               {activeTab === "services" ? (
                 <motion.div
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex flex-col gap-5 lg:flex-row lg:items-stretch"
+                  className="w-full"
                   exit={{ opacity: 0, y: -18 }}
                   initial={{ opacity: 0, y: 18 }}
                   key="services"
                   onMouseLeave={() => setActiveServiceSlug(serviceCategories[0]?.slug ?? "")}
                   transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
                 >
-                  {serviceCategories.map((service, index) => {
-                    const isActive = activeServiceSlug === service.slug;
+                  <div className="overflow-x-auto snap-x snap-mandatory ps-5 pe-3 pb-3 lg:overflow-visible lg:px-0 lg:pb-0">
+                    <div className="flex w-max gap-4 lg:w-full lg:gap-5 lg:[&_a]:snap-none">
+                      {serviceCategories.map((service, index) => {
+                        const isActive = activeServiceSlug === service.slug;
 
-                    return (
-                    <Link
-                      className={`group relative block h-[25rem] overflow-visible transition-[flex-grow,transform] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] md:h-[31rem] lg:min-w-0 ${
-                        isActive ? "lg:z-20 lg:flex-[1.9]" : "lg:flex-[0.55]"
-                      }`}
-                      href={`/services/${service.slug}`}
-                      key={service.slug}
-                      onFocus={() => setActiveServiceSlug(service.slug)}
-                      onMouseEnter={() => setActiveServiceSlug(service.slug)}
-                    >
-                      <article className="relative h-full overflow-visible">
-                        <div
-                          className="absolute inset-0 overflow-hidden rounded-[2rem] bg-[var(--color-primary)] text-white transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
-                        >
-                          <div
-                            className={`absolute inset-0 transition duration-500 ${
-                              isActive ? "scale-[1.03]" : ""
-                            } group-hover:scale-[1.03]`}
-                            style={{
-                              backgroundImage:
-                                serviceGalleryArtworks[service.slug]?.background ??
-                                "radial-gradient(circle at 72% 18%, rgba(255,255,255,0.18), transparent 18%), linear-gradient(135deg, #17363d 0%, #455d65 54%, #eacf9b 100%)",
-                            }}
-                          />
-
-                          <div className="absolute start-6 top-6 z-10 flex max-w-[70%] items-center gap-2">
-                            <span className="rounded-full border border-white/18 bg-white/8 px-3 py-1 text-[0.68rem] font-semibold tracking-[0.18em] text-white/88 uppercase backdrop-blur-sm">
-                              {locale === "ar" ? "خدمة" : "Service"}
-                            </span>
-                          </div>
-
-                          <div
-                            className="absolute end-5 top-4 text-[4.5rem] font-black leading-none text-white/10"
-                            style={{
-                              color: `${serviceGalleryArtworks[service.slug]?.accent ?? "#eacf9b"}22`,
-                            }}
-                          >
-                            {String(index + 1).padStart(2, "0")}
-                          </div>
-
-                          <div
-                            className={`absolute inset-x-6 bottom-6 z-10 transition duration-500 group-hover:translate-y-4 group-hover:opacity-0 ${
-                              isActive ? "" : "lg:inset-x-5"
+                        return (
+                          <Link
+                            className={`group relative block h-[24rem] w-[64vw] min-w-[15rem] max-w-[17.75rem] shrink-0 snap-start overflow-visible transition-[flex-grow,transform] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] md:h-[31rem] lg:h-[25rem] lg:w-auto lg:min-w-0 lg:max-w-none ${
+                              isActive ? "lg:z-20 lg:flex-[1.9]" : "lg:flex-[0.55]"
                             }`}
+                            href={`/services/${service.slug}`}
+                            key={service.slug}
+                            onFocus={() => setActiveServiceSlug(service.slug)}
+                            onMouseEnter={() => setActiveServiceSlug(service.slug)}
                           >
-                            <p
-                              className={`text-sm font-semibold text-white/72 transition duration-300 ${
-                                isActive ? "opacity-100" : "opacity-100"
-                              }`}
-                            >
-                              {locale === "ar"
-                                ? `${localize(service.offerings, locale).length} مخرجات رئيسية`
-                                : `${localize(service.offerings, locale).length} core deliverables`}
-                            </p>
-                            <h3
-                              className={`mt-3 font-black transition-all duration-300 ${
-                                isActive
-                                  ? "max-w-md text-2xl md:text-[2.2rem]"
-                                  : "max-w-md text-2xl md:text-[2.2rem] lg:max-w-[10rem] lg:text-[1.55rem] lg:leading-8"
-                              }`}
-                            >
-                              {localize(service.title, locale)}
-                            </h3>
-                            <p
-                              className={`mt-3 text-sm leading-7 text-white/82 transition-all duration-300 ${
-                                isActive
-                                  ? "line-clamp-3 max-h-24 max-w-lg opacity-100"
-                                  : "line-clamp-3 max-h-24 max-w-lg opacity-100 lg:max-h-0 lg:max-w-[10rem] lg:overflow-hidden lg:opacity-0"
-                              }`}
-                            >
-                              {localize(service.description, locale)}
-                            </p>
-                          </div>
+                            <article className="relative h-full overflow-visible">
+                              <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-[var(--color-primary)] text-white transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)]">
+                                <div
+                                  className={`absolute inset-0 transition duration-500 ${
+                                    isActive ? "scale-[1.03]" : ""
+                                  } group-hover:scale-[1.03]`}
+                                  style={{
+                                    backgroundImage:
+                                      serviceGalleryArtworks[service.slug]?.background ??
+                                      "radial-gradient(circle at 72% 18%, rgba(255,255,255,0.18), transparent 18%), linear-gradient(135deg, #17363d 0%, #455d65 54%, #eacf9b 100%)",
+                                  }}
+                                />
 
-                          <div
-                            className={`absolute inset-0 z-20 flex items-end p-5 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-within:opacity-100 md:group-hover:delay-100 ${
-                              isActive ? "" : "lg:pointer-events-none"
-                            }`}
-                          >
-                            <div className="w-full rounded-[1.5rem] bg-black/16 p-5 backdrop-blur-md">
-                              <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-white/66 uppercase">
-                                {locale === "ar" ? "الخدمة" : "Service"}
-                              </p>
-                              <h3 className="mt-3 text-2xl font-black md:text-[2.2rem]">
-                                {localize(service.title, locale)}
-                              </h3>
-                              <p className="mt-3 text-sm leading-7 text-white/82">
-                                {localize(service.description, locale)}
-                              </p>
+                                <div className="absolute start-4 top-4 z-10 flex max-w-[72%] items-center gap-2 md:start-6 md:top-6">
+                                  <span className="rounded-full border border-white/18 bg-white/8 px-2.5 py-1 text-[0.62rem] font-semibold tracking-[0.16em] text-white/88 uppercase backdrop-blur-sm md:px-3 md:text-[0.68rem] md:tracking-[0.18em]">
+                                    {locale === "ar" ? "خدمة" : "Service"}
+                                  </span>
+                                </div>
 
-                              <div className="mt-4 flex flex-wrap gap-2">
-                                {localize(service.offerings, locale)
-                                  .slice(0, 4)
-                                  .map((offering) => (
-                                    <span
-                                      className="rounded-full border border-white/12 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/86"
-                                      key={offering}
-                                    >
-                                      {offering}
+                                <div
+                                  className="absolute end-4 top-3 text-[3.4rem] font-black leading-none text-white/10 md:end-5 md:top-4 md:text-[4.5rem]"
+                                  style={{
+                                    color: `${serviceGalleryArtworks[service.slug]?.accent ?? "#eacf9b"}22`,
+                                  }}
+                                >
+                                  {String(index + 1).padStart(2, "0")}
+                                </div>
+
+                                <div
+                                  className={`absolute inset-x-4 bottom-4 z-10 transition duration-500 group-hover:translate-y-4 group-hover:opacity-0 md:inset-x-6 md:bottom-6 ${
+                                    isActive ? "" : "lg:inset-x-5"
+                                  }`}
+                                >
+                                  <p className="text-[0.78rem] font-semibold text-white/72 md:text-sm">
+                                    {locale === "ar"
+                                      ? `${localize(service.offerings, locale).length} مخرجات رئيسية`
+                                      : `${localize(service.offerings, locale).length} core deliverables`}
+                                  </p>
+                                  <h3
+                                    className={`mt-2.5 font-black leading-[1.35] transition-all duration-300 md:mt-3 ${
+                                      isActive
+                                        ? "max-w-md text-[1.35rem] md:text-[2.2rem]"
+                                        : "max-w-md text-[1.35rem] md:text-[2.2rem] lg:max-w-[10rem] lg:text-[1.55rem] lg:leading-8"
+                                    }`}
+                                  >
+                                    {localize(service.title, locale)}
+                                  </h3>
+                                  <p
+                                    className={`mt-2.5 text-[0.82rem] leading-6 text-white/82 transition-all duration-300 md:mt-3 md:text-sm md:leading-7 ${
+                                      isActive
+                                        ? "line-clamp-3 max-h-24 max-w-lg opacity-100"
+                                        : "line-clamp-3 max-h-24 max-w-lg opacity-100 lg:max-h-0 lg:max-w-[10rem] lg:overflow-hidden lg:opacity-0"
+                                    }`}
+                                  >
+                                    {localize(service.description, locale)}
+                                  </p>
+                                </div>
+
+                                <div
+                                  className={`absolute inset-0 z-20 hidden items-end p-5 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-within:opacity-100 md:group-hover:delay-100 lg:flex ${
+                                    isActive ? "" : "lg:pointer-events-none"
+                                  }`}
+                                >
+                                  <div className="w-full rounded-[1.5rem] bg-black/16 p-5 backdrop-blur-md">
+                                    <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-white/66 uppercase">
+                                      {locale === "ar" ? "الخدمة" : "Service"}
+                                    </p>
+                                    <h3 className="mt-3 text-2xl font-black md:text-[2.2rem]">
+                                      {localize(service.title, locale)}
+                                    </h3>
+                                    <p className="mt-3 text-sm leading-7 text-white/82">
+                                      {localize(service.description, locale)}
+                                    </p>
+
+                                    <div className="mt-4 flex flex-wrap gap-2">
+                                      {localize(service.offerings, locale)
+                                        .slice(0, 4)
+                                        .map((offering) => (
+                                          <span
+                                            className="rounded-full border border-white/12 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/86"
+                                            key={offering}
+                                          >
+                                            {offering}
+                                          </span>
+                                        ))}
+                                    </div>
+
+                                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
+                                      {t("actions.discoverService")}
+                                      <ArrowUpRight size={16} />
                                     </span>
-                                  ))}
+                                  </div>
+                                </div>
                               </div>
-
-                              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
-                                {t("actions.discoverService")}
-                                <ArrowUpRight size={16} />
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </article>
-                    </Link>
-                    );
-                  })}
+                            </article>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </motion.div>
               ) : (
                 <motion.div

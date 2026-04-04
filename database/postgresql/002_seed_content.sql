@@ -7,6 +7,7 @@ TRUNCATE TABLE
   store_products,
   store_categories,
   store_settings,
+  client_logos,
   testimonials,
   blog_posts,
   team_members,
@@ -970,6 +971,242 @@ INSERT INTO testimonials (
   'They are leaders in creative and specialized writing, with a linguistic sensibility that clearly raises output quality.',
   '/testimonials/dawood.svg',
   3,
+  TRUE
+);
+
+-- Client logos
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-01.png',
+  0,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-02.png',
+  1,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-03.png',
+  2,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-04.png',
+  3,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-05.png',
+  4,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-06.png',
+  5,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-07.png',
+  6,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-08.png',
+  7,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-09.png',
+  8,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-10.png',
+  9,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-11.png',
+  10,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-12.png',
+  11,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-13.png',
+  12,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-14.png',
+  13,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-15.png',
+  14,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-16.png',
+  15,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-17.png',
+  16,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-18.png',
+  17,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-19.png',
+  18,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-20.png',
+  19,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-21.png',
+  20,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-22.png',
+  21,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-23.png',
+  22,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/2-24.png',
+  23,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/3-01.png',
+  24,
+  TRUE
+);
+INSERT INTO client_logos (
+  image_path,
+  position,
+  active
+) VALUES (
+  '/client-logos/3-02.png',
+  25,
   TRUE
 );
 

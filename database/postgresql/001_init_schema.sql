@@ -153,6 +153,18 @@ CREATE TABLE testimonials (
 CREATE INDEX idx_testimonials_published_position
   ON testimonials(published, position, id);
 
+CREATE TABLE client_logos (
+  id BIGSERIAL PRIMARY KEY,
+  image_path TEXT NOT NULL,
+  position INTEGER NOT NULL DEFAULT 0,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_client_logos_active_position
+  ON client_logos(active, position, id);
+
 CREATE TABLE store_categories (
   slug TEXT PRIMARY KEY,
   title_ar TEXT NOT NULL,

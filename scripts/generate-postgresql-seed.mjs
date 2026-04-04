@@ -80,6 +80,7 @@ async function main() {
     "  store_products,",
     "  store_categories,",
     "  store_settings,",
+    "  client_logos,",
     "  testimonials,",
     "  blog_posts,",
     "  team_members,",
@@ -381,6 +382,17 @@ async function main() {
           String(index),
           "TRUE",
         ],
+      ),
+    );
+  }
+
+  lines.push(...section("Client logos"));
+  for (const [index, clientLogo] of (content.clientLogos ?? []).entries()) {
+    lines.push(
+      buildInsert(
+        "client_logos",
+        ["image_path", "position", "active"],
+        [toSqlString(clientLogo), String(index), "TRUE"],
       ),
     );
   }

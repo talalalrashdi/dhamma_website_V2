@@ -50,6 +50,7 @@ export default async function AdminPage({
     resolvedSearchParams?.tab === "works" ||
     resolvedSearchParams?.tab === "team" ||
     resolvedSearchParams?.tab === "blog" ||
+    resolvedSearchParams?.tab === "logos" ||
     resolvedSearchParams?.tab === "testimonials"
       ? resolvedSearchParams.tab
       : undefined;
