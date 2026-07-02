@@ -92,10 +92,10 @@ export function ServicesPreview({
   return (
     <section className="w-full bg-[linear-gradient(180deg,rgba(255,255,255,0.72),rgba(247,241,229,0.92))] pb-14 pt-24 dark:bg-[linear-gradient(180deg,rgba(17,24,28,0.86),rgba(17,24,28,0.94))] md:pt-28">
       <ScrollReveal>
-        <div className="w-full px-6 md:px-8 lg:px-10">
-          <div className="overflow-hidden p-5 md:p-7">
+        <div className="w-full px-0 md:px-8 lg:px-10">
+          <div className="overflow-hidden px-0 py-5 md:p-7">
           <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
-            <div className="max-w-3xl">
+            <div className="max-w-3xl px-6 md:px-0">
               <div className="inline-flex items-center gap-1 rounded-full border border-white/35 bg-white/70 p-1 shadow-[0_10px_30px_rgba(30,70,79,0.08)] dark:border-white/10 dark:bg-white/8">
                 <button
                   aria-pressed={activeTab === "services"}
@@ -132,7 +132,7 @@ export function ServicesPreview({
               </p>
             </div>
 
-            <div className="flex flex-col items-start gap-4 md:flex-row md:items-center">
+            <div className="flex flex-col items-start gap-4 px-6 md:px-0 md:flex-row md:items-center">
               <Link
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white/60 px-5 py-3 text-sm font-semibold transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] dark:bg-white/6"
                 href={sectionCopy.href}
@@ -155,14 +155,14 @@ export function ServicesPreview({
                   onMouseLeave={() => setActiveServiceSlug(serviceCategories[0]?.slug ?? "")}
                   transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
                 >
-                  <div className="overflow-x-auto snap-x snap-mandatory ps-5 pe-3 pb-3 lg:overflow-visible lg:px-0 lg:pb-0">
-                    <div className="flex w-max gap-4 lg:w-full lg:gap-5 lg:[&_a]:snap-none">
+                  <div className="overflow-x-auto snap-x snap-mandatory px-0 pb-3 lg:overflow-visible lg:px-0 lg:pb-0">
+                    <div className="flex w-max gap-3 lg:w-full lg:gap-5 lg:[&_a]:snap-none">
                       {serviceCategories.map((service, index) => {
                         const isActive = activeServiceSlug === service.slug;
 
                         return (
                           <Link
-                            className={`group relative block h-[24rem] w-[64vw] min-w-[15rem] max-w-[17.75rem] shrink-0 snap-start overflow-visible transition-[flex-grow,transform] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] md:h-[31rem] lg:h-[25rem] lg:w-auto lg:min-w-0 lg:max-w-none ${
+                            className={`group relative block h-[24rem] w-[78vw] min-w-[18rem] max-w-[22rem] shrink-0 snap-start overflow-visible transition-[flex-grow,transform] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] md:h-[31rem] lg:h-[25rem] lg:w-auto lg:min-w-0 lg:max-w-none ${
                               isActive ? "lg:z-20 lg:flex-[1.9]" : "lg:flex-[0.55]"
                             }`}
                             href={`/services/${service.slug}`}

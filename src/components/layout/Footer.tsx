@@ -6,18 +6,8 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { Link } from "@/i18n/navigation";
 import { type AppLocale, siteContact } from "@/lib/site-data";
 import { LanguageSwitcher } from "../shared/LanguageSwitcher";
-
-const links = [
-  { href: "/", key: "home" },
-  { href: "/about", key: "about" },
-  { href: "/services", key: "services" },
-  { href: "/works", key: "works" },
-  { href: "/blog", key: "blog" },
-  { href: "/contact", key: "contact" },
-] as const;
 
 const footerLogoSrc = "/brand/main-logo.svg";
 
@@ -91,114 +81,89 @@ export function Footer() {
 
       <div className="relative z-10 w-full px-5 py-10 sm:px-6 md:px-8 md:py-12 lg:px-10 lg:py-14">
         <section className="relative py-2">
-          <div className="relative flex flex-col gap-9 sm:gap-10 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-sm space-y-4 px-2 sm:px-0 lg:flex-[1.05]">
-              <div className="flex justify-start">
-                <Image
-                  alt={locale === "ar" ? "شعار ضمة" : "Dhamma logo"}
-                  className="h-14 w-auto sm:h-16 md:h-20"
-                  height={80}
-                  src={footerLogoSrc}
-                  unoptimized
-                  width={220}
-                />
-              </div>
-              <p className="max-w-[28rem] text-[0.98rem] leading-8 text-white/72 sm:text-base">
+          <div className="relative flex flex-col gap-7 md:flex-row md:items-start md:justify-between">
+            <div className="order-1 mx-auto flex max-w-[21rem] flex-col items-center text-center md:order-1 md:mx-0 md:max-w-[30rem] md:items-start md:text-left">
+              <Image
+                alt={locale === "ar" ? "شعار ضمة" : "Dhamma logo"}
+                className="h-16 w-auto max-w-[10.5rem] sm:h-[4.4rem] sm:max-w-[11rem] md:h-20 md:max-w-none"
+                height={80}
+                src={footerLogoSrc}
+                unoptimized
+                width={220}
+              />
+              <p
+                className="mt-4 max-w-[20rem] text-center text-[0.98rem] leading-8 text-white/76 sm:max-w-[22rem] sm:text-[1rem] md:max-w-[28rem] md:text-right md:text-[0.94rem] md:leading-7"
+                dir="rtl"
+              >
                 {t("site.description")}
               </p>
             </div>
 
-            <div className="rounded-[1.75rem] border border-white/8 bg-white/[0.03] px-5 py-5 sm:px-6 lg:flex-[1.05] lg:bg-transparent lg:px-0 lg:py-0">
-              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[var(--color-accent)]">
-                {t("labels.quickLinks")}
-              </h3>
-              <div className="mt-4 flex w-full flex-col sm:max-w-[18rem] lg:mt-5 lg:max-w-[14rem]">
-                {links.map((link, index) => (
-                  <Link
-                    className={`group relative block w-full overflow-hidden py-3.5 text-sm text-white/78 transition-colors duration-300 hover:text-[var(--color-accent)] ${
-                      index !== links.length - 1 ? "border-b border-white/10" : ""
-                    }`}
-                    href={link.href}
-                    key={link.href}
-                  >
-                    <span className="absolute inset-y-2 start-0 w-px origin-center scale-y-0 bg-[var(--color-accent)] transition duration-300 group-hover:scale-y-100" />
-                    <span className="inline-flex items-center gap-3 transition duration-300 group-hover:-translate-y-0.5">
-                      <span className="h-px w-0 bg-[var(--color-accent)] transition-all duration-300 group-hover:w-4" />
-                      <span>{t(`nav.${link.key}`)}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-[1.75rem] border border-white/8 bg-white/[0.03] px-5 py-5 sm:px-6 lg:min-w-[15rem] lg:bg-transparent lg:px-0 lg:py-0">
-              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[var(--color-accent)]">
+            <div
+              className="order-2 w-full px-2 py-1 text-center md:order-2 md:min-w-[18rem] md:px-0 md:py-0 md:text-right"
+              dir="rtl"
+            >
+              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[var(--color-accent)] md:text-right">
                 {locale === "ar" ? "تواصل" : "Contact"}
               </h3>
-              <a
-                className="flex items-center justify-between gap-3 border-b border-white/10 pb-3 pt-4 text-sm text-white/78 transition hover:text-[var(--color-accent)]"
-                href={`tel:${siteContact.phone.replace(/\s+/g, "")}`}
-              >
-                <PhoneCall className="shrink-0" size={16} />
-                <span
-                  className="font-medium tracking-[0.04em]"
-                  dir="ltr"
-                  style={{ unicodeBidi: "isolate" }}
+              <div className="mt-4 space-y-3 md:mt-3">
+                <a
+                  className="flex items-center justify-center gap-2 text-sm text-white/82 transition hover:text-white md:justify-start"
+                  href={`tel:${siteContact.phone.replace(/\s+/g, "")}`}
                 >
-                  {siteContact.phone}
-                </span>
-              </a>
-              <a
-                className="flex items-center justify-between gap-3 border-b border-white/10 pb-3 pt-4 text-sm text-white/78 transition hover:text-[var(--color-accent)]"
-                href={`mailto:${siteContact.email}`}
-              >
-                <Mail className="shrink-0" size={16} />
-                <span
-                  className="text-left"
-                  dir="ltr"
-                  style={{ unicodeBidi: "isolate" }}
+                  <PhoneCall className="shrink-0 text-[var(--color-accent)]" size={16} />
+                  <span
+                    className="font-medium tracking-[0.04em]"
+                    dir="ltr"
+                    style={{ unicodeBidi: "isolate" }}
+                  >
+                    {siteContact.phone}
+                  </span>
+                </a>
+                <a
+                  className="flex items-center justify-center gap-2 text-sm text-white/82 transition hover:text-white md:justify-start"
+                  href={`mailto:${siteContact.email}`}
                 >
-                  {siteContact.email}
-                </span>
-              </a>
+                  <Mail className="shrink-0 text-[var(--color-accent)]" size={16} />
+                  <span
+                    className="text-left"
+                    dir="ltr"
+                    style={{ unicodeBidi: "isolate" }}
+                  >
+                    {siteContact.email}
+                  </span>
+                </a>
+              </div>
 
-              <div className="flex items-center gap-4 pt-4 text-white/78">
+              <div className="mt-5 flex items-center justify-center gap-3 text-white/82 md:justify-start">
                 <a
                   aria-label="Instagram"
-                  className="inline-flex h-8 w-8 items-center justify-center transition hover:text-[var(--color-accent)]"
+                  className="inline-flex h-10 w-10 items-center justify-center transition hover:text-[var(--color-accent)]"
                   href={siteContact.instagram}
                   rel="noreferrer"
                   target="_blank"
                 >
-                  <InstagramIcon className="h-[1.05rem] w-[1.05rem]" />
+                  <InstagramIcon className="h-[1rem] w-[1rem]" />
                 </a>
                 <a
                   aria-label="X"
-                  className="inline-flex h-8 w-8 items-center justify-center transition hover:text-[var(--color-accent)]"
+                  className="inline-flex h-10 w-10 items-center justify-center transition hover:text-[var(--color-accent)]"
                   href={siteContact.x}
                   rel="noreferrer"
                   target="_blank"
                 >
-                  <TwitterIcon className="h-[0.95rem] w-[0.95rem]" />
+                  <TwitterIcon className="h-[0.92rem] w-[0.92rem]" />
                 </a>
               </div>
             </div>
           </div>
         </section>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-white/10 px-2 pt-5 text-sm text-white/58 md:flex-row md:items-center md:justify-between md:px-0">
-          <p className="leading-7">
+        <div className="mt-7 flex flex-col gap-4 border-t border-white/10 px-1 pt-5 text-sm text-white/58 md:flex-row md:items-center md:justify-between md:px-0">
+          <p className="leading-7 text-center md:text-start">
             © {year} {locale === "ar" ? "ضمة" : "Dhamma"}. {t("footer.rights")}
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:gap-4">
-            <Image
-              alt={locale === "ar" ? "شعار ضمة" : "Dhamma logo"}
-              className="h-8 w-auto opacity-80"
-              height={32}
-              src={footerLogoSrc}
-              unoptimized
-              width={88}
-            />
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:justify-between md:gap-4">
             <LanguageSwitcher tone="footer" />
           </div>
         </div>

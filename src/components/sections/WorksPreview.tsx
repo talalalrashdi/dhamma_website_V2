@@ -113,25 +113,27 @@ export function WorksPreview({
                   : "Samples of how ideas become lasting output."}
               </h2>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                aria-label={locale === "ar" ? "تحريك الأعمال إلى اليمين" : "Scroll works right"}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-border)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-                onClick={() => handleScroll("prev")}
-                type="button"
-              >
-                <ArrowRight size={18} />
-              </button>
-              <button
-                aria-label={locale === "ar" ? "تحريك الأعمال إلى اليسار" : "Scroll works left"}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-border)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-                onClick={() => handleScroll("next")}
-                type="button"
-              >
-                <ArrowLeft size={18} />
-              </button>
+            <div className="flex w-full items-center justify-between gap-4 md:w-auto md:justify-start">
+              <div className="flex items-center gap-3">
+                <button
+                  aria-label={locale === "ar" ? "تحريك الأعمال إلى اليمين" : "Scroll works right"}
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-border)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                  onClick={() => handleScroll("prev")}
+                  type="button"
+                >
+                  <ArrowRight size={18} />
+                </button>
+                <button
+                  aria-label={locale === "ar" ? "تحريك الأعمال إلى اليسار" : "Scroll works left"}
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-border)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                  onClick={() => handleScroll("next")}
+                  type="button"
+                >
+                  <ArrowLeft size={18} />
+                </button>
+              </div>
               <Link
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-5 py-3 text-sm font-semibold transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-5 py-3 text-sm font-semibold transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] md:ms-3"
                 href="/works"
               >
                 {t("actions.allWorks")}
@@ -142,10 +144,10 @@ export function WorksPreview({
         </div>
 
         <div
-          className="mt-8 w-full snap-x snap-mandatory overflow-x-auto ps-5 pe-3 pb-4 md:px-8 lg:px-10"
+          className="mt-8 w-full snap-x snap-mandatory overflow-x-auto px-0 pb-4 md:px-8 lg:px-10"
           ref={scrollerRef}
         >
-          <div className="flex w-max gap-4 md:gap-5">
+          <div className="flex w-max gap-3 md:gap-5">
             {featuredWorks.map((work, index) => {
               const service = getServiceBySlug(work.category);
               const artwork = workGalleryArtworks[work.slug] ?? {
@@ -160,7 +162,7 @@ export function WorksPreview({
 
               return (
                 <ScrollReveal
-                  className="h-full shrink-0 snap-start"
+                  className="h-full shrink-0 snap-start first:ms-0 last:me-0"
                   delay={index * 0.08}
                   key={work.slug}
                 >
@@ -168,7 +170,7 @@ export function WorksPreview({
                     className="group block h-full"
                     href={`/works/${work.slug}`}
                   >
-                    <article className="relative h-[24rem] w-[64vw] min-w-[15rem] max-w-[17.75rem] overflow-hidden rounded-[2rem] bg-[var(--color-primary)] text-white ring-0 ring-inset ring-transparent transition-[box-shadow] duration-500 group-hover:ring-[4px] group-hover:ring-[#a7a7a7] group-focus-within:ring-[4px] group-focus-within:ring-[#a7a7a7] md:h-[33rem] md:w-[calc((100vw-12rem)/2.5)] md:min-w-[24rem] md:max-w-[31rem]">
+                    <article className="relative h-[24rem] w-[78vw] min-w-[18rem] max-w-[22rem] overflow-hidden rounded-[2rem] bg-[var(--color-primary)] text-white ring-0 ring-inset ring-transparent transition-[box-shadow] duration-500 group-hover:ring-[4px] group-hover:ring-[#a7a7a7] group-focus-within:ring-[4px] group-focus-within:ring-[#a7a7a7] md:h-[33rem] md:w-[calc((100vw-12rem)/2.5)] md:min-w-[24rem] md:max-w-[31rem]">
                       <div
                         className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]"
                         style={{ backgroundImage: artwork.background }}
