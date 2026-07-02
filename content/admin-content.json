@@ -6,8 +6,8 @@
         "en": "اسم الكاتب"
       },
       "category": {
-        "ar": "رأي وخبرة",
-        "en": "رأي وخبرة"
+        "ar": "آراء وخبرات",
+        "en": "Perspectives & Experience"
       },
       "content": {
         "ar": "",
@@ -39,8 +39,8 @@
         "en": "Hind Al Busaidi"
       },
       "category": {
-        "ar": "رأي وخبرة",
-        "en": "Perspective"
+        "ar": "آراء وخبرات",
+        "en": "Perspectives & Experience"
       },
       "content": {
         "ar": "<p>العلامات التي تنجح عربيًا ليست تلك التي تترجم رسائلها، بل التي تعيد كتابتها من جديد بما يناسب المتلقي العربي.</p><p>في ضمة، نبدأ من النبرة: كيف تبدو الشخصية؟ كيف تختصر؟ أين تتأنى؟ وما المفردات التي تتكرر بوصفها جزءًا من الهوية؟</p><p>بعد ذلك نربط النبرة بسياقات فعلية: واجهة رقمية، حملة موسمية، مادة تعريفية، أو رسالة رسمية. هنا فقط يظهر الصوت بوصفه نظامًا عمليًا لا وصفًا شاعريًا.</p>",
@@ -72,8 +72,8 @@
         "en": "Rashid Al Harthy"
       },
       "category": {
-        "ar": "محتوى مؤسسي",
-        "en": "Institutional Content"
+        "ar": "مقالات معرفية",
+        "en": "Knowledge Articles"
       },
       "content": {
         "ar": "<p>النظام التحريري الجيد يحدد الأولويات والمسؤوليات وأنواع الرسائل ونماذج المخرجات. هذا يمنح الفرق سرعة أعلى وجودة أكثر اتساقًا.</p><p>عندما نخطط للمحتوى المؤسسي، لا نبدأ من المنشور القادم فقط، بل من دورة كاملة: الفكرة، الإجازة، النشر، القياس، ثم التحسين.</p><p>هذا التفكير النظامي هو ما يجعل المؤسسة قادرة على الحفاظ على صوتها حتى مع تغير الفرق أو توسع القنوات.</p>",
@@ -105,8 +105,8 @@
         "en": "Maha Al Kandiyah"
       },
       "category": {
-        "ar": "هوية بصرية",
-        "en": "Visual Identity"
+        "ar": "تدوينات",
+        "en": "Notes"
       },
       "content": {
         "ar": "<p>المحتوى البصري الفعال لا يعيد شرح النص، بل يهيئ الذهن لاستقباله ويمنحه طابعًا شعوريًا واضحًا.</p><p>لهذا نربط اللون، والإيقاع، والمسافات، ونمط الصورة بغاية الرسالة نفسها، لا بذوق عابر أو موضة تصميمية.</p><p>كلما اقتربت الهوية من الرسالة، صار التواصل أسرع، وأصبحت العلامة أسهل تذكرًا.</p>",
@@ -599,7 +599,7 @@
   ],
   "testimonials": [
     {
-      "portrait": "/testimonials/thuraya.svg",
+      "portrait": "/testimonials/female.png",
       "author": {
         "ar": "ثريا الحارثية",
         "en": "Thuraya Al Harthy"
@@ -614,14 +614,14 @@
       }
     },
     {
-      "portrait": "/testimonials/marwa.svg",
+      "portrait": "/testimonials/female.png",
       "author": {
         "ar": "مروى الكندية",
         "en": "Marwa Al Kandiyah"
       },
       "role": {
-        "ar": "أخصائي إعلام رقمي، الأمانة العامة لمجلس المناقصات",
-        "en": "Digital Media Specialist, Tender Board Secretariat"
+        "ar": "أخصائي إعلام رقمي، هيئة المشاريع والمناقصات والمحتوى المحلي",
+        "en": "Digital Media Specialist, Projects, Tenders and Local Content Authority"
       },
       "quote": {
         "ar": "يعرف فريق ضمة كيف يحول الأفكار إلى نصوص مدهشة قابلة للنشر والتنفيذ، مع مرونة واضحة في التعاطي مع المتغيرات.",
@@ -629,7 +629,7 @@
       }
     },
     {
-      "portrait": "/testimonials/sumaya.svg",
+      "portrait": "/testimonials/female.png",
       "author": {
         "ar": "سمية الندابية",
         "en": "Sumaya Al Nadabiyah"
@@ -644,7 +644,7 @@
       }
     },
     {
-      "portrait": "/testimonials/dawood.svg",
+      "portrait": "/testimonials/male.png",
       "author": {
         "ar": "داوود السلماني",
         "en": "Dawood Al Salmani"

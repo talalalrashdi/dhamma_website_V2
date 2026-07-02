@@ -241,7 +241,9 @@ html[lang="en"] .display-title {
 .logo-marquee {
   --logo-gap: calc(0.35rem + 2px);
   width: 100%;
+  box-sizing: border-box;
   overflow: hidden;
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
 .logo-marquee-track {
@@ -540,10 +542,10 @@ html[lang="en"] .display-title {
 .about-manifesto-copy {
   max-width: 68rem;
   font-family: var(--font-arabic), sans-serif;
-  font-size: clamp(1.55rem, 3.35vw, 3.5rem);
+  font-size: clamp(1.28rem, 2.45vw, 2.7rem);
   font-weight: 900;
   letter-spacing: -0.045em;
-  line-height: 1.22;
+  line-height: 1.28;
   text-wrap: balance;
 }
 

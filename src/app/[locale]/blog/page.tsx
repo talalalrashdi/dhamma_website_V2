@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpenText, FolderKanban, Tags, UserRoundPen } from "lucide-react";
+import { ArrowUpRight, BookOpenText, Tags } from "lucide-react";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
@@ -26,6 +26,11 @@ function summarizeEntries(items: string[]) {
   return Array.from(counts, ([label, count]) => ({ label, count }));
 }
 
+const blogCategoryOrder = {
+  ar: ["تدوينات", "مقالات معرفية", "ثقافة العمل", "آراء وخبرات"],
+  en: ["Notes", "Knowledge Articles", "Work Culture", "Perspectives & Experience"],
+} as const;
+
 export async function generateMetadata({ params }: BlogPageProps) {
   const { locale } = await params;
 
@@ -45,10 +50,14 @@ export default async function BlogPage({ params }: BlogPageProps) {
   setRequestLocale(locale);
   const managedBlogPosts = await getManagedBlogPosts();
 
-  const categories = summarizeEntries(managedBlogPosts.map((post) => localize(post.category, locale)));
-  const sections = summarizeEntries(managedBlogPosts.map((post) => localize(post.section, locale)));
-  const authors = summarizeEntries(managedBlogPosts.map((post) => localize(post.author, locale)));
   const isArabic = locale === "ar";
+  const categoryCounts = summarizeEntries(
+    managedBlogPosts.map((post) => localize(post.category, locale)),
+  );
+  const categories = blogCategoryOrder[locale].map((label) => ({
+    label,
+    count: categoryCounts.find((item) => item.label === label)?.count ?? 0,
+  }));
 
   return (
     <>
@@ -67,7 +76,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
       <div className="section py-10 md:py-14">
         <div className={`flex flex-col gap-6 lg:items-start ${isArabic ? "lg:flex-row-reverse" : "lg:flex-row"}`}>
-          <aside className="w-full space-y-4 lg:sticky lg:top-24 lg:w-[20rem] lg:shrink-0">
+          <aside className="w-full lg:sticky lg:top-24 lg:w-[20rem] lg:shrink-0">
             <ScrollReveal className="glass-card rounded-[1.8rem] p-5 md:p-6" delay={0.04}>
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-primary)] text-white">
@@ -92,69 +101,6 @@ export default async function BlogPage({ params }: BlogPageProps) {
                     <span className="rounded-full bg-[var(--color-primary)]/8 px-2.5 py-1 text-xs font-semibold text-[var(--color-primary)] dark:bg-white/10 dark:text-white">
                       {item.count}
                     </span>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal className="glass-card rounded-[1.8rem] p-5 md:p-6" delay={0.1}>
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent-2)] text-white">
-                  <FolderKanban size={18} />
-                </span>
-                <div>
-                  <p className="text-xs font-black uppercase tracking-[0.2em] text-[var(--color-accent-2)]">
-                    {isArabic ? "الأقسام" : "Sections"}
-                  </p>
-                  <p className="muted mt-1 text-sm">
-                    {isArabic ? "المسارات التي تنتمي إليها التدوينات" : "The service tracks behind the posts"}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-5 space-y-2.5">
-                {sections.map((item) => (
-                  <div
-                    className="flex items-center justify-between rounded-[1.2rem] border border-[var(--color-border)] px-4 py-3"
-                    key={item.label}
-                  >
-                    <span className="text-sm font-medium">{item.label}</span>
-                    <span className="rounded-full bg-[var(--color-accent-2)]/10 px-2.5 py-1 text-xs font-semibold text-[var(--color-accent-2)]">
-                      {item.count}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal className="glass-card rounded-[1.8rem] p-5 md:p-6" delay={0.16}>
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#C27068] text-white">
-                  <UserRoundPen size={18} />
-                </span>
-                <div>
-                  <p className="text-xs font-black uppercase tracking-[0.2em] text-[var(--color-accent-2)]">
-                    {isArabic ? "الكتّاب" : "Authors"}
-                  </p>
-                  <p className="muted mt-1 text-sm">
-                    {isArabic ? "أسماء الكتّاب المشاركين في المدونة" : "Contributing voices across the blog"}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-5 space-y-2.5">
-                {authors.map((item) => (
-                  <div
-                    className="flex items-center gap-3 rounded-[1.2rem] border border-[var(--color-border)] px-4 py-3"
-                    key={item.label}
-                  >
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-sm font-black text-white">
-                      {item.label.charAt(0)}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold">{item.label}</p>
-                      <p className="muted mt-1 text-xs">
-                        {isArabic ? `${item.count} مقالة` : `${item.count} article${item.count > 1 ? "s" : ""}`}
-                      </p>
-                    </div>
                   </div>
                 ))}
               </div>

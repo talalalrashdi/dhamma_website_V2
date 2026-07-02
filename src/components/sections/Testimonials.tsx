@@ -249,7 +249,7 @@ export function Testimonials({
                 <div className="relative h-full w-full">
                   <Image
                     alt={localize(testimonial.author, locale)}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain p-3"
                     fill
                     sizes="(max-width: 768px) 96px, 160px"
                     src={getDisplayImageSrc(testimonial.portrait)}
@@ -284,7 +284,7 @@ export function Testimonials({
               <div className="relative h-18 w-18 shrink-0 overflow-hidden rounded-full ring-4 ring-white/25 md:h-22 md:w-22">
                 <Image
                   alt={localize(activeTestimonial.author, locale)}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain p-2.5"
                   fill
                   sizes="88px"
                   src={getDisplayImageSrc(activeTestimonial.portrait)}
@@ -300,14 +300,14 @@ export function Testimonials({
               key={activeTestimonial.author.ar}
               transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <p className="text-xl leading-9 text-[var(--color-text)] md:text-2xl md:leading-10">
+              <p className="text-xl leading-9 text-[var(--color-text)] dark:text-[var(--color-text-dark)] md:text-2xl md:leading-10">
                 {localize(activeTestimonial.quote, locale)}
               </p>
               <div className="mt-7">
-                <p className="text-lg font-black text-[var(--color-primary)]">
+                <p className="text-lg font-black text-[var(--color-primary)] dark:text-[var(--color-surface)]">
                   {localize(activeTestimonial.author, locale)}
                 </p>
-                <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+                <p className="mt-2 text-sm text-[var(--color-text-muted)] dark:text-white/76">
                   {localize(activeTestimonial.role, locale)}
                 </p>
               </div>
@@ -319,7 +319,7 @@ export function Testimonials({
                   className={`inline-flex items-center gap-3 rounded-full px-3 py-2 text-start transition ${
                     activeIndex === index
                       ? "bg-[var(--color-primary)] text-white shadow-[0_18px_30px_rgba(30,70,79,0.18)]"
-                      : "bg-white/55 text-[var(--color-text)] hover:bg-white/80"
+                      : "bg-white/55 text-[var(--color-text)] hover:bg-white/80 dark:bg-white/10 dark:text-[var(--color-text-dark)] dark:hover:bg-white/16"
                   }`}
                   key={testimonial.author.ar}
                   onClick={() => setActiveIndex(index)}
@@ -328,7 +328,7 @@ export function Testimonials({
                   <span className="relative h-10 w-10 overflow-hidden rounded-full">
                     <Image
                       alt={localize(testimonial.author, locale)}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain p-1.5"
                       fill
                       sizes="40px"
                       src={getDisplayImageSrc(testimonial.portrait)}
@@ -341,7 +341,9 @@ export function Testimonials({
                     </span>
                     <span
                       className={`text-xs ${
-                        activeIndex === index ? "text-white/72" : "text-[var(--color-text-muted)]"
+                        activeIndex === index
+                          ? "text-white/72"
+                          : "text-[var(--color-text-muted)] dark:text-white/68"
                       }`}
                     >
                       {localize(testimonial.role, locale)}

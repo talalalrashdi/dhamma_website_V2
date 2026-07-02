@@ -89,33 +89,33 @@ export function Footer() {
         <div className="absolute inset-x-0 top-0 h-px bg-white/12" />
       </motion.div>
 
-      <div className="relative z-10 w-full px-6 py-10 md:px-8 md:py-12 lg:px-10 lg:py-14">
+      <div className="relative z-10 w-full px-5 py-10 sm:px-6 md:px-8 md:py-12 lg:px-10 lg:py-14">
         <section className="relative py-2">
-          <div className="relative flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-sm space-y-4 lg:flex-[1.05]">
-              <div>
+          <div className="relative flex flex-col gap-9 sm:gap-10 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-sm space-y-4 px-2 sm:px-0 lg:flex-[1.05]">
+              <div className="flex justify-start">
                 <Image
                   alt={locale === "ar" ? "شعار ضمة" : "Dhamma logo"}
-                  className="h-16 w-auto md:h-20"
+                  className="h-14 w-auto sm:h-16 md:h-20"
                   height={80}
                   src={footerLogoSrc}
                   unoptimized
                   width={220}
                 />
               </div>
-              <p className="max-w-md leading-8 text-white/72">
+              <p className="max-w-[28rem] text-[0.98rem] leading-8 text-white/72 sm:text-base">
                 {t("site.description")}
               </p>
             </div>
 
-            <div className="lg:flex-[1.05]">
+            <div className="rounded-[1.75rem] border border-white/8 bg-white/[0.03] px-5 py-5 sm:px-6 lg:flex-[1.05] lg:bg-transparent lg:px-0 lg:py-0">
               <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[var(--color-accent)]">
                 {t("labels.quickLinks")}
               </h3>
-              <div className="mt-5 flex w-full max-w-[14rem] flex-col">
+              <div className="mt-4 flex w-full flex-col sm:max-w-[18rem] lg:mt-5 lg:max-w-[14rem]">
                 {links.map((link, index) => (
                   <Link
-                    className={`group relative block w-full overflow-hidden py-3 text-sm text-white/78 transition-colors duration-300 hover:text-[var(--color-accent)] ${
+                    className={`group relative block w-full overflow-hidden py-3.5 text-sm text-white/78 transition-colors duration-300 hover:text-[var(--color-accent)] ${
                       index !== links.length - 1 ? "border-b border-white/10" : ""
                     }`}
                     href={link.href}
@@ -131,26 +131,38 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="space-y-4 lg:min-w-[15rem]">
+            <div className="rounded-[1.75rem] border border-white/8 bg-white/[0.03] px-5 py-5 sm:px-6 lg:min-w-[15rem] lg:bg-transparent lg:px-0 lg:py-0">
               <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[var(--color-accent)]">
                 {locale === "ar" ? "تواصل" : "Contact"}
               </h3>
               <a
-                className="flex items-center gap-3 border-b border-white/10 pb-3 text-sm text-white/78 transition hover:text-[var(--color-accent)]"
+                className="flex items-center justify-between gap-3 border-b border-white/10 pb-3 pt-4 text-sm text-white/78 transition hover:text-[var(--color-accent)]"
                 href={`tel:${siteContact.phone.replace(/\s+/g, "")}`}
               >
-                <PhoneCall size={16} />
-                <span>{siteContact.phone}</span>
+                <PhoneCall className="shrink-0" size={16} />
+                <span
+                  className="font-medium tracking-[0.04em]"
+                  dir="ltr"
+                  style={{ unicodeBidi: "isolate" }}
+                >
+                  {siteContact.phone}
+                </span>
               </a>
               <a
-                className="flex items-center gap-3 border-b border-white/10 pb-3 text-sm text-white/78 transition hover:text-[var(--color-accent)]"
+                className="flex items-center justify-between gap-3 border-b border-white/10 pb-3 pt-4 text-sm text-white/78 transition hover:text-[var(--color-accent)]"
                 href={`mailto:${siteContact.email}`}
               >
-                <Mail size={16} />
-                <span>{siteContact.email}</span>
+                <Mail className="shrink-0" size={16} />
+                <span
+                  className="text-left"
+                  dir="ltr"
+                  style={{ unicodeBidi: "isolate" }}
+                >
+                  {siteContact.email}
+                </span>
               </a>
 
-              <div className="flex items-center gap-4 pt-1 text-white/78">
+              <div className="flex items-center gap-4 pt-4 text-white/78">
                 <a
                   aria-label="Instagram"
                   className="inline-flex h-8 w-8 items-center justify-center transition hover:text-[var(--color-accent)]"
@@ -174,11 +186,11 @@ export function Footer() {
           </div>
         </section>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-5 text-sm text-white/58 md:flex-row md:items-center md:justify-between">
-          <p>
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/10 px-2 pt-5 text-sm text-white/58 md:flex-row md:items-center md:justify-between md:px-0">
+          <p className="leading-7">
             © {year} {locale === "ar" ? "ضمة" : "Dhamma"}. {t("footer.rights")}
           </p>
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:gap-4">
             <Image
               alt={locale === "ar" ? "شعار ضمة" : "Dhamma logo"}
               className="h-8 w-auto opacity-80"

@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 
 export default function NotFound() {
   return (
-    <section className="relative isolate flex min-h-[25rem] items-center overflow-hidden md:min-h-[28rem]">
+    <section className="relative flex min-h-[25rem] items-center overflow-hidden md:min-h-[28rem]">
       <Header />
 
       <div className="absolute inset-0 z-0 overflow-hidden bg-[linear-gradient(135deg,#17363d_0%,#1E464F_44%,#455D65_72%,#EACF9B_100%)]">

@@ -57,7 +57,7 @@ export default async function StoreProductPage({ params }: StoreProductPageProps
 
   return (
     <>
-      <section className="relative isolate flex min-h-[31rem] items-end overflow-hidden md:min-h-[36rem]">
+      <section className="relative flex min-h-[31rem] items-end overflow-hidden md:min-h-[36rem]">
         <Header />
 
         <div className="absolute inset-0 z-0 overflow-hidden">

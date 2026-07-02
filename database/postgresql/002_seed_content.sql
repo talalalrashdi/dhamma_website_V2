@@ -906,7 +906,7 @@ INSERT INTO testimonials (
   'Head of Omanuna Portal',
   'فريق متمكن ومحترف في الكتابة والترجمة، يوازن بين الدقة والذوق ويعرف كيف يصوغ الرسائل بما يلائم المؤسسة والجمهور.',
   'A capable and professional team in writing and translation, balancing precision with taste and shaping messages for both institution and audience.',
-  '/testimonials/thuraya.svg',
+  '/testimonials/female.png',
   0,
   TRUE
 );
@@ -923,11 +923,11 @@ INSERT INTO testimonials (
 ) VALUES (
   'مروى الكندية',
   'Marwa Al Kandiyah',
-  'أخصائي إعلام رقمي، الأمانة العامة لمجلس المناقصات',
-  'Digital Media Specialist, Tender Board Secretariat',
+  'أخصائي إعلام رقمي، هيئة المشاريع والمناقصات والمحتوى المحلي',
+  'Digital Media Specialist, Projects, Tenders and Local Content Authority',
   'يعرف فريق ضمة كيف يحول الأفكار إلى نصوص مدهشة قابلة للنشر والتنفيذ، مع مرونة واضحة في التعاطي مع المتغيرات.',
   'Dhamma knows how to turn ideas into remarkable, publishable copy, with clear flexibility when priorities change.',
-  '/testimonials/marwa.svg',
+  '/testimonials/female.png',
   1,
   TRUE
 );
@@ -948,7 +948,7 @@ INSERT INTO testimonials (
   'Head of Communications, Royal Academy of Management',
   'لمسنا في فريقهم من المرونة والالتزام والدقة ما يجعلهم شريكًا يعتمد عليه في المشاريع المؤسسية الممتدة.',
   'Their flexibility, commitment, and precision make them a dependable partner for long-running institutional projects.',
-  '/testimonials/sumaya.svg',
+  '/testimonials/female.png',
   2,
   TRUE
 );
@@ -969,7 +969,7 @@ INSERT INTO testimonials (
   'Digital Media Specialist, Beah',
   'رواد في قطاع الكتابة الإبداعية والكتابة التخصصية، ويملكون حسًا لغويًا واضحًا ينعكس مباشرة على جودة المخرجات.',
   'They are leaders in creative and specialized writing, with a linguistic sensibility that clearly raises output quality.',
-  '/testimonials/dawood.svg',
+  '/testimonials/male.png',
   3,
   TRUE
 );

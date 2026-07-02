@@ -109,7 +109,7 @@ function createWorkDraft(index: number, category = "creative-writing"): ManagedW
 function createTestimonialDraft(): ManagedTestimonial {
   return {
     author: createLocalizedText("اسم صاحب الشهادة"),
-    portrait: "/testimonials/thuraya.svg",
+    portrait: "/testimonials/female.png",
     quote: createLocalizedText("اكتب الشهادة هنا."),
     role: createLocalizedText("المنصب أو الجهة"),
   };

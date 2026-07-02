@@ -14,8 +14,10 @@ import {
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { TeamSection } from "@/components/sections/TeamSection";
 import { PageHero } from "@/components/shared/PageHero";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { getManagedTeamGroups } from "@/lib/cms-server";
 import { createMetadata } from "@/lib/metadata";
 import {
   aboutContent,
@@ -24,6 +26,8 @@ import {
   localize,
   values,
 } from "@/lib/site-data";
+
+export const dynamic = "force-dynamic";
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>;
@@ -46,6 +50,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   }
 
   setRequestLocale(locale);
+  const managedTeamGroups = await getManagedTeamGroups();
 
   const manifestoItems = [
     {
@@ -58,19 +63,6 @@ export default async function AboutPage({ params }: AboutPageProps) {
       eyebrow: locale === "ar" ? "الرسالة" : "Mission",
       tone: "mission",
     },
-  ] as const;
-
-  const valuesIntro =
-    locale === "ar"
-      ? "خمس قيم تنظّم طريقتنا في التفكير والكتابة والتنفيذ، وتمنح كل مشروع اتساقه الداخلي."
-      : "Five values shape how we think, write, and execute, giving each project its internal coherence.";
-
-  const valueLayouts = [
-    "md:col-span-2 md:row-span-2",
-    "md:row-span-2",
-    "md:row-span-4",
-    "md:row-span-2",
-    "md:col-span-2 md:row-span-2",
   ] as const;
 
   const valueSurfaces = [
@@ -92,15 +84,6 @@ export default async function AboutPage({ params }: AboutPageProps) {
     locale === "ar"
       ? "لا ننظر إلى الثقافة بوصفها شعارات داخلية، بل باعتبارها سلوكًا يوميًا يظهر في طريقة الحوار، وتقسيم الأدوار، ومراجعة العمل، والاحتفاء بنتائجه."
       : "We do not treat culture as internal slogans, but as daily behavior reflected in conversation, ownership, review, and celebration.";
-
-  const cultureLayouts = [
-    "sm:col-span-2",
-    "sm:row-span-2",
-    "",
-    "",
-    "",
-    "sm:col-span-2",
-  ] as const;
 
   const cultureSurfaces = [
     "from-[rgba(234,207,155,0.18)] via-white to-[rgba(255,255,255,0.88)]",
@@ -154,12 +137,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
           { href: "/", label: locale === "ar" ? "الرئيسية" : "Home" },
           { label: locale === "ar" ? "من نحن" : "About us" },
         ]}
-        description={localize(aboutContent.introduction, locale)}
         eyebrow={locale === "ar" ? "من نحن" : "About us"}
         title={
           locale === "ar"
-            ? "بيت إبداعي يعتني بالكلمة حتى تستقيم."
-            : "A creative house that stays with language until it feels right."
+            ? "تعرَّف علينا"
+            : "Get to know us"
         }
       />
 
@@ -167,15 +149,10 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <ScrollReveal>
           <div className="rounded-[2rem] bg-[linear-gradient(135deg,#1E464F,#455D65,#C27068)] p-6 text-white md:p-8">
             <p className="eyebrow !text-white/70">
-              {locale === "ar" ? "ميزة الفريق" : "Team profile"}
+              {locale === "ar" ? "من نحن" : "About us"}
             </p>
-            <p className="mt-6 text-4xl font-black md:text-5xl">
-              {locale === "ar" ? "85%" : "85%"}
-            </p>
-            <p className="mt-3 max-w-sm text-lg leading-8 text-white/82">
-              {locale === "ar"
-                ? "من فريق العمل من النساء، وهي سمة تنعكس في دقة التنفيذ وحس العناية وعمق المتابعة."
-                : "of the team are women, a trait reflected in care, discipline, and attentiveness to detail."}
+            <p className="mt-5 max-w-5xl text-base leading-8 text-white/82 md:text-lg">
+              {localize(aboutContent.introduction, locale)}
             </p>
           </div>
         </ScrollReveal>
@@ -198,133 +175,119 @@ export default async function AboutPage({ params }: AboutPageProps) {
         </div>
 
         <section className="mt-12">
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
-              <ScrollReveal className="xl:sticky xl:top-28 xl:self-start">
-                <p className="eyebrow">{locale === "ar" ? "القيم" : "Values"}</p>
-                <h2 className="display-title mt-4 text-4xl font-black md:text-5xl">
-                  {locale === "ar"
-                    ? "نكتب من مرجعية واضحة، وننجز بحس عالٍ."
-                    : "We work from clear principles and a high creative sensibility."}
-                </h2>
-                <p className="muted mt-5 max-w-md text-sm leading-8 md:text-base">
-                  {valuesIntro}
-                </p>
+          <div className="relative overflow-hidden rounded-[2.4rem] border border-[var(--color-border)] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,241,229,0.8))] p-6 shadow-[0_24px_80px_rgba(30,70,79,0.08)] md:p-8 lg:p-10 dark:bg-[linear-gradient(180deg,rgba(17,24,28,0.9),rgba(17,24,28,0.82))]">
+            <div className="absolute -start-10 top-8 h-40 w-40 rounded-full bg-[var(--color-accent)]/18 blur-3xl" />
+            <div className="absolute -end-10 bottom-6 h-44 w-44 rounded-full bg-[var(--color-primary)]/12 blur-3xl" />
 
-                <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-[var(--color-border)] bg-white/60 px-4 py-2 text-sm font-semibold text-[var(--color-primary)] shadow-[0_12px_30px_rgba(30,70,79,0.06)] backdrop-blur-sm dark:bg-white/6 dark:text-white">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)]/8 text-[var(--color-primary)] dark:bg-white/10 dark:text-[var(--color-accent)]">
+            <ScrollReveal className="relative z-10 text-center">
+              <div className="mx-auto max-w-3xl">
+                <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-[var(--color-border)] bg-white/74 px-4 py-2.5 text-sm font-semibold text-[var(--color-primary)] shadow-[0_12px_30px_rgba(30,70,79,0.06)] backdrop-blur-sm dark:border-white/10 dark:bg-white/8 dark:text-white">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white">
                     {String(values.length).padStart(2, "0")}
                   </span>
-                  <span>
-                    {locale === "ar" ? "قيم تقود أسلوب العمل" : "Values guiding the way we work"}
-                  </span>
+                  <span>{locale === "ar" ? "القيم" : "Values"}</span>
                 </div>
-              </ScrollReveal>
+                <h2 className="display-title mt-5 text-4xl font-black leading-[1.14] text-[var(--color-primary)] md:text-5xl dark:text-[var(--color-surface)]">
+                  {locale === "ar"
+                    ? "نعمل بمرجعية واضحة، وننجز بحس عالٍ."
+                    : "We work from clear principles and a high creative sensibility."}
+                </h2>
+                <div className="mx-auto mt-5 h-px w-28 bg-[linear-gradient(90deg,transparent,var(--color-accent),transparent)]" />
+              </div>
+            </ScrollReveal>
 
-              <div className="grid gap-4 md:auto-rows-[7rem] md:grid-cols-2 md:grid-flow-dense xl:auto-rows-[7.4rem]">
-                {values.map((value, index) => (
-                  <ScrollReveal
-                    className={valueLayouts[index] ?? "md:min-h-[13rem]"}
-                    delay={index * 0.07}
-                    key={value.title.ar}
-                  >
-                    {(() => {
-                      const ValueIcon = valueIcons[index] ?? Sigma;
+            <div className="relative z-10 mt-8 grid justify-center gap-4 [grid-template-columns:repeat(auto-fit,minmax(14rem,15.5rem))]">
+              {values.map((value, index) => {
+                const ValueIcon = valueIcons[index] ?? Sigma;
 
-                      return (
-                    <article className="group relative isolate flex h-full min-h-[12rem] overflow-hidden rounded-[2rem] border border-white/12 bg-white/[0.08] p-6 shadow-[0_24px_80px_rgba(7,12,14,0.16)] backdrop-blur-2xl transition duration-500 hover:-translate-y-1 hover:border-white/22 md:p-7">
+                return (
+                  <ScrollReveal delay={index * 0.06} key={value.title.ar}>
+                    <article className="group relative aspect-square overflow-hidden rounded-[1.8rem] border border-white/70 bg-white/88 p-5 shadow-[0_18px_48px_rgba(30,70,79,0.08)] transition duration-500 hover:-translate-y-1 hover:border-[var(--color-primary)]/22 hover:shadow-[0_26px_56px_rgba(30,70,79,0.12)] dark:border-white/10 dark:bg-[rgba(23,34,38,0.78)]">
                       <div
-                        className={`absolute inset-0 bg-[linear-gradient(145deg,var(--tw-gradient-stops))] ${valueSurfaces[index] ?? valueSurfaces[0]}`}
+                        className={`absolute inset-0 bg-[linear-gradient(150deg,var(--tw-gradient-stops))] ${valueSurfaces[index] ?? valueSurfaces[0]}`}
                       />
-                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,14,0.06),rgba(7,12,14,0.1),rgba(7,12,14,0.22))]" />
-                      <div className="absolute end-5 top-4 text-white/10">
-                        <ValueIcon className="h-18 w-18 md:h-24 md:w-24" strokeWidth={1.1} />
-                      </div>
-                      <div className="absolute inset-x-6 top-6 flex items-center gap-3 md:inset-x-7">
-                        <span className="h-px flex-1 bg-[linear-gradient(90deg,rgba(255,255,255,0.42),transparent)]" />
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/16 bg-white/10 text-white/78 backdrop-blur-sm">
-                          <ValueIcon className="h-4.5 w-4.5" strokeWidth={1.9} />
-                        </span>
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.14),rgba(255,255,255,0.02),rgba(11,18,21,0.08))] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0),rgba(0,0,0,0.22))]" />
+                      <div className="absolute -end-3 top-3 text-[var(--color-primary)]/10 dark:text-white/6">
+                        <ValueIcon className="h-20 w-20 md:h-24 md:w-24" strokeWidth={1.05} />
                       </div>
 
-                      <div className="relative z-10 mt-auto max-w-xl">
-                        <h3 className="text-[1.85rem] font-black leading-tight text-[var(--color-primary)] md:text-[2.15rem]">
-                          {localize(value.title, locale)}
-                        </h3>
-                        <p className="mt-4 max-w-2xl text-sm leading-8 text-black md:text-base">
-                          {localize(value.description, locale)}
-                        </p>
+                      <div className="relative z-10 flex h-full flex-col">
+                        <div className="flex items-center gap-3">
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-[0_12px_24px_rgba(30,70,79,0.18)]">
+                            <ValueIcon className="h-4.5 w-4.5" strokeWidth={2} />
+                          </span>
+                        </div>
+
+                        <div className="mt-auto">
+                          <h3 className="text-[1.4rem] font-black leading-tight text-[var(--color-primary)] dark:text-[var(--color-surface)] md:text-[1.55rem]">
+                            {localize(value.title, locale)}
+                          </h3>
+                          <p className="mt-3 text-sm leading-7 text-[var(--color-text-muted)] dark:text-white/72">
+                            {localize(value.description, locale)}
+                          </p>
+                        </div>
                       </div>
                     </article>
-                      );
-                    })()}
                   </ScrollReveal>
-                ))}
-              </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
         <section className="mt-12">
-          <div className="grid gap-5 xl:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)]">
-            <ScrollReveal className="relative overflow-hidden rounded-[2.2rem] border border-[var(--color-border)] bg-[linear-gradient(145deg,rgba(255,255,255,0.96),rgba(255,255,255,0.76))] p-6 shadow-[0_22px_70px_rgba(30,70,79,0.08)] md:p-8">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(234,207,155,0.18),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(194,112,104,0.1),transparent_24%)]" />
-              <div className="absolute inset-y-0 end-0 w-44 bg-[radial-gradient(circle_at_center,rgba(69,93,101,0.12),transparent_74%)] blur-3xl" />
+          <div className="relative overflow-hidden rounded-[2.4rem] border border-[var(--color-border)] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.84))] p-6 shadow-[0_24px_80px_rgba(30,70,79,0.08)] md:p-8 lg:p-10 dark:bg-[linear-gradient(180deg,rgba(17,24,28,0.92),rgba(17,24,28,0.84))]">
+            <div className="absolute -start-8 bottom-4 h-40 w-40 rounded-full bg-[var(--color-accent)]/14 blur-3xl" />
+            <div className="absolute -end-8 top-6 h-44 w-44 rounded-full bg-[var(--color-primary)]/10 blur-3xl" />
 
-              <div className="relative z-10">
-                <p className="eyebrow">{locale === "ar" ? "ثقافة العمل" : "Culture"}</p>
-                <h2 className="display-title mt-4 text-4xl font-black md:text-5xl">
-                  {cultureLead}
-                </h2>
-                <p className="muted mt-5 max-w-lg text-sm leading-8 md:text-base">
-                  {cultureIntro}
-                </p>
-
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white/72 px-4 py-2.5 text-sm font-semibold shadow-[0_10px_24px_rgba(30,70,79,0.05)]">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white">
-                      {String(culturePillars.length).padStart(2, "0")}
-                    </span>
-                    <span>{locale === "ar" ? "مرتكزات يومية" : "Daily principles"}</span>
+            <ScrollReveal className="relative z-10 text-center">
+              <div className="mx-auto max-w-4xl">
+                <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-[var(--color-border)] bg-white/74 px-4 py-2.5 text-sm font-semibold text-[var(--color-primary)] shadow-[0_12px_30px_rgba(30,70,79,0.06)] backdrop-blur-sm dark:border-white/10 dark:bg-white/8 dark:text-white">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white">
+                    {String(culturePillars.length).padStart(2, "0")}
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-white/62 px-4 py-2.5 text-sm font-semibold text-[var(--color-text-muted)]">
+                  <span>{locale === "ar" ? "ثقافة العمل" : "Culture"}</span>
+                  <span className="rounded-full border border-[var(--color-primary)]/12 bg-white/72 px-3 py-1 text-[0.72rem] font-bold tracking-[0.12em] text-[var(--color-primary)] dark:border-white/10 dark:bg-white/8 dark:text-[var(--color-accent)]">
                     {locale === "ar" ? "السلوك يسبق الشعار" : "Behavior before slogans"}
                   </span>
                 </div>
+                <h2 className="display-title mt-5 text-4xl font-black leading-[1.14] text-[var(--color-primary)] md:text-5xl dark:text-[var(--color-surface)]">
+                  {cultureLead}
+                </h2>
+                <p className="muted mx-auto mt-5 max-w-3xl text-sm leading-8 md:text-base">
+                  {cultureIntro}
+                </p>
+                <div className="mx-auto mt-5 h-px w-28 bg-[linear-gradient(90deg,transparent,var(--color-accent),transparent)]" />
               </div>
             </ScrollReveal>
 
-            <div className="grid gap-4 sm:auto-rows-[11rem] sm:grid-cols-2 sm:grid-flow-dense">
+            <div className="relative z-10 mt-8 grid justify-center gap-4 [grid-template-columns:repeat(auto-fit,minmax(14rem,15.5rem))]">
               {culturePillars.map((pillar, index) => {
                 const CultureIcon = cultureIcons[index] ?? Layers3;
 
                 return (
-                  <ScrollReveal
-                    className={cultureLayouts[index] ?? ""}
-                    delay={index * 0.06}
-                    key={pillar.ar}
-                  >
-                    <article className="group relative h-full overflow-hidden rounded-[1.9rem] border border-[var(--color-border)] bg-white p-5 shadow-[0_18px_46px_rgba(30,70,79,0.07)] transition duration-500 hover:-translate-y-1 hover:border-[var(--color-primary)]/25 md:p-6">
+                  <ScrollReveal delay={index * 0.06} key={pillar.ar}>
+                    <article className="group relative aspect-square overflow-hidden rounded-[1.8rem] border border-white/70 bg-white/88 p-5 shadow-[0_18px_48px_rgba(30,70,79,0.08)] transition duration-500 hover:-translate-y-1 hover:border-[var(--color-primary)]/22 hover:shadow-[0_26px_56px_rgba(30,70,79,0.12)] dark:border-white/10 dark:bg-[rgba(23,34,38,0.78)]">
                       <div
-                        className={`absolute inset-0 bg-[linear-gradient(145deg,var(--tw-gradient-stops))] ${cultureSurfaces[index] ?? cultureSurfaces[0]}`}
+                        className={`absolute inset-0 bg-[linear-gradient(150deg,var(--tw-gradient-stops))] ${cultureSurfaces[index] ?? cultureSurfaces[0]}`}
                       />
-                      <div className="absolute end-5 top-4 text-[var(--color-primary)]/8">
-                        <CultureIcon className="h-16 w-16 md:h-20 md:w-20" strokeWidth={1.15} />
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.14),rgba(255,255,255,0.02),rgba(11,18,21,0.08))] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0),rgba(0,0,0,0.22))]" />
+                      <div className="absolute -end-3 top-3 text-[var(--color-primary)]/10 dark:text-white/6">
+                        <CultureIcon className="h-20 w-20 md:h-24 md:w-24" strokeWidth={1.05} />
                       </div>
 
-                      <div className="relative z-10 flex h-full flex-col justify-between gap-6">
-                        <div className="flex items-center justify-between gap-4">
-                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-primary)]/8 text-[var(--color-primary)]">
-                            <CultureIcon className="h-4.5 w-4.5" strokeWidth={1.9} />
-                          </span>
-                          <span className="text-[0.72rem] font-bold tracking-[0.18em] text-[var(--color-accent-2)]/72 uppercase">
-                            {String(index + 1).padStart(2, "0")}
+                      <div className="relative z-10 flex h-full flex-col">
+                        <div className="flex items-center gap-3">
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-[0_12px_24px_rgba(30,70,79,0.18)]">
+                            <CultureIcon className="h-4.5 w-4.5" strokeWidth={2} />
                           </span>
                         </div>
 
-                        <div>
-                          <h3 className="text-2xl font-black text-[var(--color-primary)]">
+                        <div className="mt-auto">
+                          <h3 className="text-[1.4rem] font-black leading-tight text-[var(--color-primary)] dark:text-[var(--color-surface)] md:text-[1.55rem]">
                             {localize(pillar, locale)}
                           </h3>
-                          <p className="mt-3 text-sm leading-7 text-[var(--color-text-muted)]">
+                          <p className="mt-3 text-sm leading-7 text-[var(--color-text-muted)] dark:text-white/72">
                             {localize(cultureNotes[index], locale)}
                           </p>
                         </div>
@@ -337,6 +300,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           </div>
         </section>
       </div>
+      <TeamSection groups={managedTeamGroups} locale={locale} />
     </>
   );
 }

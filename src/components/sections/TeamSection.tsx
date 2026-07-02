@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BriefcaseBusiness,
-  Check,
   Megaphone,
   Palette,
   PenTool,
@@ -11,82 +10,12 @@ import {
 import Image from "next/image";
 import { useState } from "react";
 
-import {
-  type ManagedTeamGroup,
-  type ManagedTeamMember,
-} from "@/lib/cms-types";
+import { type ManagedTeamGroup } from "@/lib/cms-types";
 import { getDisplayImageSrc } from "@/lib/image-utils";
 import { type AppLocale } from "@/lib/site-data";
 import { baseTeamGroups } from "@/lib/team-data";
 
 import { ScrollReveal } from "../shared/ScrollReveal";
-
-function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      viewBox="0 0 24 24"
-    >
-      <rect
-        height="14"
-        rx="4"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        width="14"
-        x="5"
-        y="5"
-      />
-      <circle
-        cx="12"
-        cy="12"
-        r="3.2"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <circle cx="16.6" cy="7.4" fill="currentColor" r="1.1" />
-    </svg>
-  );
-}
-
-function TwitterIcon({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path d="M18.9 3H22l-6.76 7.73L23 21h-6.1l-4.78-6.26L6.64 21H3.52l7.23-8.26L3 3h6.25l4.32 5.72zm-1.07 16.17h1.69L8.33 4.74H6.52z" />
-    </svg>
-  );
-}
-
-function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path d="M6.94 8.5H3.56V20h3.38zM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94M20.44 12.54c0-3.41-1.82-5-4.24-5-1.95 0-2.82 1.08-3.31 1.83V8.5H9.5c.05.57 0 11.5 0 11.5h3.38v-6.42c0-.34.03-.68.13-.92.27-.68.88-1.39 1.9-1.39 1.34 0 1.88 1.02 1.88 2.51V20h3.38z" />
-    </svg>
-  );
-}
-
-function getMemberSummary(
-  group: ManagedTeamGroup,
-  member: ManagedTeamMember,
-  locale: AppLocale,
-) {
-  if (locale === "ar") {
-    return `${member.title.ar} ضمن ${group.title.ar} وتسهم في تطوير مخرجات القسم وصناعة حضور أكثر وضوحًا للمشاريع.`;
-  }
-
-  return `${member.title.en} in the ${group.title.en} team, helping shape stronger project output and clearer presence.`;
-}
 
 function GroupToggleIcon({
   groupKey,
@@ -141,8 +70,8 @@ export function TeamSection({
                   </p>
                   <h2 className="display-title mt-4 text-4xl font-black leading-[1.18] md:text-5xl">
                     {locale === "ar"
-                      ? "كل قسم في ضمة له إيقاعه، لكن الجميع يعمل على الفكرة نفسها."
-                      : "Each department at Dhamma has its own rhythm, but everyone works around the same idea."}
+                      ? "تخصصية عالية وخِبرات متكاملة"
+                      : "High specialization and integrated expertise."}
                   </h2>
                 </div>
               </div>
@@ -205,51 +134,13 @@ export function TeamSection({
                         <div className="absolute inset-x-4 bottom-4">
                           <div className="relative overflow-hidden rounded-[1.8rem] border border-white/18 bg-[linear-gradient(180deg,rgba(255,255,255,0.28)_0%,rgba(255,255,255,0.16)_24%,rgba(255,255,255,0.06)_100%)] p-4 shadow-[0_24px_48px_rgba(9,15,18,0.18)] backdrop-blur-[24px] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.14)_0%,rgba(31,43,48,0.34)_34%,rgba(11,18,21,0.52)_100%)]">
                             <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(234,207,155,0)_0%,rgba(234,207,155,0.16)_100%)]" />
-                            <div className="flex items-center gap-2">
+                            <div>
                               <p className="text-[1.45rem] font-black leading-tight text-white">
                                 {member.name[locale]}
                               </p>
-                              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#2f7d32] text-white shadow-[0_8px_18px_rgba(47,125,50,0.24)]">
-                                <Check size={14} strokeWidth={3} />
-                              </span>
-                            </div>
-
-                            <p className="mt-2 text-sm font-medium text-white/72">
-                              {member.title[locale]}
-                            </p>
-
-                            <p className="mt-3 max-w-[18rem] text-base leading-8 text-white/84">
-                              {getMemberSummary(selectedGroup, member, locale)}
-                            </p>
-
-                            <div className="mt-5 flex items-center gap-4 border-t border-white/14 pt-4 text-white/82">
-                              <a
-                                aria-label={`${member.name[locale]} Instagram`}
-                                className="inline-flex h-8 w-8 items-center justify-center transition hover:-translate-y-[1px] hover:text-white"
-                                href={member.instagram}
-                                rel="noreferrer"
-                                target="_blank"
-                              >
-                                <InstagramIcon className="h-[1.05rem] w-[1.05rem]" />
-                              </a>
-                              <a
-                                aria-label={`${member.name[locale]} Twitter`}
-                                className="inline-flex h-8 w-8 items-center justify-center transition hover:-translate-y-[1px] hover:text-white"
-                                href={member.twitter}
-                                rel="noreferrer"
-                                target="_blank"
-                              >
-                                <TwitterIcon className="h-[0.95rem] w-[0.95rem]" />
-                              </a>
-                              <a
-                                aria-label={`${member.name[locale]} LinkedIn`}
-                                className="inline-flex h-8 w-8 items-center justify-center transition hover:-translate-y-[1px] hover:text-white"
-                                href={member.linkedin}
-                                rel="noreferrer"
-                                target="_blank"
-                              >
-                                <LinkedInIcon className="h-[1rem] w-[1rem]" />
-                              </a>
+                              <p className="mt-2 text-sm font-medium text-white/72">
+                                {member.title[locale]}
+                              </p>
                             </div>
                           </div>
                         </div>

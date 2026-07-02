@@ -25,7 +25,7 @@ export const siteContact = {
 
 export const heroCopy = {
   eyebrow: {
-    ar: "بيت إبداعي عماني يعتني باللفظ والصورة والمعنى",
+    ar: "وكالة كتابة إبداعية",
     en: "An Omani creative house for language, image, and meaning",
   },
   title: {
@@ -33,7 +33,7 @@ export const heroCopy = {
     en: "Dhamma, every text deserves its completion",
   },
   description: {
-    ar: "من وِسع الخيال نلتقط فكرة، نصيغها لفظًا، نحررها نصًا، وصورةً، وقصّة، لتصل إلى الناس بوضوح وجمال وأثر.",
+    ar: "من وِسع الخيال نلتقط فكرة، نصيغها لفظًا، نحررها نصًا وصورةً وقصّة.",
     en: "From the breadth of imagination, we capture an idea and shape it into language, visuals, and story that land with clarity and impact.",
   },
 };
@@ -99,13 +99,75 @@ export const clientNames = [
 ];
 
 export const clientLogoImages = [
-  ...Array.from(
-    { length: 24 },
-    (_, index) => `/client-logos/2-${String(index + 1).padStart(2, "0")}.png`,
-  ),
+  "/client-logos/2-01.png",
+  "/client-logos/2-02.png",
+  "/client-logos/2-03.png",
+  "/client-logos/2-04.png",
+  "/client-logos/2-05.png",
+  "/client-logos/2-06.png",
+  "/client-logos/2-07.png",
+  "/client-logos/2-08.png",
+  "/client-logos/2-09.png",
+  "/client-logos/2-10.png",
+  "/client-logos/2-11.png",
+  "/client-logos/2-12.png",
+  "/client-logos/2-13.png",
+  "/client-logos/2-14.png",
+  "/client-logos/2-15.png",
+  "/client-logos/2-17.png",
+  "/client-logos/2-18.png",
+  "/client-logos/2-19.png",
+  "/client-logos/2-20.png",
+  "/client-logos/2-21.png",
+  "/client-logos/2-22.png",
+  "/client-logos/2-23.png",
+  "/client-logos/2-24.png",
   "/client-logos/3-01.png",
   "/client-logos/3-02.png",
+  "/client-logos/1686191871427.png",
+  "/client-logos/IMG_6299.png",
+  "/client-logos/IMG_6299ه.png",
+  "/client-logos/logo (1).png",
+  "/client-logos/ng-supply-logo-w.png",
+  "/client-logos/ذا فيليج.png",
 ];
+
+export const clientLogoDimensions: Record<
+  string,
+  { width: number; height: number }
+> = {
+  "/client-logos/2-01.png": { width: 2497, height: 557 },
+  "/client-logos/2-02.png": { width: 2077, height: 565 },
+  "/client-logos/2-03.png": { width: 1654, height: 593 },
+  "/client-logos/2-04.png": { width: 2054, height: 546 },
+  "/client-logos/2-05.png": { width: 1595, height: 418 },
+  "/client-logos/2-06.png": { width: 2444, height: 459 },
+  "/client-logos/2-07.png": { width: 820, height: 562 },
+  "/client-logos/2-08.png": { width: 734, height: 676 },
+  "/client-logos/2-09.png": { width: 902, height: 656 },
+  "/client-logos/2-10.png": { width: 536, height: 721 },
+  "/client-logos/2-11.png": { width: 1615, height: 513 },
+  "/client-logos/2-12.png": { width: 1809, height: 565 },
+  "/client-logos/2-13.png": { width: 1618, height: 496 },
+  "/client-logos/2-14.png": { width: 1382, height: 415 },
+  "/client-logos/2-15.png": { width: 1124, height: 439 },
+  "/client-logos/2-17.png": { width: 530, height: 823 },
+  "/client-logos/2-18.png": { width: 1016, height: 828 },
+  "/client-logos/2-19.png": { width: 519, height: 559 },
+  "/client-logos/2-20.png": { width: 513, height: 826 },
+  "/client-logos/2-21.png": { width: 1127, height: 557 },
+  "/client-logos/2-22.png": { width: 1207, height: 610 },
+  "/client-logos/2-23.png": { width: 609, height: 597 },
+  "/client-logos/2-24.png": { width: 1071, height: 368 },
+  "/client-logos/3-01.png": { width: 1677, height: 290 },
+  "/client-logos/3-02.png": { width: 1322, height: 664 },
+  "/client-logos/1686191871427.png": { width: 626, height: 400 },
+  "/client-logos/IMG_6299.png": { width: 784, height: 336 },
+  "/client-logos/IMG_6299ه.png": { width: 749, height: 194 },
+  "/client-logos/logo (1).png": { width: 1455, height: 408 },
+  "/client-logos/ng-supply-logo-w.png": { width: 1021, height: 564 },
+  "/client-logos/ذا فيليج.png": { width: 814, height: 853 },
+};
 
 export const serviceCategories = [
   {
@@ -407,7 +469,7 @@ export const works = [
 
 export const testimonials = [
   {
-    portrait: "/testimonials/thuraya.svg",
+    portrait: "/testimonials/female.png",
     author: {
       ar: "ثريا الحارثية",
       en: "Thuraya Al Harthy",
@@ -422,14 +484,14 @@ export const testimonials = [
     },
   },
   {
-    portrait: "/testimonials/marwa.svg",
+    portrait: "/testimonials/female.png",
     author: {
       ar: "مروى الكندية",
       en: "Marwa Al Kandiyah",
     },
     role: {
-      ar: "أخصائي إعلام رقمي، الأمانة العامة لمجلس المناقصات",
-      en: "Digital Media Specialist, Tender Board Secretariat",
+      ar: "أخصائي إعلام رقمي، هيئة المشاريع والمناقصات والمحتوى المحلي",
+      en: "Digital Media Specialist, Projects, Tenders and Local Content Authority",
     },
     quote: {
       ar: "يعرف فريق ضمة كيف يحول الأفكار إلى نصوص مدهشة قابلة للنشر والتنفيذ، مع مرونة واضحة في التعاطي مع المتغيرات.",
@@ -437,7 +499,7 @@ export const testimonials = [
     },
   },
   {
-    portrait: "/testimonials/sumaya.svg",
+    portrait: "/testimonials/female.png",
     author: {
       ar: "سمية الندابية",
       en: "Sumaya Al Nadabiyah",
@@ -452,7 +514,7 @@ export const testimonials = [
     },
   },
   {
-    portrait: "/testimonials/dawood.svg",
+    portrait: "/testimonials/male.png",
     author: {
       ar: "داوود السلماني",
       en: "Dawood Al Salmani",
@@ -470,8 +532,8 @@ export const testimonials = [
 
 export const aboutContent = {
   introduction: {
-    ar: "بيت إبداعي يعتني باللفظ وتُمتعه الكلمة، يضم كفاءات عُمانية تتجاوز خبرتها عشر سنوات في الكتابة الاحترافية والترجمة والتوطين والتواصل الرقمي والمحتوى البصري.",
-    en: "A creative house that cares for language and delights in the word, bringing together Omani talent with more than a decade of experience across writing, translation, localization, digital communication, and visual content.",
+    ar: "بيت إبداعي يعتني باللفظ وتُمتعه الكلمة، يضم كفاءات عُمانية تتجاوز خبرتها عشر سنوات في مجالات الكتابة الاحترافية والترجمة والتوطين، ويحلّق بالمشاريع في مجالات التسويق الرقمي، والمحتوى البصري وصناعة الهويات البصرية.",
+    en: "A creative house that cares for language and brings together Omani talent with more than a decade of experience in professional writing, translation, localization, digital marketing, visual content, and visual identity creation.",
   },
   vision: {
     ar: "أن نوجد عالمًا عربيًا يجيد التعبير عن ذاته وأفكاره الخلّاقة بجزالة.",
@@ -644,8 +706,8 @@ export const blogPosts = [
       en: "Creative Writing",
     },
     category: {
-      ar: "رأي وخبرة",
-      en: "Perspective",
+      ar: "آراء وخبرات",
+      en: "Perspectives & Experience",
     },
     author: {
       ar: "هند البوسعيدية",
@@ -683,8 +745,8 @@ export const blogPosts = [
       en: "Digital Communication",
     },
     category: {
-      ar: "محتوى مؤسسي",
-      en: "Institutional Content",
+      ar: "مقالات معرفية",
+      en: "Knowledge Articles",
     },
     author: {
       ar: "راشد الحارثي",
@@ -722,8 +784,8 @@ export const blogPosts = [
       en: "Visual Content",
     },
     category: {
-      ar: "هوية بصرية",
-      en: "Visual Identity",
+      ar: "تدوينات",
+      en: "Notes",
     },
     author: {
       ar: "مها الكندية",

@@ -3,13 +3,11 @@ import { notFound } from "next/navigation";
 
 import { Hero } from "@/components/sections/Hero";
 import { ServicesPreview } from "@/components/sections/ServicesPreview";
-import { TeamSection } from "@/components/sections/TeamSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WorksPreview } from "@/components/sections/WorksPreview";
 import {
   getManagedClientLogos,
   getManagedStoreProducts,
-  getManagedTeamGroups,
   getManagedTestimonials,
   getManagedWorks,
 } from "@/lib/cms-server";
@@ -42,13 +40,11 @@ export default async function HomePage({ params }: HomePageProps) {
   const [
     managedWorks,
     managedTestimonials,
-    managedTeamGroups,
     managedStoreProducts,
     managedClientLogos,
   ] = await Promise.all([
     getManagedWorks(),
     getManagedTestimonials(),
-    getManagedTeamGroups(),
     getManagedStoreProducts(),
     getManagedClientLogos(),
   ]);
@@ -59,7 +55,6 @@ export default async function HomePage({ params }: HomePageProps) {
       <WorksPreview locale={locale} workItems={managedWorks} />
       <ServicesPreview locale={locale} products={managedStoreProducts} />
       <Testimonials items={managedTestimonials} locale={locale} />
-      <TeamSection groups={managedTeamGroups} locale={locale} />
     </>
   );
 }

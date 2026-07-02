@@ -296,7 +296,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
           {serviceCategories.map((service, index) => (
             <ScrollReveal className="mx-[80px]" delay={index * 0.08} key={service.slug}>
               <div
-                className="group/service relative overflow-hidden rounded-[1.75rem] border-2 border-transparent px-6 py-6 text-[var(--color-text)] transition-colors duration-300 hover:border-[var(--color-primary)]/26 md:px-8 md:py-8 lg:px-10 lg:py-10 dark:text-[var(--color-text-dark)] dark:hover:border-white/16"
+                className="group/service relative overflow-hidden rounded-[1.75rem] border-2 border-transparent px-6 py-6 text-[var(--color-text)] transition-colors duration-300 hover:border-[var(--color-primary)]/26 md:px-8 md:py-8 lg:px-10 lg:py-10 dark:text-[var(--color-text)] dark:hover:border-[var(--color-primary)]/18"
                 dir={locale === "ar" ? "rtl" : "ltr"}
                 style={{
                   backgroundImage: serviceCardVisuals[service.slug]?.background,
@@ -329,7 +329,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                     </div>
 
                     <div className="mt-8 max-w-4xl">
-                      <p className="text-sm font-semibold text-[var(--color-text-muted)] dark:text-white/62">
+                      <p className="text-sm font-semibold text-[var(--color-text-muted)] dark:text-[rgba(23,54,61,0.78)]">
                         {localize(service.description, locale)}
                       </p>
                       <h2
@@ -343,7 +343,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                     </div>
 
                     <details className="group mt-8">
-                      <summary className="mr-auto inline-flex cursor-pointer list-none items-center gap-2.5 rounded-full border border-[var(--color-border)]/80 bg-white/78 px-4 py-2.5 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-300 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white group-open:border-[var(--color-primary)] group-open:bg-[var(--color-primary)] group-open:text-white dark:border-white/10 dark:bg-white/8 dark:text-white [&::-webkit-details-marker]:hidden">
+                      <summary className="mr-auto inline-flex cursor-pointer list-none items-center gap-2.5 rounded-full border border-[var(--color-border)]/80 bg-white/78 px-4 py-2.5 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-300 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white group-open:border-[var(--color-primary)] group-open:bg-[var(--color-primary)] group-open:text-white dark:border-[var(--color-primary)]/14 dark:bg-[rgba(255,255,255,0.78)] dark:text-[var(--color-primary)] [&::-webkit-details-marker]:hidden">
                         <span>
                           {locale === "ar"
                             ? "استعرض تفاصيل الخدمة"
@@ -355,14 +355,14 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                         />
                       </summary>
 
-                      <div className="mt-4 overflow-hidden rounded-[1.35rem] border border-[var(--color-border)]/70 bg-white/72 px-5 py-5 backdrop-blur-md md:px-6 md:py-6 dark:border-white/10 dark:bg-white/6">
-                        <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-[var(--color-text-muted)] uppercase dark:text-white/52">
+                      <div className="mt-4 overflow-hidden rounded-[1.35rem] border border-[var(--color-border)]/70 bg-white/72 px-5 py-5 backdrop-blur-md md:px-6 md:py-6 dark:border-[var(--color-border)]/70 dark:bg-[rgba(255,255,255,0.72)]">
+                        <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-[var(--color-text-muted)] uppercase dark:text-[rgba(23,54,61,0.66)]">
                           {locale === "ar" ? "تشمل الخدمة" : "Service scope"}
                         </p>
                         <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                           {localize(service.offerings, locale).map((offering) => (
                             <div
-                              className="rounded-[1rem] border border-[var(--color-border)]/70 bg-white/78 px-4 py-3 text-sm leading-7 text-[var(--color-text)] dark:border-white/10 dark:bg-white/8 dark:text-white/84"
+                              className="rounded-[1rem] border border-[var(--color-border)]/70 bg-white/78 px-4 py-3 text-sm leading-7 text-[var(--color-text)] dark:border-[var(--color-border)]/70 dark:bg-[rgba(255,255,255,0.78)] dark:text-[var(--color-text)]"
                               key={offering}
                             >
                               {offering}

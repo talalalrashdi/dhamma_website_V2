@@ -87,9 +87,9 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[500]">
+      <header className="fixed inset-x-0 top-0 z-[3000] isolate">
         <div
-          className={`absolute inset-x-0 top-0 z-[501] transition-all duration-500 ${
+          className={`absolute inset-x-0 top-0 z-[3001] transition-all duration-500 ${
             isScrolled
               ? "pointer-events-none -translate-y-4 opacity-0"
               : "pointer-events-auto translate-y-0 opacity-100"
@@ -137,7 +137,7 @@ export function Header() {
         </div>
 
         <div
-          className={`absolute inset-x-0 top-0 z-[502] px-4 pt-1.5 transition-all duration-500 ${
+          className={`absolute inset-x-0 top-0 z-[3002] px-4 pt-1.5 transition-all duration-500 ${
             isScrolled
               ? "pointer-events-auto translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-4 opacity-0"
@@ -191,7 +191,7 @@ export function Header() {
       </header>
 
       {open ? (
-        <div className="fixed inset-x-4 top-24 z-[490] lg:hidden">
+        <div className="fixed inset-x-4 top-24 z-[2990] lg:hidden">
           <div className={`glass-card rounded-[1.75rem] p-4 ${mobilePanelSurface}`}>
             <Navigation
               onNavigate={() => setOpen(false)}

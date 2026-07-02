@@ -126,7 +126,7 @@ export function PageHero({
 
   return (
     <section
-      className="relative isolate flex min-h-[25rem] items-end overflow-hidden md:min-h-[28rem]"
+      className="relative flex min-h-[25rem] items-end overflow-hidden md:min-h-[28rem]"
       ref={sectionRef}
     >
       <Header />

@@ -8,6 +8,7 @@ import { useRef } from "react";
 
 import { Link } from "@/i18n/navigation";
 import {
+  clientLogoDimensions,
   clientLogoImages,
   type AppLocale,
   heroCopy,
@@ -44,7 +45,7 @@ export function Hero({
 
   return (
     <section
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden"
+      className="relative flex min-h-[100svh] items-center overflow-hidden"
       ref={sectionRef}
     >
       <Header />
@@ -65,20 +66,27 @@ export function Hero({
                   className="logo-marquee-group"
                   key={groupIndex}
                 >
-                  {logoPaths.map((logoPath, index) => (
-                    <Image
-                      alt=""
-                      aria-hidden="true"
-                      className="h-[52px] w-auto shrink-0 object-contain [filter:brightness(0)_invert(1)] md:h-[66px] lg:h-[80px]"
-                      height={84}
-                      key={`${groupIndex}-${logoPath}-${index}`}
-                      quality={100}
-                      sizes="(max-width: 768px) 140px, (max-width: 1024px) 180px, 220px"
-                      src={getDisplayImageSrc(logoPath)}
-                      unoptimized={shouldBypassImageOptimization(logoPath)}
-                      width={180}
-                    />
-                  ))}
+                  {logoPaths.map((logoPath, index) => {
+                    const dimensions = clientLogoDimensions[logoPath] ?? {
+                      width: 1200,
+                      height: 480,
+                    };
+
+                    return (
+                      <Image
+                        alt=""
+                        aria-hidden="true"
+                        className="h-[79px] w-auto shrink-0 object-contain [filter:brightness(0)_invert(1)_drop-shadow(0_0_10px_rgba(255,255,255,0.12))] md:h-[107px] lg:h-[135px]"
+                        height={dimensions.height}
+                        key={`${groupIndex}-${logoPath}-${index}`}
+                        quality={100}
+                        sizes="(max-width: 768px) 240px, (max-width: 1024px) 320px, 420px"
+                        src={getDisplayImageSrc(logoPath)}
+                        unoptimized={shouldBypassImageOptimization(logoPath)}
+                        width={dimensions.width}
+                      />
+                    );
+                  })}
                 </div>
               ))}
             </div>
@@ -119,7 +127,7 @@ export function Hero({
           <h1 className="display-title mt-5 max-w-4xl text-5xl font-black text-white md:text-7xl lg:text-[6.2rem]">
             {localize(heroCopy.title, locale)}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--color-surface)]/82 md:text-xl">
+          <p className="mt-10 max-w-2xl text-lg leading-8 text-[var(--color-surface)]/82 md:text-xl">
             {localize(heroCopy.description, locale)}
           </p>
 

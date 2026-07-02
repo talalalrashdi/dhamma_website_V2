@@ -109,7 +109,7 @@ export function WorksPreview({
               </p>
               <h2 className="display-title mt-4 text-4xl font-black md:text-5xl">
                 {locale === "ar"
-                  ? "نماذج تُظهر كيف تتحول الفكرة إلى أثر."
+                  ? "خبرات نعتّز بها"
                   : "Samples of how ideas become lasting output."}
               </h2>
             </div>

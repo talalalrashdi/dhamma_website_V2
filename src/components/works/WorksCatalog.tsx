@@ -8,6 +8,7 @@ import { useState } from "react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Link } from "@/i18n/navigation";
 import { getDisplayImageSrc } from "@/lib/image-utils";
+import { resolveWorkCoverImage } from "@/lib/work-cover-images";
 import {
   type AppLocale,
   localize,
@@ -154,6 +155,7 @@ export function WorksCatalog({
               background:
                 "radial-gradient(circle at 72% 18%, rgba(255,255,255,0.18), transparent 18%), linear-gradient(135deg, #17363d 0%, #455d65 54%, #eacf9b 100%)",
             };
+            const coverImage = resolveWorkCoverImage(work.slug, work.coverImage);
             const workNumber = String(index + 1).padStart(2, "0");
 
             return (
@@ -167,13 +169,13 @@ export function WorksCatalog({
                     className="absolute inset-0"
                     style={{ backgroundImage: artwork.background }}
                   />
-                  {work.coverImage ? (
+                  {coverImage ? (
                     <Image
                       alt={localize(work.title, locale)}
                       className="absolute inset-0 h-full w-full object-cover"
                       fill
                       sizes="(max-width: 768px) 100vw, 40rem"
-                      src={getDisplayImageSrc(work.coverImage)}
+                      src={getDisplayImageSrc(coverImage)}
                       unoptimized
                     />
                   ) : null}
