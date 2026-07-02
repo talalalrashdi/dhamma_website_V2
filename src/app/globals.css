@@ -1,11 +1,3 @@
-@import "@fontsource/ibm-plex-sans-arabic/300.css";
-@import "@fontsource/ibm-plex-sans-arabic/400.css";
-@import "@fontsource/ibm-plex-sans-arabic/500.css";
-@import "@fontsource/ibm-plex-sans-arabic/700.css";
-@import "@fontsource/cormorant-garamond/300.css";
-@import "@fontsource/cormorant-garamond/400.css";
-@import "@fontsource/cormorant-garamond/500.css";
-@import "@fontsource/cormorant-garamond/700.css";
 @import "tailwindcss";
 
 @font-face {
@@ -81,8 +73,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --font-arabic: "DINNextLTArabic", "DIN Next LT Arabic", "IBM Plex Sans Arabic";
-  --font-latin: "Cormorant Garamond";
+  --font-arabic: "DINNextLTArabic", "DIN Next LT Arabic";
   --color-primary: #1e464f;
   --color-primary-soft: #455d65;
   --color-accent: #eacf9b;
@@ -107,7 +98,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-arabic);
-  --font-serif: var(--font-latin);
+  --font-serif: var(--font-arabic);
 }
 
 .dark {
@@ -129,10 +120,6 @@ body {
   font-family: var(--font-arabic), sans-serif;
   min-height: 100vh;
   text-rendering: optimizeLegibility;
-}
-
-html[lang="en"] body {
-  font-family: var(--font-latin), serif;
 }
 
 a {
@@ -197,12 +184,6 @@ a {
   line-height: 0.95;
 }
 
-html[lang="en"] .display-title {
-  font-family: var(--font-latin), serif;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
 .eyebrow {
   color: var(--color-accent-2);
   font-size: 0.8rem;
@@ -239,11 +220,11 @@ html[lang="en"] .display-title {
 }
 
 .logo-marquee {
-  --logo-gap: calc(0.35rem + 2px);
+  --logo-gap: clamp(0.35rem, 0.9vw, 0.8rem);
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  padding-inline: clamp(1rem, 3vw, 2rem);
+  padding-inline: clamp(1.1rem, 3.6vw, 2.8rem);
 }
 
 .logo-marquee-track {
@@ -259,6 +240,24 @@ html[lang="en"] .display-title {
   align-items: center;
   gap: var(--logo-gap);
   padding-inline-end: var(--logo-gap);
+}
+
+.logo-marquee-item {
+  display: inline-flex;
+  width: clamp(4.9rem, 8.1vw, 9.6rem);
+  min-width: clamp(4.9rem, 8.1vw, 9.6rem);
+  justify-content: center;
+  align-items: center;
+  padding-inline: clamp(0.08rem, 0.22vw, 0.18rem);
+}
+
+.logo-marquee-image {
+  width: auto;
+  max-width: 100%;
+  height: clamp(1.35rem, 2.2vw, 2.7rem);
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(255, 255, 255, 0.12));
 }
 
 .logo-marquee:hover .logo-marquee-track {
@@ -547,12 +546,6 @@ html[lang="en"] .display-title {
   letter-spacing: -0.045em;
   line-height: 1.28;
   text-wrap: balance;
-}
-
-html[lang="en"] .about-manifesto-copy {
-  font-family: var(--font-latin), serif;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
 }
 
 @media (min-width: 1024px) {

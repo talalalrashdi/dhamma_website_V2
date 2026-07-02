@@ -73,18 +73,22 @@ export function Hero({
                     };
 
                     return (
-                      <Image
-                        alt=""
-                        aria-hidden="true"
-                        className="h-[79px] w-auto shrink-0 object-contain [filter:brightness(0)_invert(1)_drop-shadow(0_0_10px_rgba(255,255,255,0.12))] md:h-[107px] lg:h-[135px]"
-                        height={dimensions.height}
+                      <span
+                        className="logo-marquee-item"
                         key={`${groupIndex}-${logoPath}-${index}`}
-                        quality={100}
-                        sizes="(max-width: 768px) 240px, (max-width: 1024px) 320px, 420px"
-                        src={getDisplayImageSrc(logoPath)}
-                        unoptimized={shouldBypassImageOptimization(logoPath)}
-                        width={dimensions.width}
-                      />
+                      >
+                        <Image
+                          alt=""
+                          aria-hidden="true"
+                          className="logo-marquee-image"
+                          height={dimensions.height}
+                          quality={100}
+                          sizes="(max-width: 768px) 140px, (max-width: 1024px) 170px, 210px"
+                          src={getDisplayImageSrc(logoPath)}
+                          unoptimized={shouldBypassImageOptimization(logoPath)}
+                          width={dimensions.width}
+                        />
+                      </span>
                     );
                   })}
                 </div>
