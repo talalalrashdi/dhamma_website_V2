@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 import { Link } from "@/i18n/navigation";
 import { type AppLocale } from "@/lib/site-data";
 
@@ -8,6 +9,7 @@ import { ScrollReveal } from "../shared/ScrollReveal";
 
 export function CTABanner({ locale }: { locale: AppLocale }) {
   const t = useTranslations("actions");
+  const { pageVisibility } = useSiteSettings();
 
   return (
     <section className="section pb-8 pt-14">
@@ -26,13 +28,15 @@ export function CTABanner({ locale }: { locale: AppLocale }) {
               </h2>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[var(--color-primary)]"
-                href="/contact"
-              >
-                {t("contactUs")}
-                <ArrowUpRight size={16} />
-              </Link>
+              {pageVisibility.contact ? (
+                <Link
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[var(--color-primary)]"
+                  href="/contact"
+                >
+                  {t("contactUs")}
+                  <ArrowUpRight size={16} />
+                </Link>
+              ) : null}
               <Link
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white"
                 href="/store"

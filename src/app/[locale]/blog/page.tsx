@@ -9,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { getManagedBlogPosts } from "@/lib/cms-server";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale, localize } from "@/lib/site-data";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +45,12 @@ export default async function BlogPage({ params }: BlogPageProps) {
   const { locale } = await params;
 
   if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const siteSettings = await getManagedSiteSettings();
+
+  if (!siteSettings.pageVisibility.blog) {
     notFound();
   }
 

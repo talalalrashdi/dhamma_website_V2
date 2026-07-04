@@ -6,6 +6,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Link } from "@/i18n/navigation";
 import { createMetadata } from "@/lib/metadata";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 import {
   isLocale,
   localize,
@@ -269,6 +270,12 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
     notFound();
   }
 
+  const siteSettings = await getManagedSiteSettings();
+
+  if (!siteSettings.pageVisibility.services) {
+    notFound();
+  }
+
   setRequestLocale(locale);
 
   return (
@@ -306,13 +313,15 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                 <div className="absolute -start-16 bottom-0 h-56 w-56 rounded-full bg-[var(--color-primary)]/6 blur-3xl" />
                 <div className="relative z-10 grid gap-8 lg:grid-cols-[minmax(18rem,0.82fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
                   <div className="order-2 relative lg:order-1 lg:h-[28rem]">
-                    <Link
-                      className="absolute inset-0 z-20 m-auto inline-flex h-14 w-fit items-center gap-2 rounded-full bg-[var(--color-primary)] px-7 text-sm font-semibold !text-white opacity-0 transition duration-300 group-hover/service:translate-y-0 group-hover/service:opacity-100 group-focus-within/service:translate-y-0 group-focus-within/service:opacity-100 translate-y-2 hover:brightness-110 [&_svg]:!text-white"
-                      href="/works"
-                    >
-                      <Eye size={18} />
-                      {locale === "ar" ? "تصفح الأعمال" : "Browse works"}
-                    </Link>
+                    {siteSettings.pageVisibility.works ? (
+                      <Link
+                        className="absolute inset-0 z-20 m-auto inline-flex h-14 w-fit items-center gap-2 rounded-full bg-[var(--color-primary)] px-7 text-sm font-semibold !text-white opacity-0 transition duration-300 group-hover/service:translate-y-0 group-hover/service:opacity-100 group-focus-within/service:translate-y-0 group-focus-within/service:opacity-100 translate-y-2 hover:brightness-110 [&_svg]:!text-white"
+                        href="/works"
+                      >
+                        <Eye size={18} />
+                        {locale === "ar" ? "تصفح الأعمال" : "Browse works"}
+                      </Link>
+                    ) : null}
                     {renderServiceScene(service.slug, locale)}
                   </div>
 

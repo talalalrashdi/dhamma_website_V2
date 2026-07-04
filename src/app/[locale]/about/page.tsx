@@ -19,6 +19,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { getManagedTeamGroups } from "@/lib/cms-server";
 import { createMetadata } from "@/lib/metadata";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 import {
   aboutContent,
   culturePillars,
@@ -46,6 +47,12 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const { locale } = await params;
 
   if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const siteSettings = await getManagedSiteSettings();
+
+  if (!siteSettings.pageVisibility.about) {
     notFound();
   }
 

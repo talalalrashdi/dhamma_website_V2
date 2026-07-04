@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useCartStore } from "@/store/cartStore";
 
@@ -30,6 +31,7 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const t = useTranslations();
+  const { pageVisibility } = useSiteSettings();
   const cartCount = useCartStore((state) => state.items.length);
   const isStorePage = pathname === "/store" || pathname.startsWith("/store/");
   const activeTone: HeaderTone = !isScrolled || isStorePage ? "inverse" : "default";
@@ -84,6 +86,7 @@ export function Header() {
       ) : null}
     </button>
   ) : null;
+  const showContactButton = pageVisibility.contact;
 
   return (
     <>
@@ -226,17 +229,19 @@ export function Header() {
               ) : null}
               <ThemeToggle tone={activeTone} />
             </div>
-            <Link
-              className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold ${
-                activeTone === "inverse"
-                  ? "bg-white text-[var(--color-primary)]"
-                  : "bg-[var(--color-accent)] text-[var(--color-primary)]"
-              }`}
-              href="/contact"
-            >
-              {t("actions.contactUs")}
-              <ArrowUpRight size={16} />
-            </Link>
+            {showContactButton ? (
+              <Link
+                className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold ${
+                  activeTone === "inverse"
+                    ? "bg-white text-[var(--color-primary)]"
+                    : "bg-[var(--color-accent)] text-[var(--color-primary)]"
+                }`}
+                href="/contact"
+              >
+                {t("actions.contactUs")}
+                <ArrowUpRight size={16} />
+              </Link>
+            ) : null}
           </div>
         </div>
       ) : null}

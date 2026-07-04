@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import sharp from "sharp";
+
 import { type AdminUploadFolder } from "@/lib/admin-media";
 
 const maxFileSize = 8 * 1024 * 1024;
@@ -86,14 +88,14 @@ export async function saveAdminUpload({
   }
 
   const fileSlug = sanitizeSegment(slug || folder);
-  const fileName = `${fileSlug}-${Date.now()}-${randomUUID().slice(0, 8)}${extension}`;
   const uploadRootDirectory = getUploadRootDirectory();
   const destinationDirectory = path.join(uploadRootDirectory, folder);
-  const destinationPath = path.join(destinationDirectory, fileName);
 
   await mkdir(destinationDirectory, { recursive: true });
 
   if (extension === ".svg") {
+    const fileName = `${fileSlug}-${Date.now()}-${randomUUID().slice(0, 8)}${extension}`;
+    const destinationPath = path.join(destinationDirectory, fileName);
     const sanitizedMarkup = sanitizeSvgMarkup(await file.text());
 
     if (!/<svg\b[^>]*>/i.test(sanitizedMarkup)) {
@@ -101,9 +103,18 @@ export async function saveAdminUpload({
     }
 
     await writeFile(destinationPath, sanitizedMarkup, "utf8");
-  } else {
-    await writeFile(destinationPath, Buffer.from(await file.arrayBuffer()));
+    return `/uploads/${folder}/${fileName}`;
   }
+
+  const fileName = `${fileSlug}-${Date.now()}-${randomUUID().slice(0, 8)}.webp`;
+  const destinationPath = path.join(destinationDirectory, fileName);
+  const inputBuffer = Buffer.from(await file.arrayBuffer());
+  const outputBuffer = await sharp(inputBuffer)
+    .rotate()
+    .webp({ effort: 4, quality: 84 })
+    .toBuffer();
+
+  await writeFile(destinationPath, outputBuffer);
 
   return `/uploads/${folder}/${fileName}`;
 }

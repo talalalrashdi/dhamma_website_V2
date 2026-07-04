@@ -6,6 +6,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { getManagedWorkCategories, getManagedWorks } from "@/lib/cms-server";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale } from "@/lib/site-data";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,12 @@ export default async function WorksPage({ params }: WorksPageProps) {
   const { locale } = await params;
 
   if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const siteSettings = await getManagedSiteSettings();
+
+  if (!siteSettings.pageVisibility.works) {
     notFound();
   }
 

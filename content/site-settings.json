@@ -1,0 +1,10 @@
+{
+  "pageVisibility": {
+    "about": true,
+    "blog": true,
+    "contact": true,
+    "services": true,
+    "works": true
+  },
+  "showLanguageSwitcher": true
+}

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 import { Link } from "@/i18n/navigation";
 import {
   clientLogoDimensions,
@@ -33,6 +34,7 @@ export function Hero({
   locale: AppLocale;
 }) {
   const t = useTranslations("actions");
+  const { pageVisibility } = useSiteSettings();
   const letters = locale === "ar" ? arabicLetters : latinLetters;
   const logoPaths = clientLogos ?? clientLogoImages;
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -136,19 +138,23 @@ export function Hero({
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:brightness-105"
-              href="/about"
-            >
-              {t("learnMore")}
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/8 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--color-accent)] hover:bg-white/12"
-              href="/works"
-            >
-              {t("viewWorks")}
-            </Link>
+            {pageVisibility.about ? (
+              <Link
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:brightness-105"
+                href="/about"
+              >
+                {t("learnMore")}
+                <ArrowUpRight size={16} />
+              </Link>
+            ) : null}
+            {pageVisibility.works ? (
+              <Link
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/8 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--color-accent)] hover:bg-white/12"
+                href="/works"
+              >
+                {t("viewWorks")}
+              </Link>
+            ) : null}
           </div>
         </ScrollReveal>
       </div>

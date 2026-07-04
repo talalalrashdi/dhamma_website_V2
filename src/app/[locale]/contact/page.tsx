@@ -6,6 +6,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale } from "@/lib/site-data";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 
 interface ContactPageProps {
   params: Promise<{ locale: string }>;
@@ -24,6 +25,12 @@ export default async function ContactPage({ params }: ContactPageProps) {
   const { locale } = await params;
 
   if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const siteSettings = await getManagedSiteSettings();
+
+  if (!siteSettings.pageVisibility.contact) {
     notFound();
   }
 

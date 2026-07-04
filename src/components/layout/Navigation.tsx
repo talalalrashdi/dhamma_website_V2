@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 import { Link, usePathname } from "@/i18n/navigation";
 
 const items = [
@@ -34,6 +35,14 @@ export function Navigation({
 }: NavigationProps) {
   const pathname = usePathname();
   const t = useTranslations("nav");
+  const { pageVisibility } = useSiteSettings();
+  const visibleItems = items.filter((item) => {
+    if (item.key === "home") {
+      return true;
+    }
+
+    return pageVisibility[item.key];
+  });
 
   return (
     <nav
@@ -43,7 +52,7 @@ export function Navigation({
           : "flex flex-col items-stretch gap-1"
       }
     >
-      {items.map((item) => {
+      {visibleItems.map((item) => {
         const isActive =
           item.href === "/"
             ? pathname === item.href

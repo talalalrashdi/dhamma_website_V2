@@ -48,6 +48,11 @@ import {
 import { getAdminRoleLabel } from "@/lib/admin-users";
 import { getDisplayImageSrc } from "@/lib/image-utils";
 import {
+  managedPageKeys,
+  type ManagedPageKey,
+  type ManagedSiteSettings,
+} from "@/lib/site-settings-shared";
+import {
   type AppLocale,
 } from "@/lib/site-data";
 import {
@@ -64,6 +69,7 @@ import {
 type AdminDashboardProps = {
   currentUser: ManagedAdminUser;
   initialContent: ManagedContent;
+  initialSiteSettings: ManagedSiteSettings;
   initialTab?: AdminTab;
   locale: AppLocale;
 };
@@ -218,6 +224,14 @@ function clampIndex(value: number, length: number) {
   return Math.max(0, Math.min(value, length - 1));
 }
 
+const pageVisibilityLabels: Record<ManagedPageKey, string> = {
+  about: "صفحة من نحن",
+  blog: "صفحة المدونة",
+  contact: "صفحة تواصل معنا",
+  services: "صفحة الخدمات",
+  works: "صفحة الأعمال",
+};
+
 function panelClassName(extra = "") {
   return `rounded-[1.9rem] border border-black/5 bg-white p-5 shadow-[0_18px_48px_rgba(15,23,42,0.04)] ${extra}`.trim();
 }
@@ -229,12 +243,17 @@ function softPanelClassName(extra = "") {
 export function AdminDashboard({
   currentUser,
   initialContent,
+  initialSiteSettings,
   initialTab,
   locale,
 }: AdminDashboardProps) {
   const router = useRouter();
   const initialSnapshot = useRef(structuredClone(initialContent));
+  const initialSiteSettingsSnapshot = useRef(structuredClone(initialSiteSettings));
   const [content, setContent] = useState(() => structuredClone(initialContent));
+  const [siteSettings, setSiteSettings] = useState(() =>
+    structuredClone(initialSiteSettings),
+  );
   const [activeTab, setActiveTab] = useState<AdminTab>(initialTab ?? "works");
   const [selectedWorkIndex, setSelectedWorkIndex] = useState(0);
   const [selectedTestimonialIndex, setSelectedTestimonialIndex] = useState(0);
@@ -278,8 +297,12 @@ export function AdminDashboard({
   const clientLogosInputRef = useRef<HTMLInputElement | null>(null);
 
   const hasChanges = useMemo(() => {
-    return JSON.stringify(content) !== JSON.stringify(initialSnapshot.current);
-  }, [content]);
+    return (
+      JSON.stringify(content) !== JSON.stringify(initialSnapshot.current) ||
+      JSON.stringify(siteSettings) !==
+        JSON.stringify(initialSiteSettingsSnapshot.current)
+    );
+  }, [content, siteSettings]);
 
   const teamMembersCount = useMemo(
     () => content.teamGroups.reduce((total, group) => total + group.members.length, 0),
@@ -389,6 +412,14 @@ export function AdminDashboard({
     });
   };
 
+  const updateSiteSettings = (recipe: (draft: ManagedSiteSettings) => void) => {
+    setSiteSettings((current) => {
+      const next = structuredClone(current);
+      recipe(next);
+      return next;
+    });
+  };
+
   const showStatus = (message: string, tone: StatusTone) => {
     setStatusMessage(message);
     setStatusTone(tone);
@@ -398,26 +429,52 @@ export function AdminDashboard({
     startSaving(async () => {
       showStatus("", "success");
 
-      const response = await fetch("/api/admin/content", {
-        body: JSON.stringify(content),
-        headers: {
-          "Content-Type": "application/json",
-        },
-        method: "PUT",
-      });
+      const [contentResponse, siteSettingsResponse] = await Promise.all([
+        fetch("/api/admin/content", {
+          body: JSON.stringify(content),
+          headers: {
+            "Content-Type": "application/json",
+          },
+          method: "PUT",
+        }),
+        fetch("/api/admin/site-settings", {
+          body: JSON.stringify(siteSettings),
+          headers: {
+            "Content-Type": "application/json",
+          },
+          method: "PUT",
+        }),
+      ]);
 
-      const payload = (await response.json().catch(() => null)) as
+      const contentPayload = (await contentResponse.json().catch(() => null)) as
         | { content?: ManagedContent; message?: string }
         | null;
+      const siteSettingsPayload = (await siteSettingsResponse
+        .json()
+        .catch(() => null)) as
+        | { message?: string; settings?: ManagedSiteSettings }
+        | null;
 
-      if (!response.ok || !payload?.content) {
-        showStatus(payload?.message ?? "تعذر حفظ التغييرات.", "error");
+      if (!contentResponse.ok || !contentPayload?.content) {
+        showStatus(contentPayload?.message ?? "تعذر حفظ المحتوى.", "error");
         return;
       }
 
-      initialSnapshot.current = structuredClone(payload.content);
-      setContent(payload.content);
-      showStatus("تم حفظ المحتوى بنجاح.", "success");
+      if (!siteSettingsResponse.ok || !siteSettingsPayload?.settings) {
+        showStatus(
+          siteSettingsPayload?.message ?? "تعذر حفظ إعدادات الظهور.",
+          "error",
+        );
+        return;
+      }
+
+      initialSnapshot.current = structuredClone(contentPayload.content);
+      initialSiteSettingsSnapshot.current = structuredClone(
+        siteSettingsPayload.settings,
+      );
+      setContent(contentPayload.content);
+      setSiteSettings(siteSettingsPayload.settings);
+      showStatus("تم حفظ المحتوى والإعدادات بنجاح.", "success");
       router.refresh();
     });
   };
@@ -431,11 +488,13 @@ export function AdminDashboard({
   };
 
   const resetChanges = () => {
-    const snapshot = structuredClone(initialSnapshot.current);
-    setContent(snapshot);
+    const contentSnapshot = structuredClone(initialSnapshot.current);
+    const settingsSnapshot = structuredClone(initialSiteSettingsSnapshot.current);
+    setContent(contentSnapshot);
+    setSiteSettings(settingsSnapshot);
     setSelectedWorkIndex(0);
     setSelectedTestimonialIndex(0);
-    setActiveTeamGroupKey(snapshot.teamGroups[0]?.key ?? "leadership");
+    setActiveTeamGroupKey(contentSnapshot.teamGroups[0]?.key ?? "leadership");
     setSelectedTeamMemberIndex(0);
     showStatus("تم التراجع عن التعديلات غير المحفوظة.", "success");
   };
@@ -913,6 +972,96 @@ export function AdminDashboard({
                 </div>
               ) : null}
 
+              <div className={panelClassName("mb-6 px-5 py-5 md:px-6")} dir="rtl">
+                <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                  <div className="max-w-2xl">
+                    <p className="text-lg font-black text-[#20242c]">
+                      إعدادات الظهور في الموقع
+                    </p>
+                    <p className="mt-2 text-sm leading-7 text-[var(--color-text-muted)]">
+                      من هنا يمكنك إخفاء الصفحات الرئيسية من الواجهة وإيقاف زر تغيير
+                      اللغة عند الحاجة. التغييرات لا تُنشر إلا بعد الضغط على حفظ.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                    {managedPageKeys.map((pageKey) => {
+                      const isVisible = siteSettings.pageVisibility[pageKey];
+
+                      return (
+                        <button
+                          className={`flex min-w-[13rem] items-center justify-between rounded-[1.35rem] border px-4 py-3 text-right transition ${
+                            isVisible
+                              ? "border-[var(--color-primary)]/16 bg-[var(--color-primary)]/6"
+                              : "border-black/6 bg-[#fcfcfd]"
+                          }`}
+                          key={pageKey}
+                          onClick={() =>
+                            updateSiteSettings((draft) => {
+                              draft.pageVisibility[pageKey] =
+                                !draft.pageVisibility[pageKey];
+                            })
+                          }
+                          type="button"
+                        >
+                          <div>
+                            <p className="text-sm font-bold text-[#20242c]">
+                              {pageVisibilityLabels[pageKey]}
+                            </p>
+                            <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                              {isVisible ? "ظاهرة الآن" : "مخفية الآن"}
+                            </p>
+                          </div>
+                          <span
+                            className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${
+                              isVisible
+                                ? "bg-[var(--color-primary)] text-white"
+                                : "bg-[#eef1f5] text-[#636b77]"
+                            }`}
+                          >
+                            {isVisible ? "ON" : "OFF"}
+                          </span>
+                        </button>
+                      );
+                    })}
+
+                    <button
+                      className={`flex min-w-[13rem] items-center justify-between rounded-[1.35rem] border px-4 py-3 text-right transition ${
+                        siteSettings.showLanguageSwitcher
+                          ? "border-[var(--color-primary)]/16 bg-[var(--color-primary)]/6"
+                          : "border-black/6 bg-[#fcfcfd]"
+                      }`}
+                      onClick={() =>
+                        updateSiteSettings((draft) => {
+                          draft.showLanguageSwitcher = !draft.showLanguageSwitcher;
+                        })
+                      }
+                      type="button"
+                    >
+                      <div>
+                        <p className="text-sm font-bold text-[#20242c]">
+                          زر تغيير اللغة
+                        </p>
+                        <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                          {siteSettings.showLanguageSwitcher
+                            ? "ظاهر حاليًا في الموقع"
+                            : "مخفي حاليًا من الموقع"}
+                        </p>
+                      </div>
+                      <span
+                        className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${
+                          siteSettings.showLanguageSwitcher
+                            ? "bg-[var(--color-primary)] text-white"
+                            : "bg-[#eef1f5] text-[#636b77]"
+                        }`}
+                      >
+                        {siteSettings.showLanguageSwitcher ? "ON" : "OFF"}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
         {activeTab === "works" ? (
           <div className="mt-6 grid gap-6 md:grid-cols-12">
             <div className={`${panelClassName()} md:col-span-3`}>
@@ -1093,8 +1242,9 @@ export function AdminDashboard({
                                 رفع صورة من الجهاز
                               </p>
                               <p className="text-xs leading-6 text-[var(--color-text-muted)]">
-                                يدعم {adminSupportedImageFormatsLabel} حتى 8MB. سيُحفظ مسار
-                                الصورة مع العمل عند الضغط على حفظ.
+                                يدعم {adminSupportedImageFormatsLabel} حتى 8MB. سيتم تحويل
+                                الصورة تلقائيًا إلى WebP ثم حفظ مسارها مع العمل عند الضغط
+                                على حفظ.
                               </p>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
@@ -1170,8 +1320,8 @@ export function AdminDashboard({
                           <div className="space-y-1">
                             <p className="text-sm font-semibold">معرض صور العمل</p>
                             <p className="text-xs leading-6 text-[var(--color-text-muted)]">
-                              يمكنك رفع عدة صور دفعة واحدة، وسيتم عرضها داخل صفحة
-                              المشروع بتنسيق بصري مباشر.
+                              يمكنك رفع عدة صور دفعة واحدة، وسيتم تحويلها تلقائيًا إلى
+                              WebP ثم عرضها داخل صفحة المشروع بتنسيق بصري مباشر.
                             </p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">

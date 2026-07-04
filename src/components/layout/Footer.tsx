@@ -81,8 +81,8 @@ export function Footer() {
 
       <div className="relative z-10 w-full px-5 py-10 sm:px-6 md:px-8 md:py-12 lg:px-10 lg:py-14">
         <section className="relative py-2">
-          <div className="relative flex flex-col gap-7 md:flex-row md:items-start md:justify-between">
-            <div className="order-1 mx-auto flex max-w-[21rem] flex-col items-center text-center md:order-1 md:mx-0 md:max-w-[30rem] md:items-start md:text-left">
+          <div className="relative flex flex-col gap-7 md:flex-row-reverse md:items-start md:justify-between">
+            <div className="order-1 mx-auto flex max-w-[21rem] flex-col items-center text-center md:order-1 md:mx-0 md:max-w-[30rem] md:items-end md:text-right">
               <Image
                 alt={locale === "ar" ? "شعار ضمة" : "Dhamma logo"}
                 className="h-16 w-auto max-w-[10.5rem] sm:h-[4.4rem] sm:max-w-[11rem] md:h-20 md:max-w-none"
@@ -100,10 +100,10 @@ export function Footer() {
             </div>
 
             <div
-              className="order-2 w-full px-2 py-1 text-center md:order-2 md:min-w-[18rem] md:px-0 md:py-0 md:text-right"
+              className="order-2 w-full px-2 py-1 text-center md:order-2 md:min-w-[18rem] md:px-0 md:py-0 md:text-left"
               dir="rtl"
             >
-              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[var(--color-accent)] md:text-right">
+              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[var(--color-accent)] md:text-left">
                 {locale === "ar" ? "تواصل" : "Contact"}
               </h3>
               <div className="mt-4 space-y-3 md:mt-3">
@@ -159,8 +159,8 @@ export function Footer() {
           </div>
         </section>
 
-        <div className="mt-7 flex flex-col gap-4 border-t border-white/10 px-1 pt-5 text-sm text-white/58 md:flex-row md:items-center md:justify-between md:px-0">
-          <p className="leading-7 text-center md:text-start">
+        <div className="mt-7 flex flex-col gap-4 border-t border-white/10 px-1 pt-5 text-sm text-white/58 md:flex-row-reverse md:items-center md:justify-between md:px-0">
+          <p className="leading-7 text-center md:text-right">
             © {year} {locale === "ar" ? "ضمة" : "Dhamma"}. {t("footer.rights")}
           </p>
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:justify-between md:gap-4">

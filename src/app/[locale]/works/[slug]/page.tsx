@@ -13,6 +13,7 @@ import {
   isLocale,
   localize,
 } from "@/lib/site-data";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -41,6 +42,12 @@ export default async function WorkDetailsPage({
   const { locale, slug } = await params;
 
   if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const siteSettings = await getManagedSiteSettings();
+
+  if (!siteSettings.pageVisibility.works) {
     notFound();
   }
 

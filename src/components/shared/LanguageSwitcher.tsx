@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 
 import { Link, usePathname } from "@/i18n/navigation";
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 import { type AppLocale } from "@/lib/site-data";
 
 type LanguageSwitcherProps = {
@@ -18,6 +19,11 @@ export function LanguageSwitcher({
   const pathname = usePathname();
   const t = useTranslations("language");
   const nextLocale = locale === "ar" ? "en" : "ar";
+  const { showLanguageSwitcher } = useSiteSettings();
+
+  if (!showLanguageSwitcher) {
+    return null;
+  }
 
   const toneClass =
     tone === "footer"

@@ -10,6 +10,7 @@ import { getManagedContent } from "@/lib/cms-server";
 import { getLocalePath } from "@/lib/locale-path";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale } from "@/lib/site-data";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +45,10 @@ export default async function AdminPage({
     redirect(getLocalePath(locale, "/admin/login"));
   }
 
-  const content = await getManagedContent();
+  const [content, siteSettings] = await Promise.all([
+    getManagedContent(),
+    getManagedSiteSettings(),
+  ]);
   const currentUser = await getAuthenticatedAdminUser();
   const initialTab =
     resolvedSearchParams?.tab === "works" ||
@@ -59,6 +63,7 @@ export default async function AdminPage({
     <AdminDashboard
       currentUser={currentUser ?? content.users[0]!}
       initialContent={content}
+      initialSiteSettings={siteSettings}
       initialTab={initialTab}
       locale={locale}
     />

@@ -7,6 +7,7 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Link } from "@/i18n/navigation";
 import { getManagedWorks } from "@/lib/cms-server";
 import { createMetadata } from "@/lib/metadata";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 import {
   getServiceBySlug,
   isLocale,
@@ -43,6 +44,12 @@ export default async function ServiceDetailsPage({
   const { locale, slug } = await params;
 
   if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const siteSettings = await getManagedSiteSettings();
+
+  if (!siteSettings.pageVisibility.services) {
     notFound();
   }
 
@@ -108,43 +115,47 @@ export default async function ServiceDetailsPage({
                   : "Outputs that teams can actually apply and evolve internally."}
               </li>
             </ul>
-            <Link
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-2)]"
-              href="/contact"
-            >
-              {locale === "ar" ? "اطلب عرضًا" : "Request a proposal"}
-              <ArrowUpRight size={16} />
-            </Link>
+            {siteSettings.pageVisibility.contact ? (
+              <Link
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-2)]"
+                href="/contact"
+              >
+                {locale === "ar" ? "اطلب عرضًا" : "Request a proposal"}
+                <ArrowUpRight size={16} />
+              </Link>
+            ) : null}
           </ScrollReveal>
         </div>
 
-        <section className="mt-12">
-          <ScrollReveal>
-            <p className="eyebrow">
-              {locale === "ar" ? "أعمال مرتبطة" : "Related work"}
-            </p>
-          </ScrollReveal>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {relatedWorks.map((work, index) => (
-              <ScrollReveal
-                className="glass-card rounded-[2rem] p-6"
-                delay={index * 0.08}
-                key={work.slug}
-              >
-                <h2 className="text-2xl font-black">{localize(work.title, locale)}</h2>
-                <p className="muted mt-3">{localize(work.client, locale)}</p>
-                <p className="mt-4 leading-8">{localize(work.excerpt, locale)}</p>
-                <Link
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-2)]"
-                  href={`/works/${work.slug}`}
+        {siteSettings.pageVisibility.works ? (
+          <section className="mt-12">
+            <ScrollReveal>
+              <p className="eyebrow">
+                {locale === "ar" ? "أعمال مرتبطة" : "Related work"}
+              </p>
+            </ScrollReveal>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {relatedWorks.map((work, index) => (
+                <ScrollReveal
+                  className="glass-card rounded-[2rem] p-6"
+                  delay={index * 0.08}
+                  key={work.slug}
                 >
-                  {locale === "ar" ? "عرض المشروع" : "View project"}
-                  <ArrowUpRight size={16} />
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
-        </section>
+                  <h2 className="text-2xl font-black">{localize(work.title, locale)}</h2>
+                  <p className="muted mt-3">{localize(work.client, locale)}</p>
+                  <p className="mt-4 leading-8">{localize(work.excerpt, locale)}</p>
+                  <Link
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-2)]"
+                    href={`/works/${work.slug}`}
+                  >
+                    {locale === "ar" ? "عرض المشروع" : "View project"}
+                    <ArrowUpRight size={16} />
+                  </Link>
+                </ScrollReveal>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
     </>
   );

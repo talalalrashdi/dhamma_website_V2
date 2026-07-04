@@ -792,8 +792,11 @@
         "ar": "بوابة عماننا الإلكترونية",
         "en": "Omanuna Portal"
       },
-      "coverImage": "",
-      "gallery": [],
+      "coverImage": "/uploads/works/omanuna-voice-system-1783188487743-e4b2295a.png",
+      "gallery": [
+        "/uploads/works/omanuna-voice-system-1783188496610-49bb2461.png",
+        "/uploads/works/omanuna-voice-system-1783188496628-4deb8d00.png"
+      ],
       "deliverables": {
         "ar": [
           "دليل نبرة العلامة",

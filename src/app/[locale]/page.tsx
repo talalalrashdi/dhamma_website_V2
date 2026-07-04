@@ -13,6 +13,7 @@ import {
 } from "@/lib/cms-server";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale } from "@/lib/site-data";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -42,18 +43,24 @@ export default async function HomePage({ params }: HomePageProps) {
     managedTestimonials,
     managedStoreProducts,
     managedClientLogos,
+    siteSettings,
   ] = await Promise.all([
     getManagedWorks(),
     getManagedTestimonials(),
     getManagedStoreProducts(),
     getManagedClientLogos(),
+    getManagedSiteSettings(),
   ]);
 
   return (
     <>
       <Hero clientLogos={managedClientLogos} locale={locale} />
-      <WorksPreview locale={locale} workItems={managedWorks} />
-      <ServicesPreview locale={locale} products={managedStoreProducts} />
+      {siteSettings.pageVisibility.works ? (
+        <WorksPreview locale={locale} workItems={managedWorks} />
+      ) : null}
+      {siteSettings.pageVisibility.services ? (
+        <ServicesPreview locale={locale} products={managedStoreProducts} />
+      ) : null}
       <Testimonials items={managedTestimonials} locale={locale} />
     </>
   );

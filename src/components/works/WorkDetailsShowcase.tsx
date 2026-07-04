@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { WorkProjectGallery } from "@/components/works/WorkProjectGallery";
 import { getDisplayImageSrc } from "@/lib/image-utils";
 import { resolveWorkCoverImage } from "@/lib/work-cover-images";
 import { type AppLocale, localize } from "@/lib/site-data";
@@ -94,6 +95,13 @@ export function WorkDetailsShowcase({
   const deliverables = localize(work.deliverables, locale);
   const coverImage = resolveWorkCoverImage(work.slug, work.coverImage);
   const services = serviceLabel ? [serviceLabel] : [work.category];
+  const galleryImages = Array.from(
+    new Set(
+      (work.gallery.length > 0 ? work.gallery : coverImage ? [coverImage] : []).filter(
+        Boolean,
+      ),
+    ),
+  );
 
   return (
     <section className="section py-10 md:py-14">
@@ -129,7 +137,7 @@ export function WorkDetailsShowcase({
           </div>
         </ScrollReveal>
 
-        <div className="grid gap-4 p-6 md:p-8 lg:grid-cols-2">
+        <div className="grid gap-4 p-6 md:p-8 lg:grid-cols-3">
           <ScrollReveal>
             <DetailCard label={locale === "ar" ? "اسم المشروع" : "Project name"}>
               <h3 className="text-2xl font-black text-[var(--color-primary)] dark:text-white">
@@ -146,18 +154,7 @@ export function WorkDetailsShowcase({
             </DetailCard>
           </ScrollReveal>
 
-          <ScrollReveal className="lg:col-span-2" delay={0.08}>
-            <DetailCard
-              className="h-full"
-              label={locale === "ar" ? "نبذة عن المشروع" : "Project overview"}
-            >
-              <p className="text-sm leading-8 text-[var(--color-text)] dark:text-white/80 md:text-[1.02rem]">
-                {summary}
-              </p>
-            </DetailCard>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.12}>
+          <ScrollReveal delay={0.08}>
             <DetailCard label={locale === "ar" ? "الخدمات" : "Services"}>
               <div className="flex flex-wrap gap-2.5">
                 {services.map((item) => (
@@ -172,7 +169,18 @@ export function WorkDetailsShowcase({
             </DetailCard>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.16}>
+          <ScrollReveal className="lg:col-span-3" delay={0.12}>
+            <DetailCard
+              className="h-full"
+              label={locale === "ar" ? "نبذة عن المشروع" : "Project overview"}
+            >
+              <p className="text-sm leading-8 text-[var(--color-text)] dark:text-white/80 md:text-[1.02rem]">
+                {summary}
+              </p>
+            </DetailCard>
+          </ScrollReveal>
+
+          <ScrollReveal className="lg:col-span-3" delay={0.16}>
             <DetailCard label={locale === "ar" ? "المخرجات" : "Deliverables"}>
               <ul className="space-y-3">
                 {deliverables.map((item) => (
@@ -186,6 +194,23 @@ export function WorkDetailsShowcase({
               </ul>
             </DetailCard>
           </ScrollReveal>
+
+          {galleryImages.length > 0 ? (
+            <ScrollReveal className="lg:col-span-3" delay={0.2}>
+              <DetailCard
+                className="h-full"
+                label={locale === "ar" ? "معرض الصور" : "Project gallery"}
+              >
+                <div className="grid gap-4 md:grid-cols-2">
+                  <WorkProjectGallery
+                    images={galleryImages}
+                    locale={locale}
+                    title={title}
+                  />
+                </div>
+              </DetailCard>
+            </ScrollReveal>
+          ) : null}
         </div>
       </div>
     </section>

@@ -4,10 +4,12 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { AppShell } from "@/components/layout/AppShell";
+import { SiteSettingsProvider } from "@/components/providers/SiteSettingsProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { createMetadata } from "@/lib/metadata";
 import { getDirection, isLocale, locales } from "@/lib/site-data";
+import { getManagedSiteSettings } from "@/lib/site-settings";
 
 import "../globals.css";
 
@@ -40,6 +42,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const siteSettings = await getManagedSiteSettings();
 
   return (
     <html
@@ -49,11 +52,13 @@ export default async function LocaleLayout({
     >
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider>
-            <SmoothScrollProvider>
-              <AppShell>{children}</AppShell>
-            </SmoothScrollProvider>
-          </ThemeProvider>
+          <SiteSettingsProvider settings={siteSettings}>
+            <ThemeProvider>
+              <SmoothScrollProvider>
+                <AppShell>{children}</AppShell>
+              </SmoothScrollProvider>
+            </ThemeProvider>
+          </SiteSettingsProvider>
         </NextIntlClientProvider>
       </body>
     </html>
