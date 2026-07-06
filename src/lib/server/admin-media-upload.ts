@@ -6,7 +6,7 @@ import sharp from "sharp";
 
 import { type AdminUploadFolder } from "@/lib/admin-media";
 
-const maxFileSize = 8 * 1024 * 1024;
+const maxFileSize = 20 * 1024 * 1024;
 
 const allowedMimeTypes = new Map<string, string>([
   ["image/jpeg", ".jpg"],
@@ -84,7 +84,7 @@ export async function saveAdminUpload({
   }
 
   if (file.size > maxFileSize) {
-    throw new Error("حجم الصورة كبير جدًا. الحد الأقصى هو 8MB.");
+    throw new Error("حجم الصورة كبير جدًا. الحد الأقصى هو 20MB.");
   }
 
   const fileSlug = sanitizeSegment(slug || folder);

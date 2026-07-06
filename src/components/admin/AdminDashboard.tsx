@@ -1242,7 +1242,7 @@ export function AdminDashboard({
                                 رفع صورة من الجهاز
                               </p>
                               <p className="text-xs leading-6 text-[var(--color-text-muted)]">
-                                يدعم {adminSupportedImageFormatsLabel} حتى 8MB. سيتم تحويل
+                                يدعم {adminSupportedImageFormatsLabel} حتى 20MB. سيتم تحويل
                                 الصورة تلقائيًا إلى WebP ثم حفظ مسارها مع العمل عند الضغط
                                 على حفظ.
                               </p>
