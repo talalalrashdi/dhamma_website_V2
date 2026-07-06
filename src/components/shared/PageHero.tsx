@@ -208,7 +208,13 @@ export function PageHero({
           ) : null}
 
           {eyebrow ? (
-            <p className={`${breadcrumb.length > 0 ? "mt-6" : ""} text-sm font-bold tracking-[0.2em] text-[var(--color-accent)] uppercase`}>
+            <p
+              className={`${breadcrumb.length > 0 ? "mt-6" : ""} text-sm font-bold text-[var(--color-accent)] ${
+                /[\u0600-\u06FF]/.test(eyebrow)
+                  ? "tracking-normal"
+                  : "uppercase tracking-[0.2em]"
+              }`}
+            >
               {eyebrow}
             </p>
           ) : null}

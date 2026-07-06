@@ -133,6 +133,11 @@ body {
   font-family: var(--font-arabic), sans-serif;
   min-height: 100vh;
   text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: weight style;
 }
 
 a {
@@ -203,6 +208,25 @@ a {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+html[lang="ar"] body {
+  text-rendering: geometricPrecision;
+}
+
+html[lang="ar"] :where(h1, h2, h3, h4, h5, h6, p, span, a, li, label, small, strong, summary) {
+  font-kerning: normal;
+  word-spacing: normal;
+}
+
+html[lang="ar"] .display-title {
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+html[lang="ar"] .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .accent-ring {

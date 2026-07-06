@@ -184,7 +184,13 @@ export function ServicesPreview({
                                 />
 
                                 <div className="absolute start-4 top-4 z-10 flex max-w-[72%] items-center gap-2 md:start-6 md:top-6">
-                                  <span className="rounded-full border border-white/18 bg-white/8 px-2.5 py-1 text-[0.62rem] font-semibold tracking-[0.16em] text-white/88 uppercase backdrop-blur-sm md:px-3 md:text-[0.68rem] md:tracking-[0.18em]">
+                                  <span
+                                    className={`rounded-full border border-white/18 bg-white/8 px-2.5 py-1 text-[0.62rem] text-white/88 backdrop-blur-sm md:px-3 md:text-[0.68rem] ${
+                                      locale === "ar"
+                                        ? "font-bold tracking-normal"
+                                        : "font-semibold uppercase tracking-[0.16em] md:tracking-[0.18em]"
+                                    }`}
+                                  >
                                     {locale === "ar" ? "خدمة" : "Service"}
                                   </span>
                                 </div>
@@ -234,7 +240,13 @@ export function ServicesPreview({
                                   }`}
                                 >
                                   <div className="w-full rounded-[1.5rem] bg-black/16 p-5 backdrop-blur-md">
-                                    <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-white/66 uppercase">
+                                    <p
+                                      className={`text-[0.72rem] text-white/66 ${
+                                        locale === "ar"
+                                          ? "font-bold tracking-normal"
+                                          : "font-semibold uppercase tracking-[0.18em]"
+                                      }`}
+                                    >
                                       {locale === "ar" ? "الخدمة" : "Service"}
                                     </p>
                                     <h3 className="mt-3 text-2xl font-black md:text-[2.2rem]">
@@ -328,7 +340,7 @@ export function ServicesPreview({
                         </div>
 
                         <Link
-                          className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:brightness-95"
+                          className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:brightness-95"
                           href="/store"
                         >
                           {t("actions.visitStore")}

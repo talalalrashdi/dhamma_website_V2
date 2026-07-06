@@ -327,7 +327,11 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
 
                   <div className="order-1 lg:order-2" dir={locale === "ar" ? "rtl" : "ltr"}>
                     <div
-                      className="w-fit rounded-full border px-3 py-1 text-[0.72rem] font-semibold tracking-[0.18em] uppercase backdrop-blur-sm dark:border-white/10 dark:bg-white/8 dark:text-white/78"
+                      className={`w-fit rounded-full border px-3 py-1 text-[0.72rem] backdrop-blur-sm dark:border-white/10 dark:bg-white/8 dark:text-white/78 ${
+                        locale === "ar"
+                          ? "font-bold tracking-normal"
+                          : "font-semibold uppercase tracking-[0.18em]"
+                      }`}
                       style={{
                         borderColor: serviceCardVisuals[service.slug]?.badge.border,
                         backgroundColor: serviceCardVisuals[service.slug]?.badge.background,
@@ -365,7 +369,13 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                       </summary>
 
                       <div className="mt-4 overflow-hidden rounded-[1.35rem] border border-[var(--color-border)]/70 bg-white/72 px-5 py-5 backdrop-blur-md md:px-6 md:py-6 dark:border-[var(--color-border)]/70 dark:bg-[rgba(255,255,255,0.72)]">
-                        <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-[var(--color-text-muted)] uppercase dark:text-[rgba(23,54,61,0.66)]">
+                        <p
+                          className={`text-[0.72rem] text-[var(--color-text-muted)] dark:text-[rgba(23,54,61,0.66)] ${
+                            locale === "ar"
+                              ? "font-bold tracking-normal"
+                              : "font-semibold uppercase tracking-[0.18em]"
+                          }`}
+                        >
                           {locale === "ar" ? "تشمل الخدمة" : "Service scope"}
                         </p>
                         <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">

@@ -67,15 +67,27 @@ const defaultVisual = {
 type DetailCardProps = {
   children: ReactNode;
   className?: string;
+  isArabic?: boolean;
   label: string;
 };
 
-function DetailCard({ children, className = "", label }: DetailCardProps) {
+function DetailCard({
+  children,
+  className = "",
+  isArabic = false,
+  label,
+}: DetailCardProps) {
   return (
     <div
       className={`rounded-[1.7rem] border border-[var(--color-border)]/70 bg-white/78 p-5 shadow-[0_18px_44px_rgba(30,70,79,0.06)] dark:border-white/10 dark:bg-white/[0.05] ${className}`.trim()}
     >
-      <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-[var(--color-accent-2)] uppercase">
+      <p
+        className={`text-[0.72rem] text-[var(--color-accent-2)] ${
+          isArabic
+            ? "font-bold tracking-normal"
+            : "font-semibold uppercase tracking-[0.18em]"
+        }`}
+      >
         {label}
       </p>
       <div className="mt-4">{children}</div>
@@ -139,7 +151,10 @@ export function WorkDetailsShowcase({
 
         <div className="grid gap-4 p-6 md:p-8 lg:grid-cols-3">
           <ScrollReveal>
-            <DetailCard label={locale === "ar" ? "اسم المشروع" : "Project name"}>
+            <DetailCard
+              isArabic={locale === "ar"}
+              label={locale === "ar" ? "اسم المشروع" : "Project name"}
+            >
               <h3 className="text-2xl font-black text-[var(--color-primary)] dark:text-white">
                 {title}
               </h3>
@@ -147,7 +162,10 @@ export function WorkDetailsShowcase({
           </ScrollReveal>
 
           <ScrollReveal delay={0.04}>
-            <DetailCard label={locale === "ar" ? "الجهة" : "Client"}>
+            <DetailCard
+              isArabic={locale === "ar"}
+              label={locale === "ar" ? "الجهة" : "Client"}
+            >
               <p className="text-lg font-bold text-[var(--color-text)] dark:text-white/88">
                 {client}
               </p>
@@ -155,7 +173,10 @@ export function WorkDetailsShowcase({
           </ScrollReveal>
 
           <ScrollReveal delay={0.08}>
-            <DetailCard label={locale === "ar" ? "الخدمات" : "Services"}>
+            <DetailCard
+              isArabic={locale === "ar"}
+              label={locale === "ar" ? "الخدمات" : "Services"}
+            >
               <div className="flex flex-wrap gap-2.5">
                 {services.map((item) => (
                   <span
@@ -172,6 +193,7 @@ export function WorkDetailsShowcase({
           <ScrollReveal className="lg:col-span-3" delay={0.12}>
             <DetailCard
               className="h-full"
+              isArabic={locale === "ar"}
               label={locale === "ar" ? "نبذة عن المشروع" : "Project overview"}
             >
               <p className="text-sm leading-8 text-[var(--color-text)] dark:text-white/80 md:text-[1.02rem]">
@@ -181,7 +203,10 @@ export function WorkDetailsShowcase({
           </ScrollReveal>
 
           <ScrollReveal className="lg:col-span-3" delay={0.16}>
-            <DetailCard label={locale === "ar" ? "المخرجات" : "Deliverables"}>
+            <DetailCard
+              isArabic={locale === "ar"}
+              label={locale === "ar" ? "المخرجات" : "Deliverables"}
+            >
               <ul className="space-y-3">
                 {deliverables.map((item) => (
                   <li
@@ -199,6 +224,7 @@ export function WorkDetailsShowcase({
             <ScrollReveal className="lg:col-span-3" delay={0.2}>
               <DetailCard
                 className="h-full"
+                isArabic={locale === "ar"}
                 label={locale === "ar" ? "معرض الصور" : "Project gallery"}
               >
                 <div className="grid gap-4 md:grid-cols-2">
