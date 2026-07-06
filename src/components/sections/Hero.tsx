@@ -127,7 +127,11 @@ export function Hero({
 
       <div className="section relative z-10 w-full pb-16 pt-44 md:pb-20 md:pt-48 lg:pt-52">
         <ScrollReveal className="relative max-w-4xl">
-          <p className="text-sm font-bold tracking-[0.2em] text-[var(--color-accent)] uppercase">
+          <p
+            className={`text-sm font-bold text-[var(--color-accent)] ${
+              locale === "ar" ? "tracking-normal" : "uppercase tracking-[0.2em]"
+            }`}
+          >
             {localize(heroCopy.eyebrow, locale)}
           </p>
           <h1 className="display-title mt-5 max-w-4xl text-5xl font-black text-white md:text-7xl lg:text-[6.2rem]">

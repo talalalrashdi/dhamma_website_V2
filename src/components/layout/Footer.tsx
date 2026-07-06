@@ -103,7 +103,11 @@ export function Footer() {
               className="order-2 mx-auto px-2 py-1 text-center md:order-2 md:min-w-[18rem] md:px-0 md:py-0 md:text-left"
               dir="rtl"
             >
-              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[var(--color-accent)] md:text-right">
+              <h3
+                className={`text-sm font-black text-[var(--color-accent)] md:text-right ${
+                  locale === "ar" ? "tracking-normal" : "uppercase tracking-[0.2em]"
+                }`}
+              >
                 {locale === "ar" ? "تواصل معنا" : "Contact"}
               </h3>
               <div className="mt-4 space-y-3 md:mt-3">

@@ -276,7 +276,13 @@ export function Testimonials({
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold tracking-[0.16em] text-[var(--color-accent-2)] uppercase">
+                <p
+                  className={`text-sm text-[var(--color-accent-2)] ${
+                    locale === "ar"
+                      ? "font-bold tracking-normal"
+                      : "font-semibold uppercase tracking-[0.16em]"
+                  }`}
+                >
                   {locale === "ar" ? "شهادة" : "Testimonial"}
                 </p>
                 <Quote className="mt-4 text-[var(--color-primary)]/75" size={34} />

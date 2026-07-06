@@ -103,8 +103,8 @@ export function WorksCatalog({
   return (
     <div className="section py-10 md:py-14">
       <ScrollReveal>
-        <div className="overflow-hidden">
-          <div className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full border border-[var(--color-border)] bg-white/72 p-1.5 shadow-[0_14px_36px_rgba(30,70,79,0.06)] backdrop-blur-xl dark:border-white/10 dark:bg-white/8">
+        <div className="-mx-1 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="inline-flex min-w-max flex-nowrap items-center gap-1 rounded-full border border-[var(--color-border)] bg-white/72 p-1.5 shadow-[0_14px_36px_rgba(30,70,79,0.06)] backdrop-blur-xl dark:border-white/10 dark:bg-white/8 md:max-w-full md:min-w-0 md:flex-wrap">
             {filters.map((filter) => {
               const isActive = activeCategory === filter.slug;
               const Icon = categoryIcons[filter.slug] ?? Shapes;
@@ -112,7 +112,7 @@ export function WorksCatalog({
               return (
                 <button
                   aria-pressed={isActive}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition ${
+                  className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-sm font-semibold transition ${
                     isActive
                       ? "bg-[var(--color-primary)] text-white shadow-[0_14px_28px_rgba(30,70,79,0.18)]"
                       : "text-[var(--color-text)] hover:text-[var(--color-primary)] dark:text-[var(--color-text-dark)]"
