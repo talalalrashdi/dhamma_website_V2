@@ -283,7 +283,7 @@ export function Testimonials({
                       : "font-semibold uppercase tracking-[0.16em]"
                   }`}
                 >
-                  {locale === "ar" ? "شهادة" : "Testimonial"}
+                  {locale === "ar" ? "شهادات نعتز بها" : "Testimonial"}
                 </p>
                 <Quote className="mt-4 text-[var(--color-primary)]/75" size={34} />
               </div>
