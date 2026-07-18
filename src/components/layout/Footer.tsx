@@ -108,7 +108,7 @@ export function Footer() {
                   locale === "ar" ? "tracking-normal" : "uppercase tracking-[0.2em]"
                 }`}
               >
-                {locale === "ar" ? "تواصل معنا" : "Contact"}
+                {locale === "ar" ? "تواصل معنا" : "Contact Us"}
               </h3>
               <div className="mt-4 space-y-3 md:mt-3">
                 <a

@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: AboutPageProps) {
 
   return createMetadata(
     isLocale(locale) ? locale : "ar",
-    locale === "en" ? "About Dhamma" : "من نحن | ضمة",
+    locale === "en" ? "About Us | Dhamma" : "من نحن | ضمة",
   );
 }
 
@@ -85,12 +85,12 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const cultureLead =
     locale === "ar"
       ? "بيئة عمل تبني الثقة، وتمنح كل فرد مساحته ليجود أثره."
-      : "A work culture that builds trust and gives each person room to refine their impact.";
+      : "A work culture that builds trust and gives each person the space to refine their impact.";
 
   const cultureIntro =
     locale === "ar"
       ? "لا ننظر إلى الثقافة بوصفها شعارات داخلية، بل باعتبارها سلوكًا يوميًا يظهر في طريقة الحوار، وتقسيم الأدوار، ومراجعة العمل، والاحتفاء بنتائجه."
-      : "We do not treat culture as internal slogans, but as daily behavior reflected in conversation, ownership, review, and celebration.";
+      : "We do not treat culture as internal slogans, but as daily behaviour reflected in dialogue, roles, review, and celebration.";
 
   const cultureSurfaces = [
     "from-[rgba(234,207,155,0.18)] via-white to-[rgba(255,255,255,0.88)]",
@@ -113,27 +113,27 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const cultureNotes = [
     {
       ar: "نحفظ للمساحة المشتركة دفأها، ونبني الحوار على التقدير قبل الاختلاف.",
-      en: "We keep the shared space warm, grounding dialogue in respect before disagreement.",
+      en: "We build our relationships on affection, ease, and mercy, while maintaining boundaries that preserve respect, honour difference, and welcome advice and varied opinions.",
     },
     {
       ar: "نفتح المجال للمبادرة، ونمنح كل فرد الثقة التي تعزز صوته ومسؤوليته.",
-      en: "We make room for initiative and give each person the trust that strengthens ownership.",
+      en: "We follow a culture of empowerment at Dhamma, creating a safe environment that encourages trying, absorbs setbacks, and trusts every person to grow through experience.",
     },
     {
       ar: "كل دور واضح، وكل مهمة تمضي بعمقها المناسب دون تداخل مربك.",
-      en: "Each role is clear, and each task moves with the depth it deserves.",
+      en: "What is difficult for one of us may come easily to another. We value specialization, clarify roles across departments, and assign work to those best equipped to deliver it with intelligence and ease.",
     },
     {
       ar: "نحتكم إلى مرجعية تضبط النبرة والمعيار وتمنح العمل اتساقه الأخلاقي.",
-      en: "We work from a grounding reference that keeps tone and standards ethically aligned.",
+      en: "We surround our workplace with the guidance of faith, follow its path, and reinforce its presence in what we create.",
     },
     {
       ar: "نتعامل مع كل مشروع بوصفه فرصة لتوسيع الخبرة وصقل المنهج.",
-      en: "We treat every project as a chance to deepen craft and sharpen method.",
+      en: "Continuous learning is part of our culture. We share knowledge and keep developing our skills through training, workshops, and learning sessions.",
     },
     {
       ar: "نحتفي بالإنجاز والجهد والناس الذين جعلوا الأثر ممكنًا.",
-      en: "We celebrate outcomes, effort, and the people who made the impact possible.",
+      en: "We celebrate achievements and successes, no matter how small, and make room for gratitude, initiative, and shared joy.",
     },
   ] as const;
 
@@ -142,13 +142,13 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <PageHero
         breadcrumb={[
           { href: "/", label: locale === "ar" ? "الرئيسية" : "Home" },
-          { label: locale === "ar" ? "من نحن" : "About us" },
+          { label: locale === "ar" ? "من نحن" : "About Us" },
         ]}
-        eyebrow={locale === "ar" ? "من نحن" : "About us"}
+        eyebrow={locale === "ar" ? "من نحن" : "About Us"}
         title={
           locale === "ar"
             ? "تعرَّف علينا"
-            : "Get to know us"
+            : "Get to Know Us"
         }
       />
 
@@ -156,7 +156,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <ScrollReveal>
           <div className="rounded-[2rem] bg-[linear-gradient(135deg,#1E464F,#455D65,#C27068)] p-6 text-white md:p-8">
             <p className="eyebrow !text-white/70">
-              {locale === "ar" ? "من نحن" : "About us"}
+              {locale === "ar" ? "من نحن" : "About Us"}
             </p>
             <p className="mt-5 max-w-5xl text-base leading-8 text-white/82 md:text-lg">
               {localize(aboutContent.introduction, locale)}
@@ -197,7 +197,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
                 <h2 className="display-title mt-5 text-4xl font-black leading-[1.14] text-[var(--color-primary)] md:text-5xl dark:text-[var(--color-surface)]">
                   {locale === "ar"
                     ? "نعمل بمرجعية واضحة، وننجز بحس عالٍ."
-                    : "We work from clear principles and a high creative sensibility."}
+                    : "We work from a clear frame of reference and deliver with a refined sensibility."}
                 </h2>
                 <div className="mx-auto mt-5 h-px w-28 bg-[linear-gradient(90deg,transparent,var(--color-accent),transparent)]" />
               </div>

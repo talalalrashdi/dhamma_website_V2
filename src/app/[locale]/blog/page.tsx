@@ -29,7 +29,7 @@ function summarizeEntries(items: string[]) {
 
 const blogCategoryOrder = {
   ar: ["تدوينات", "مقالات معرفية", "ثقافة العمل", "آراء وخبرات"],
-  en: ["Notes", "Knowledge Articles", "Work Culture", "Perspectives & Experience"],
+  en: ["Blog Posts", "Insight Articles", "Work Culture", "Opinions and Expertise"],
 } as const;
 
 export async function generateMetadata({ params }: BlogPageProps) {
@@ -94,7 +94,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                     {isArabic ? "التصنيفات" : "Categories"}
                   </p>
                   <p className="muted mt-1 text-sm">
-                    {isArabic ? "الزوايا التحريرية المنشورة" : "Published editorial angles"}
+                    {isArabic ? "الزوايا التحريرية المنشورة" : "Published editorial themes"}
                   </p>
                 </div>
               </div>
@@ -157,7 +157,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-2)]"
                     href={`/blog/${post.slug}`}
                   >
-                    {isArabic ? "قراءة المقال" : "Read article"}
+                    {isArabic ? "قراءة المقال" : "Read Article"}
                     <ArrowUpRight size={16} />
                   </Link>
                 </div>

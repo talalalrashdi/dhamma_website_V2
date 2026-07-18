@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: HomePageProps) {
 
   return createMetadata(
     isLocale(locale) ? locale : "ar",
-    locale === "en" ? "Dhamma | Omani creative house" : "ضمة | بيت الكتابة الإبداعية",
+    locale === "en" ? "Dhamma | Creative Writing Agency" : "ضمة | بيت الكتابة الإبداعية",
   );
 }
 

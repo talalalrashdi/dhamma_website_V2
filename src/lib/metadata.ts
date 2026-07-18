@@ -4,7 +4,7 @@ import type { AppLocale } from "./site-data";
 
 const descriptions = {
   ar: "بيت إبداعي عُماني متخصص في الكتابة الاحترافية والترجمة والتواصل الرقمي والمحتوى البصري.",
-  en: "An Omani creative house for professional writing, translation, digital communication, and visual content.",
+  en: "A specialized creative agency for professional writing, translation, digital communication, and visual content.",
 } as const;
 
 export function createMetadata(

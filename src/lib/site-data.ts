@@ -26,15 +26,15 @@ export const siteContact = {
 export const heroCopy = {
   eyebrow: {
     ar: "وكالة كتابة إبداعية",
-    en: "An Omani creative house for language, image, and meaning",
+    en: "Creative Writing Agency",
   },
   title: {
     ar: "ضمة، لكل نصٍ تتمة",
-    en: "Dhamma, every text deserves its completion",
+    en: "Dhamma, every text finds its completion",
   },
   description: {
     ar: "من وِسع الخيال نلتقط فكرة، نصيغها لفظًا، نحررها نصًا وصورةً وقصّة.",
-    en: "From the breadth of imagination, we capture an idea and shape it into language, visuals, and story that land with clarity and impact.",
+    en: "From the breadth of imagination, we capture an idea, shape it into words, and refine it into text, image, and story.",
   },
 };
 
@@ -60,7 +60,7 @@ export const stats = [
     prefix: "+",
     label: {
       ar: "مستند مكتوب",
-      en: "Written document",
+      en: "Written Document",
     },
   },
   {
@@ -84,7 +84,7 @@ export const stats = [
     prefix: "+",
     label: {
       ar: "سنوات خبرة",
-      en: "Years of experience",
+      en: "Years of Experience",
     },
   },
 ];
@@ -183,7 +183,7 @@ export const serviceCategories = [
     },
     description: {
       ar: "نكتب محتوى فريدًا يلتقط صوت العلامة ويخاطب الفئة المستهدفة بلغة دقيقة ومقنعة.",
-      en: "We craft distinctive content that captures brand voice and speaks to the right audience with precision.",
+      en: "Through our writers, we deliver distinctive written content shaped to the right tone and voice, reaching your target audience and helping you rank more strongly in the digital space.",
     },
     offerings: {
       ar: [
@@ -202,13 +202,13 @@ export const serviceCategories = [
       en: [
         "Brand naming",
         "Brand storytelling",
-        "Verbal identities",
+        "Verbal slogans",
         "Tone of voice guidelines",
-        "Blogs",
-        "Audio and video scripts",
+        "Blog writing",
+        "Audio and visual scripts",
         "UX writing",
         "Journalistic writing",
-        "Formal writing",
+        "Official writing",
         "Annual reports",
         "Translation and localization"
       ],
@@ -227,7 +227,7 @@ export const serviceCategories = [
     },
     description: {
       ar: "نصمم حضورًا رقميًا منظمًا يدير المحتوى والحملات والإعلانات بلغة متماسكة ونتائج واضحة.",
-      en: "We build disciplined digital presence through content systems, campaigns, and ads tied to clear outcomes.",
+      en: "We master content marketing across digital platforms, keep pace with its latest developments, and build solid content that supports influence while promoting the institution's values and goals.",
     },
     offerings: {
       ar: [
@@ -238,11 +238,11 @@ export const serviceCategories = [
         "إدارة إعلام المؤثرين"
       ],
       en: [
-        "Social content management",
-        "Concept development",
-        "Campaign management",
-        "Paid ads management",
-        "Influencer coordination"
+        "Social media content management",
+        "Idea development",
+        "Marketing campaign management",
+        "Paid advertising management",
+        "Influencer communication management"
       ],
     },
   },
@@ -259,7 +259,7 @@ export const serviceCategories = [
     },
     description: {
       ar: "ننتج مواد بصرية مؤثرة ترتبط بالناس وتمنح الرسائل هيئةً محسوسة وسهلة التذكّر.",
-      en: "We create visual assets that connect with people and give messages a memorable physical form.",
+      en: "We create distinctive, impactful visual content that connects with people, touches emotion, and encourages interaction through illustration, photography, and design.",
     },
     offerings: {
       ar: [
@@ -275,7 +275,7 @@ export const serviceCategories = [
         "Graphic design",
         "Motion graphics",
         "Visual identity building",
-        "Identity refreshes",
+        "Visual identity development",
         "Photography",
         "Event coverage",
         "Digital illustration"
@@ -290,23 +290,23 @@ export const works = [
     category: "creative-writing",
     title: {
       ar: "نظام صوت بوابة عماننا",
-      en: "Omanuna Voice System",
+      en: "Omanuna Portal Voice System",
     },
     client: {
       ar: "بوابة عماننا الإلكترونية",
-      en: "Omanuna Portal",
+      en: "Omanuna Digital Portal",
     },
     excerpt: {
       ar: "صياغة نبرة تحريرية ومجموعة نصوص تحريرية موحدة لواجهة المنصة ومحتواها التعريفي.",
-      en: "A cohesive editorial tone and content system for the platform interface and narrative copy.",
+      en: "An editorial tone and unified writing system for the platform interface and its explanatory content.",
     },
     summary: {
       ar: "عملنا على بناء صوت تحريري يعكس الثقة والوضوح، مع دليل عملي يساعد الفرق على الكتابة المتسقة عبر المنصة.",
-      en: "We shaped an editorial voice that balances trust and clarity, then translated it into a practical writing guide for teams.",
+      en: "We built an editorial voice that reflects confidence and clarity, supported by a practical guide that helps teams write consistently across the platform.",
     },
     deliverables: {
       ar: ["دليل نبرة العلامة", "رسائل الواجهة", "صفحات تعريفية", "قوالب محتوى"],
-      en: ["Tone of voice guide", "Interface messaging", "About pages", "Content templates"],
+      en: ["Brand voice guide", "Interface messages", "Informational pages", "Content templates"],
     },
     results: {
       ar: [
@@ -334,15 +334,15 @@ export const works = [
     },
     excerpt: {
       ar: "تصميم أفكار حملات ونصوص محتوى رقمي وحزم نشر لمنصات التواصل الرسمية.",
-      en: "Campaign concepts, digital copy, and publishing packs for the official social channels.",
+      en: "Campaign concepts, digital content copy, and publishing packs for the official social platforms.",
     },
     summary: {
       ar: "حوّلنا الرسائل الإدارية الثقيلة إلى محتوى رقمي واضح وجذاب يدعم الحضور المؤسسي ويحفز التفاعل.",
-      en: "We turned complex institutional messaging into digestible digital communication that performs on social platforms.",
+      en: "We turned dense institutional messaging into clear, engaging digital content that strengthens official presence and encourages interaction.",
     },
     deliverables: {
       ar: ["أفكار حملات", "نصوص منشورات", "تقويم محتوى", "توصيات إعلان مدفوع"],
-      en: ["Campaign ideas", "Social captions", "Content calendar", "Paid media recommendations"],
+      en: ["Campaign ideas", "Social media copy", "Content calendar", "Paid advertising recommendations"],
     },
     results: {
       ar: [
@@ -362,7 +362,7 @@ export const works = [
     category: "visual-content",
     title: {
       ar: "مكتبة الأكاديمية البصرية",
-      en: "SRA Visual Library",
+      en: "Academy Visual Library",
     },
     client: {
       ar: "الأكاديمية السلطانية للإدارة",
@@ -370,11 +370,11 @@ export const works = [
     },
     excerpt: {
       ar: "إنتاج مكتبة تصميمية مرنة لمنشورات البرامج والفعاليات والرسائل المؤسسية.",
-      en: "A modular visual library for program announcements, event coverage, and institutional communication.",
+      en: "A flexible design library for programme posts, event coverage, and institutional messaging.",
     },
     summary: {
       ar: "بنينا نظامًا بصريًا يوازن بين الرسمية والحداثة، ويمنح فريق الأكاديمية سرعة في التنفيذ دون التضحية بالجودة.",
-      en: "We created a visual system that balances authority and modernity while speeding up internal execution.",
+      en: "We built a visual system that balances formality and modernity, giving the academy team faster execution without compromising quality.",
     },
     deliverables: {
       ar: ["قوالب تصميم", "معالجة لونية", "أسلوب صور", "حزمة فعاليات"],
@@ -476,11 +476,11 @@ export const testimonials = [
     },
     role: {
       ar: "رئيس قسم بوابة عماننا الإلكترونية",
-      en: "Head of Omanuna Portal",
+      en: "Head of Omanuna Digital Portal Section",
     },
     quote: {
       ar: "فريق متمكن ومحترف في الكتابة والترجمة، يوازن بين الدقة والذوق ويعرف كيف يصوغ الرسائل بما يلائم المؤسسة والجمهور.",
-      en: "A capable and professional team in writing and translation, balancing precision with taste and shaping messages for both institution and audience.",
+      en: "A capable and professional team in writing and translation. Their commitment to quality and deadlines is clear, and we appreciate their flexibility with us in developing content for the Omanuna digital portal.",
     },
   },
   {
@@ -495,7 +495,7 @@ export const testimonials = [
     },
     quote: {
       ar: "يعرف فريق ضمة كيف يحول الأفكار إلى نصوص مدهشة قابلة للنشر والتنفيذ، مع مرونة واضحة في التعاطي مع المتغيرات.",
-      en: "Dhamma knows how to turn ideas into remarkable, publishable copy, with clear flexibility when priorities change.",
+      en: "The Dhamma team knows how to turn ideas into compelling copy that serves both creative and functional goals.",
     },
   },
   {
@@ -510,7 +510,7 @@ export const testimonials = [
     },
     quote: {
       ar: "لمسنا في فريقهم من المرونة والالتزام والدقة ما يجعلهم شريكًا يعتمد عليه في المشاريع المؤسسية الممتدة.",
-      en: "Their flexibility, commitment, and precision make them a dependable partner for long-running institutional projects.",
+      en: "Working with Dhamma felt meaningfully different from many creative-sector firms. We saw flexibility, commitment, and precision in their team that places them among the leading specialists in creative writing.",
     },
   },
   {
@@ -525,7 +525,7 @@ export const testimonials = [
     },
     quote: {
       ar: "رواد في قطاع الكتابة الإبداعية والكتابة التخصصية، ويملكون حسًا لغويًا واضحًا ينعكس مباشرة على جودة المخرجات.",
-      en: "They are leaders in creative and specialized writing, with a linguistic sensibility that clearly raises output quality.",
+      en: "They are pioneers in creative and specialized writing. At Beah, we continuously look for opportunities to work with this highly capable team.",
     },
   },
 ];
@@ -533,15 +533,15 @@ export const testimonials = [
 export const aboutContent = {
   introduction: {
     ar: "بيت إبداعي يعتني باللفظ وتُمتعه الكلمة، يضم كفاءات عُمانية تتجاوز خبرتها عشر سنوات في مجالات الكتابة الاحترافية والترجمة والتوطين، ويحلّق بالمشاريع في مجالات التسويق الرقمي، والمحتوى البصري وصناعة الهويات البصرية.",
-    en: "A creative house that cares for language and brings together Omani talent with more than a decade of experience in professional writing, translation, localization, digital marketing, visual content, and visual identity creation.",
+    en: "A creative house devoted to language and delighted by the written word, bringing together Omani talent with more than ten years of experience in professional writing, translation, and localization, while helping projects soar through digital marketing, visual content, and visual identity creation.",
   },
   vision: {
     ar: "أن نوجد عالمًا عربيًا يجيد التعبير عن ذاته وأفكاره الخلّاقة بجزالة.",
-    en: "To shape an Arabic world that expresses itself and its bold ideas with eloquence.",
+    en: "To help shape an Arabic world that can express itself and its creative ideas with eloquence.",
   },
   mission: {
     ar: "تبسيط ما استعصى من اللغة العربية، وتقديمه في قوالب تتواءم مع احتياجات الأفراد والمؤسسات.",
-    en: "To simplify what feels difficult in Arabic and present it in formats tailored for people and institutions.",
+    en: "To simplify what feels difficult in Arabic and present it in formats aligned with the expressive needs of individuals and institutions.",
   },
 };
 
@@ -553,7 +553,7 @@ export const values = [
     },
     description: {
       ar: "الفصاحة في البيان، والبلاغة في اللسان، والصلابة في التحرير.",
-      en: "Eloquence in expression, strength in language, and rigor in editing.",
+      en: "Eloquence in expression and precision in language.",
     },
   },
   {
@@ -563,7 +563,7 @@ export const values = [
     },
     description: {
       ar: "نجعل الفكرة مغرية قبل أن نحررها إلى العالم.",
-      en: "We make ideas irresistible before releasing them into the world.",
+      en: "Making the idea compelling before releasing it into the world.",
     },
   },
   {
@@ -573,7 +573,7 @@ export const values = [
     },
     description: {
       ar: "نجود كل نص بأفضل تتمة، مهما اختلف حجمه أو وسيلته.",
-      en: "We refine every piece to its best completion, regardless of format or scale.",
+      en: "Refining every text until it reaches its best completion.",
     },
   },
   {
@@ -583,7 +583,7 @@ export const values = [
     },
     description: {
       ar: "نثني القوالب ونطوعها وفق الاحتياج دون الإخلال بالجودة.",
-      en: "We adapt formats to fit the brief without compromising quality.",
+      en: "Bending formats and shaping them around needs.",
     },
   },
   {
@@ -593,7 +593,7 @@ export const values = [
     },
     description: {
       ar: "نناشد الحواس، ونبث في الجامد شعورًا يحرك المعنى.",
-      en: "We appeal to the senses and bring feeling into what would otherwise remain flat.",
+      en: "We appeal to the senses and breathe feeling into what seems still.",
     },
   },
 ];
@@ -674,7 +674,7 @@ export const teamGroups = [
 export const culturePillars = [
   {
     ar: "المودة والاحترام",
-    en: "Care and respect",
+    en: "Affection and Respect",
   },
   {
     ar: "التمكين",
@@ -686,7 +686,7 @@ export const culturePillars = [
   },
   {
     ar: "المرجعية الدينية",
-    en: "Ethical grounding",
+    en: "Religious Grounding",
   },
   {
     ar: "التعلم والتطوير",
@@ -707,7 +707,7 @@ export const blogPosts = [
     },
     category: {
       ar: "آراء وخبرات",
-      en: "Perspectives & Experience",
+      en: "Opinions and Expertise",
     },
     author: {
       ar: "هند البوسعيدية",
@@ -719,7 +719,7 @@ export const blogPosts = [
     },
     title: {
       ar: "كيف نبني صوتًا عربيًا للعلامة لا يبدو مترجمًا",
-      en: "How to build an Arabic brand voice that does not feel translated",
+      en: "How to Build an Arabic Brand Voice That Does Not Feel Translated",
     },
     excerpt: {
       ar: "الصوت العربي لا يبدأ من التعريب الحرفي، بل من فهم الإيقاع والسياق والنية الاتصالية.",
@@ -746,7 +746,7 @@ export const blogPosts = [
     },
     category: {
       ar: "مقالات معرفية",
-      en: "Knowledge Articles",
+      en: "Insight Articles",
     },
     author: {
       ar: "راشد الحارثي",
@@ -758,7 +758,7 @@ export const blogPosts = [
     },
     title: {
       ar: "لماذا تحتاج الجهات الكبيرة إلى نظام محتوى لا إلى منشورات متفرقة",
-      en: "Why institutions need content systems instead of isolated posts",
+      en: "Why Large Institutions Need a Content System, Not Isolated Posts",
     },
     excerpt: {
       ar: "النشر المنتظم وحده لا يكفي. التميز يبدأ عندما يصبح المحتوى قابلًا للتكرار والقياس والتطوير.",
@@ -785,7 +785,7 @@ export const blogPosts = [
     },
     category: {
       ar: "تدوينات",
-      en: "Notes",
+      en: "Blog Posts",
     },
     author: {
       ar: "مها الكندية",
@@ -797,7 +797,7 @@ export const blogPosts = [
     },
     title: {
       ar: "حين تكتب الهوية البصرية رسالتها قبل أن تُقرأ",
-      en: "When visual identity speaks before the copy is read",
+      en: "When Visual Identity Speaks Before the Copy Is Read",
     },
     excerpt: {
       ar: "الصورة ليست إطارًا للنص فحسب، بل شريكًا في إنتاج المعنى وتثبيت الانطباع.",

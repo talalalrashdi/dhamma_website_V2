@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: ContactPageProps) {
 
   return createMetadata(
     isLocale(locale) ? locale : "ar",
-    locale === "en" ? "Contact" : "تواصل معنا | ضمة",
+    locale === "en" ? "Contact Us | Dhamma" : "تواصل معنا | ضمة",
   );
 }
 
@@ -41,18 +41,18 @@ export default async function ContactPage({ params }: ContactPageProps) {
       <PageHero
         breadcrumb={[
           { href: "/", label: locale === "ar" ? "الرئيسية" : "Home" },
-          { label: locale === "ar" ? "تواصل معنا" : "Contact" },
+          { label: locale === "ar" ? "تواصل معنا" : "Contact Us" },
         ]}
         description={
           locale === "ar"
             ? "أرسل لنا نبذة مختصرة عن احتياجك، وسنقترح المسار الأنسب من الكتابة أو التواصل الرقمي أو المحتوى البصري."
-            : "Send us a brief note about your need and we will suggest the right mix of writing, digital communication, or visual content."
+            : "We are pleased to hear from you and respond to your inquiries."
         }
-        eyebrow={locale === "ar" ? "تواصل معنا" : "Contact"}
+        eyebrow={locale === "ar" ? "تواصل معنا" : "Contact Us"}
         title={
           locale === "ar"
             ? "ضمة إليها تضمّك"
-            : "Let us hear your project properly."
+            : "Dhamma Brings You In"
         }
       />
 

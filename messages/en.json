@@ -2,7 +2,7 @@
   "site": {
     "name": "Dhamma",
     "nameLatin": "Dhamma",
-    "tagline": "Dhamma, every text deserves its completion",
+    "tagline": "Dhamma, every text finds its completion",
     "description": "A specialized creative agency for professional writing, translation, digital communication, and visual content."
   },
   "nav": {
@@ -12,15 +12,15 @@
     "works": "Works",
     "store": "Store",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact Us"
   },
   "actions": {
     "learnMore": "Learn more",
     "viewWorks": "View our work",
     "allServices": "All services",
-    "allWorks": "All works",
+    "allWorks": "All Works",
     "readMore": "Read more",
-    "contactUs": "Start a project",
+    "contactUs": "Contact Us",
     "discoverService": "Explore service",
     "visitStore": "Visit store",
     "addToCart": "Add to cart",
@@ -34,7 +34,7 @@
     "results": "Results",
     "overview": "Overview",
     "quickLinks": "Quick links",
-    "contact": "Contact",
+    "contact": "Contact Us",
     "follow": "Follow",
     "womenLed": "85% of the team are women",
     "comingSoon": "Coming soon",
@@ -51,18 +51,18 @@
     "rights": "All rights reserved."
   },
   "contactForm": {
-    "name": "Your name",
-    "email": "Your email",
+    "name": "Your Name",
+    "email": "Your Email",
     "phone": "Phone number",
-    "purpose": "Contact purpose",
-    "purposeCreativeWriting": "Creative Writing",
-    "purposeDigitalCommunication": "Digital Communication",
-    "purposeVisualContent": "Visual Content",
-    "message": "Tell us about your project",
-    "submit": "Send message",
-    "success": "Your message was sent. We will get back to you shortly.",
+    "purpose": "Purpose of contact",
+    "purposeCreativeWriting": "Creative writing",
+    "purposeDigitalCommunication": "Digital communication",
+    "purposeVisualContent": "Visual content",
+    "message": "Leave your message here",
+    "submit": "Send Message",
+    "success": "Your message has been sent. We will get back to you shortly.",
     "error": "The message could not be sent right now. Please try again later.",
-    "helper": "We usually reply within one business day."
+    "helper": "We are pleased to hear from you and respond to your inquiries."
   },
   "store": {
     "summary": "Order summary",
