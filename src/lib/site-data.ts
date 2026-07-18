@@ -20,21 +20,22 @@ export const siteContact = {
   phone: "+968 95177939",
   email: "hi@dhamma.om",
   instagram: "https://instagram.com/dhamma_om",
+  linkedin: "https://www.linkedin.com/company/dhamma-company?originalSubdomain=om",
   x: "https://twitter.com/dhamma_om",
 };
 
 export const heroCopy = {
   eyebrow: {
     ar: "وكالة كتابة إبداعية",
-    en: "Creative Writing Agency",
+    en: "An Omani creative agency that specializes in content, concepts, and visuals.",
   },
   title: {
     ar: "ضمة، لكل نصٍ تتمة",
-    en: "Dhamma, every text finds its completion",
+    en: "Dhamma, refining content to the dot.",
   },
   description: {
     ar: "من وِسع الخيال نلتقط فكرة، نصيغها لفظًا، نحررها نصًا وصورةً وقصّة.",
-    en: "From the breadth of imagination, we capture an idea, shape it into words, and refine it into text, image, and story.",
+    en: "We capture ideas, shape them into words, and refine them into prose, images, & stories that speak with clarity, beauty, and impact.",
   },
 };
 
@@ -179,11 +180,11 @@ export const serviceCategories = [
     },
     slogan: {
       ar: "نستقصي المصادر، نصيغ التراكيب، ونجوِّد المعنى.",
-      en: "We research deeply, shape language carefully, and refine meaning.",
+      en: "Every word is backed by thoughtful research, carefully crafted language, and a commitment to expressing ideas with depth, accuracy, and impact.",
     },
     description: {
       ar: "نكتب محتوى فريدًا يلتقط صوت العلامة ويخاطب الفئة المستهدفة بلغة دقيقة ومقنعة.",
-      en: "Through our writers, we deliver distinctive written content shaped to the right tone and voice, reaching your target audience and helping you rank more strongly in the digital space.",
+      en: "We create distinctive content that captures your brand's voice and speaks to your audience with clarity, precision, and persuasion.",
     },
     offerings: {
       ar: [
@@ -219,15 +220,15 @@ export const serviceCategories = [
     accent: "from-[#C27068] via-[#CB897E] to-[#EACF9B]",
     title: {
       ar: "التواصل الرقمي",
-      en: "Digital Communication",
+      en: "Digital Communications",
     },
     slogan: {
       ar: "نقدم قيمة، ونروج فكرة، ونبلغ هدف.",
-      en: "We deliver value, promote ideas, and move toward measurable goals.",
+      en: "Every strategy is designed to deliver value, amplify your message, and achieve your objectives.",
     },
     description: {
       ar: "نصمم حضورًا رقميًا منظمًا يدير المحتوى والحملات والإعلانات بلغة متماسكة ونتائج واضحة.",
-      en: "We master content marketing across digital platforms, keep pace with its latest developments, and build solid content that supports influence while promoting the institution's values and goals.",
+      en: "We build a strategic digital presence that brings together content, campaigns, and advertising under one cohesive voice, driving meaningful engagement and measurable results.",
     },
     offerings: {
       ar: [
@@ -255,11 +256,11 @@ export const serviceCategories = [
     },
     slogan: {
       ar: "نلتقط ما في الخيال، ونرسمه واقعًا مرئيًا.",
-      en: "We capture imagination and render it into memorable visual reality.",
+      en: "We transform imagination into visuals that people can see, experience, and remember",
     },
     description: {
       ar: "ننتج مواد بصرية مؤثرة ترتبط بالناس وتمنح الرسائل هيئةً محسوسة وسهلة التذكّر.",
-      en: "We create distinctive, impactful visual content that connects with people, touches emotion, and encourages interaction through illustration, photography, and design.",
+      en: "We create compelling visual experiences that connect with audiences and give ideas a form that is memorable, meaningful, and impossible to ignore.",
     },
     offerings: {
       ar: [
@@ -533,15 +534,15 @@ export const testimonials = [
 export const aboutContent = {
   introduction: {
     ar: "بيت إبداعي يعتني باللفظ وتُمتعه الكلمة، يضم كفاءات عُمانية تتجاوز خبرتها عشر سنوات في مجالات الكتابة الاحترافية والترجمة والتوطين، ويحلّق بالمشاريع في مجالات التسويق الرقمي، والمحتوى البصري وصناعة الهويات البصرية.",
-    en: "A creative house devoted to language and delighted by the written word, bringing together Omani talent with more than ten years of experience in professional writing, translation, and localization, while helping projects soar through digital marketing, visual content, and visual identity creation.",
+    en: "A creative agency that honors language and the power of words. Our team brings together Omani professionals with more than a decade of experience across professional writing, translation, localization, digital communication, and visual content. What sets our team apart 85% of our team members are mostly women-a defining characteristic reflected in our precision of execution, attentive care, and unwavering commitment to every detail.",
   },
   vision: {
     ar: "أن نوجد عالمًا عربيًا يجيد التعبير عن ذاته وأفكاره الخلّاقة بجزالة.",
-    en: "To help shape an Arabic world that can express itself and its creative ideas with eloquence.",
+    en: "To shape an Arabic-speaking world that expresses its identity and creative ideas with confidence, eloquence, and impact.",
   },
   mission: {
     ar: "تبسيط ما استعصى من اللغة العربية، وتقديمه في قوالب تتواءم مع احتياجات الأفراد والمؤسسات.",
-    en: "To simplify what feels difficult in Arabic and present it in formats aligned with the expressive needs of individuals and institutions.",
+    en: "To make the richness of the Arabic language more accessible and transform it into compelling content that empowers individuals and organizations to express themselves with clarity, authenticity, and purpose.",
   },
 };
 
@@ -553,7 +554,7 @@ export const values = [
     },
     description: {
       ar: "الفصاحة في البيان، والبلاغة في اللسان، والصلابة في التحرير.",
-      en: "Eloquence in expression and precision in language.",
+      en: "We pursue excellence in every expression; crafting language that is eloquent, writing that is precise, and content that stands the test of quality.",
     },
   },
   {
@@ -563,7 +564,7 @@ export const values = [
     },
     description: {
       ar: "نجعل الفكرة مغرية قبل أن نحررها إلى العالم.",
-      en: "Making the idea compelling before releasing it into the world.",
+      en: "Every great piece begins with a compelling idea. We shape concepts that inspire before bringing them to life.",
     },
   },
   {
@@ -573,27 +574,27 @@ export const values = [
     },
     description: {
       ar: "نجود كل نص بأفضل تتمة، مهما اختلف حجمه أو وسيلته.",
-      en: "Refining every text until it reaches its best completion.",
+      en: "Every project, regardless of its size or medium, receives the same level of care, attention, and dedication to excellence.",
     },
   },
   {
     title: {
       ar: "المرونة",
-      en: "Flexibility",
+      en: "Adaptability",
     },
     description: {
       ar: "نثني القوالب ونطوعها وفق الاحتياج دون الإخلال بالجودة.",
-      en: "Bending formats and shaping them around needs.",
+      en: "We tailor our methods to every challenge, adapting our creative approach to meet each client's needs without ever compromising quality.",
     },
   },
   {
     title: {
       ar: "الحس",
-      en: "Sensibility",
+      en: "Senses",
     },
     description: {
       ar: "نناشد الحواس، ونبث في الجامد شعورًا يحرك المعنى.",
-      en: "We appeal to the senses and breathe feeling into what seems still.",
+      en: "We create work that resonates. By engaging the senses and emotions, we transform ideas into experiences that leave a lasting impression.",
     },
   },
 ];
@@ -674,7 +675,7 @@ export const teamGroups = [
 export const culturePillars = [
   {
     ar: "المودة والاحترام",
-    en: "Affection and Respect",
+    en: "Faith & Values",
   },
   {
     ar: "التمكين",
@@ -694,7 +695,7 @@ export const culturePillars = [
   },
   {
     ar: "الاحتفاء",
-    en: "Celebration",
+    en: "Celebrating Success",
   },
 ];
 
@@ -742,7 +743,7 @@ export const blogPosts = [
     slug: "content-systems-for-institutions",
     section: {
       ar: "التواصل الرقمي",
-      en: "Digital Communication",
+      en: "Digital Communications",
     },
     category: {
       ar: "مقالات معرفية",

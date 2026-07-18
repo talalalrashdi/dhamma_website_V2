@@ -166,7 +166,7 @@ export const baseTeamGroups: ManagedTeamGroup[] = [
     ],
     title: {
       ar: "التواصل الرقمي",
-      en: "Digital Communication",
+      en: "Digital Communications",
     },
   },
   {

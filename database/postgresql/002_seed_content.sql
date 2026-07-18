@@ -1289,13 +1289,13 @@ INSERT INTO store_settings (
   'التوصيل',
   'التوصيل',
   'منتجات وباقات قابلة للشراء موزعة على مسارات ضمة، مع تصنيفات واضحة وسلة جاهزة لإتمام الطلب.',
-  'منتجات وباقات قابلة للشراء موزعة على مسارات ضمة، مع تصنيفات واضحة وسلة جاهزة لإتمام الطلب.',
+  'Explore a curated collection of products and service packages across Dhamma''s three disciplines, organized into clear categories with a seamless purchasing experience.',
   'الاستلام',
   'الاستلام',
   'hi@dhamma.om',
   '+968 95177939',
   'منتجات جاهزة تخدم النص والصورة والحضور.',
-  'منتجات جاهزة تخدم النص والصورة والحضور.'
+  'Ready-made products designed to elevate your words, visuals, and brand presence.'
 );
 
 -- Store products

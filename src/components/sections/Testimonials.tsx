@@ -249,7 +249,7 @@ export function Testimonials({
                 <div className="relative h-full w-full">
                   <Image
                     alt={localize(testimonial.author, locale)}
-                    className="h-full w-full object-contain p-3"
+                    className="h-full w-full object-cover"
                     fill
                     sizes="(max-width: 768px) 96px, 160px"
                     src={getDisplayImageSrc(testimonial.portrait)}
@@ -290,7 +290,7 @@ export function Testimonials({
               <div className="relative h-18 w-18 shrink-0 overflow-hidden rounded-full ring-4 ring-white/25 md:h-22 md:w-22">
                 <Image
                   alt={localize(activeTestimonial.author, locale)}
-                  className="h-full w-full object-contain p-2.5"
+                  className="h-full w-full object-cover"
                   fill
                   sizes="88px"
                   src={getDisplayImageSrc(activeTestimonial.portrait)}
@@ -334,7 +334,7 @@ export function Testimonials({
                   <span className="relative h-10 w-10 overflow-hidden rounded-full">
                     <Image
                       alt={localize(testimonial.author, locale)}
-                      className="h-full w-full object-contain p-1.5"
+                      className="h-full w-full object-cover"
                       fill
                       sizes="40px"
                       src={getDisplayImageSrc(testimonial.portrait)}

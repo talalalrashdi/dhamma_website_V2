@@ -288,13 +288,13 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         description={
           locale === "ar"
             ? "نغطي دورة المحتوى كاملة: من الفكرة والنص إلى الحملة والصورة، مع فريق متخصص لكل مرحلة."
-            : "We cover the full content cycle from idea and copy to campaign and visuals, with a dedicated team for each stage."
+            : "We cover the full content lifecycle, from concept and copy to campaigns and visual storytelling, with specialists at every stage to ensure every idea is crafted with purpose, consistency, and impact."
         }
         eyebrow={locale === "ar" ? "الخدمات" : "Services"}
         title={
           locale === "ar"
             ? "ثلاثة مسارات، وصوت واحد متماسك."
-            : "Three service lines, one coherent voice."
+            : "Three disciplines. One cohesive voice."
         }
       />
 

@@ -124,7 +124,7 @@ function getDefaultStoreSettings(): ManagedStoreSettings {
     },
     description: {
       ar: "منتجات وباقات قابلة للشراء موزعة على مسارات ضمة، مع تصنيفات واضحة وسلة جاهزة لإتمام الطلب.",
-      en: "Purchasable products and starter packages organized by Dhamma service tracks, with categories and a working cart.",
+      en: "Explore a curated collection of products and service packages across Dhamma's three disciplines, organized into clear categories with a seamless purchasing experience.",
     },
     pickupLabel: {
       ar: "الاستلام",
@@ -134,7 +134,7 @@ function getDefaultStoreSettings(): ManagedStoreSettings {
     supportPhone: siteContact.phone,
     title: {
       ar: "منتجات جاهزة تخدم النص والصورة والحضور.",
-      en: "Ready-made products for language, visuals, and presence.",
+      en: "Ready-made products designed to elevate your words, visuals, and brand presence.",
     },
   };
 }

@@ -53,6 +53,19 @@ function TwitterIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path d="M6.94 8.5H3.56V20h3.38zM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94M20.44 12.54c0-3.41-1.82-5-4.24-5-1.95 0-2.82 1.08-3.31 1.83V8.5H9.5c.05.57 0 11.5 0 11.5h3.38v-6.42c0-.34.03-.68.13-.92.27-.68.88-1.39 1.9-1.39 1.34 0 1.88 1.02 1.88 2.51V20h3.38z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   const t = useTranslations();
   const locale = useLocale() as AppLocale;
@@ -148,6 +161,15 @@ export function Footer() {
                   target="_blank"
                 >
                   <InstagramIcon className="h-[1rem] w-[1rem]" />
+                </a>
+                <a
+                  aria-label="LinkedIn"
+                  className="inline-flex h-10 w-10 items-center justify-center transition hover:text-[var(--color-accent)]"
+                  href={siteContact.linkedin}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <LinkedInIcon className="h-[0.95rem] w-[0.95rem]" />
                 </a>
                 <a
                   aria-label="X"

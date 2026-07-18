@@ -85,7 +85,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const cultureLead =
     locale === "ar"
       ? "بيئة عمل تبني الثقة، وتمنح كل فرد مساحته ليجود أثره."
-      : "A work culture that builds trust and gives each person the space to refine their impact.";
+      : "Our relationships are built on kindness, mutual respect, and genuine care. We cultivate an environment where differences are valued, diverse perspectives are welcomed, and thoughtful dialogue strengthens our work";
 
   const cultureIntro =
     locale === "ar"
@@ -113,15 +113,15 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const cultureNotes = [
     {
       ar: "نحفظ للمساحة المشتركة دفأها، ونبني الحوار على التقدير قبل الاختلاف.",
-      en: "We build our relationships on affection, ease, and mercy, while maintaining boundaries that preserve respect, honour difference, and welcome advice and varied opinions.",
+      en: "Our work is guided by the timeless values and principles of Islam. These values shape how we collaborate, work with clients, and create meaningful projects, all rooted in sincerity, integrity, and purpose. We believe that good intentions and ethical practice are the foundation of lasting impact.",
     },
     {
       ar: "نفتح المجال للمبادرة، ونمنح كل فرد الثقة التي تعزز صوته ومسؤوليته.",
-      en: "We follow a culture of empowerment at Dhamma, creating a safe environment that encourages trying, absorbs setbacks, and trusts every person to grow through experience.",
+      en: "\"Build your boat, then set sail.\" Empowerment is a cornerstone of our culture. We strive to create a safe environment where people are encouraged to take initiative, embrace challenges, and learn from setbacks. We believe everyone has both the ability and the responsibility to contribute, and that every experience is an opportunity for growth.",
     },
     {
       ar: "كل دور واضح، وكل مهمة تمضي بعمقها المناسب دون تداخل مربك.",
-      en: "What is difficult for one of us may come easily to another. We value specialization, clarify roles across departments, and assign work to those best equipped to deliver it with intelligence and ease.",
+      en: "What is challenging for one person is another's area of expertise. We believe exceptional work comes from specialization. Clear roles, diverse expertise, and thoughtful delegation allow every team member to focus on what they do best, delivering work with confidence, efficiency, and excellence.",
     },
     {
       ar: "نحتكم إلى مرجعية تضبط النبرة والمعيار وتمنح العمل اتساقه الأخلاقي.",
@@ -129,11 +129,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
     },
     {
       ar: "نتعامل مع كل مشروع بوصفه فرصة لتوسيع الخبرة وصقل المنهج.",
-      en: "Continuous learning is part of our culture. We share knowledge and keep developing our skills through training, workshops, and learning sessions.",
+      en: "Continuous learning is an essential part of who we are. We actively share knowledge, invest in professional development, and encourage learning through training programs, workshops, courses, and collaborative learning sessions",
     },
     {
       ar: "نحتفي بالإنجاز والجهد والناس الذين جعلوا الأثر ممكنًا.",
-      en: "We celebrate achievements and successes, no matter how small, and make room for gratitude, initiative, and shared joy.",
+      en: "Every achievement deserves recognition, no matter how small. We celebrate milestones, acknowledge individual and team contributions, and foster a workplace where appreciation, encouragement, and shared success are part of everyday life.",
     },
   ] as const;
 
@@ -148,7 +148,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         title={
           locale === "ar"
             ? "تعرَّف علينا"
-            : "Get to Know Us"
+            : "A creative agency devoted to the written word - nurturing it until it finds its purest form."
         }
       />
 
@@ -192,12 +192,12 @@ export default async function AboutPage({ params }: AboutPageProps) {
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white">
                     {String(values.length).padStart(2, "0")}
                   </span>
-                  <span>{locale === "ar" ? "القيم" : "Values"}</span>
+                  <span>{locale === "ar" ? "القيم" : "Our Values"}</span>
                 </div>
                 <h2 className="display-title mt-5 text-4xl font-black leading-[1.14] text-[var(--color-primary)] md:text-5xl dark:text-[var(--color-surface)]">
                   {locale === "ar"
                     ? "نعمل بمرجعية واضحة، وننجز بحس عالٍ."
-                    : "We work from a clear frame of reference and deliver with a refined sensibility."}
+                    : "We create from a place of purpose and deliver with uncompromising standards."}
                 </h2>
                 <div className="mx-auto mt-5 h-px w-28 bg-[linear-gradient(90deg,transparent,var(--color-accent),transparent)]" />
               </div>
@@ -253,9 +253,9 @@ export default async function AboutPage({ params }: AboutPageProps) {
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white">
                     {String(culturePillars.length).padStart(2, "0")}
                   </span>
-                  <span>{locale === "ar" ? "ثقافة العمل" : "Culture"}</span>
+                  <span>{locale === "ar" ? "ثقافة العمل" : "Our Culture"}</span>
                   <span className="rounded-full border border-[var(--color-primary)]/12 bg-white/72 px-3 py-1 text-[0.72rem] font-bold tracking-[0.12em] text-[var(--color-primary)] dark:border-white/10 dark:bg-white/8 dark:text-[var(--color-accent)]">
-                    {locale === "ar" ? "السلوك يسبق الشعار" : "Behavior before slogans"}
+                    {locale === "ar" ? "السلوك يسبق الشعار" : "Faith & Values"}
                   </span>
                 </div>
                 <h2 className="display-title mt-5 text-4xl font-black leading-[1.14] text-[var(--color-primary)] md:text-5xl dark:text-[var(--color-surface)]">
